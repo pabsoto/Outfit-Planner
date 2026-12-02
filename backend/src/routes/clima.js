@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router()
 const climaController = require('../controllers/climaController')
 const authMiddleware = require('../middleware/auth')
+const optionalAuth = require('../middleware/optionalAuth')
 const { aiLimiter } = require('../middleware/rateLimiter')
 
 /**
@@ -27,7 +28,7 @@ const { aiLimiter } = require('../middleware/rateLimiter')
  *       200:
  *         description: Sugerencia basada en temperatura
  */
-router.get('/coordenadas/outfit', aiLimiter, climaController.outfitPorCoordenadas)
+router.get('/coordenadas/outfit', aiLimiter, optionalAuth, climaController.outfitPorCoordenadas)
 
 /**
  * @swagger
@@ -73,7 +74,7 @@ router.get('/outfit-inteligente', aiLimiter, authMiddleware, climaController.out
  *       500:
  *         description: Ciudad no encontrada
  */
-router.get('/:ciudad/outfit', aiLimiter, climaController.outfitPorClima)
+router.get('/:ciudad/outfit', aiLimiter, optionalAuth, climaController.outfitPorClima)
 
 /**
  * @swagger

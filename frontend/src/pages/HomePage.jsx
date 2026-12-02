@@ -15,6 +15,13 @@ import guardadoService from '../services/guardadoService'
 // ── Una sola constante para alinear navbar y header del chat ──
 const NAVBAR_HEIGHT = '72px'
 
+const CATEGORIA_OUTFIT_LABEL = {
+  top: 'Superior',
+  bottom: 'Inferior',
+  shoes: 'Calzado',
+  outerwear: 'Abrigo'
+}
+
 // ── Componente PinCard estilo Pinterest ──
 const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit, onGuardar }) => {
   const [menuOpen, setMenuOpen] = React.useState(false)
@@ -147,6 +154,18 @@ const HomePage = () => {
   // ── Estados del clima (Archivo 1) ──
   const [clima, setClima]               = useState(null)
   const [loadingClima, setLoadingClima] = useState(true)
+  const [outfitIA, setOutfitIA]         = useState(null)
+
+  const cargarOutfitDelDia = () => {
+    if (!localStorage.getItem('token')) {
+      setOutfitIA(null)
+      return
+    }
+    climaService.obtenerUbicacion()
+      .then(({ lat, lon }) => climaService.outfitInteligente(lat, lon))
+      .then(data => setOutfitIA(data))
+      .catch(() => setOutfitIA(null))
+  }
 
   // ── Estados de prendas ──
   // prendasPublicas: feed global (todos los usuarios) — pestaña 'Todos'
@@ -198,10 +217,12 @@ const HomePage = () => {
           .then(data => { setMisPrendas(Array.isArray(data) ? data : []); setPrendasMensaje(null) })
           .catch(err => { setMisPrendas([]); setPrendasMensaje(err.response?.status === 401 ? 'login' : 'error') })
           .finally(() => setLoadingPrendas(false))
+        cargarOutfitDelDia()
       }
       if (event.detail.type === 'logout') {
         setPrendasMensaje('login')
         setMisPrendas([])
+        setOutfitIA(null)
       }
     }
 
@@ -225,13 +246,8 @@ const HomePage = () => {
     if (mensajesRef.current) mensajesRef.current.scrollTop = mensajesRef.current.scrollHeight
   }, [mensajes])
 
-  const [outfitIA, setOutfitIA] = useState(null)
-
   useEffect(() => {
-    climaService.obtenerUbicacion()
-      .then(({ lat, lon }) => climaService.outfitInteligente(lat, lon))
-      .then(data => setOutfitIA(data))
-      .catch(() => {})
+    cargarOutfitDelDia()
   }, [])
 
   // ── Lógica del chat
@@ -691,7 +707,7 @@ const HomePage = () => {
                           }
                         </div>
                         <p className="text-xs text-gray-600 text-center max-w-16 truncate">{prenda.nombre}</p>
-                        <span className="text-[0.6rem] text-gray-400 capitalize">{tipo}</span>
+                        <span className="text-[0.6rem] text-gray-400 capitalize">{CATEGORIA_OUTFIT_LABEL[tipo] || tipo}</span>
                       </div>
                     ))}
                   </div>
