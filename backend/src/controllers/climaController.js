@@ -2,6 +2,16 @@ const { getClima } = require('../services/weatherService')
 const { generarOutfitDelDia } = require('../services/outfitAlgorithmService')
 const logger = require('../config/logger')
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+const parsearIds = (valor) => {
+  if (typeof valor !== 'string' || !valor.trim()) return []
+  return valor
+    .split(',')
+    .map((id) => id.trim())
+    .filter((id) => UUID_RE.test(id))
+}
+
 const SUGERENCIAS_GENERICAS = {
   muy_frio: ['abrigo grueso', 'bufanda', 'gorro', 'guantes', 'botas', 'suéter de lana'],
   frio: ['chaqueta', 'suéter', 'jeans', 'zapatillas cerradas', 'bufanda ligera'],
@@ -90,17 +100,18 @@ const climaController = {
 
   async outfitInteligente(req, res) {
     try {
-      const { lat, lon, ciudad } = req.query
+      const { lat, lon, ciudad, excluir } = req.query
       const user_id = req.usuario?.id || req.user?.id
+      const excluirIds = parsearIds(excluir)
 
       if (!user_id) {
         logger.warn('Intento de outfit inteligente sin autenticación')
         return res.status(401).json({ message: 'Falta token de sesión.' })
       }
 
-      logger.info('Generando outfit inteligente', { user_id, lat, lon, ciudad })
+      logger.info('Generando outfit inteligente', { user_id, lat, lon, ciudad, excluirIds })
 
-      const resultado = await generarOutfitDelDia({ user_id, ciudad, lat, lon })
+      const resultado = await generarOutfitDelDia({ user_id, ciudad, lat, lon, excluirIds })
 
       logger.info('Outfit inteligente generado exitosamente', {
         user_id,

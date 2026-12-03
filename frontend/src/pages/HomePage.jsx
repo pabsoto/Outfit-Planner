@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Search, X, Send, ShoppingBag, ExternalLink, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
+import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu, RefreshCw, Pencil } from 'lucide-react'
+import AvatarModel from '../components/Avatar/AvatarModel'
+import AvatarEditor from '../components/Avatar/AvatarEditor'
+import { AVATAR_EVENT, loadAvatar } from '../utils/avatar'
 import logo6 from '../assets/logo6.png'
 import flowerNormal from '../assets/flower2.png'
 import flowerHover from '../assets/flower1.png'
@@ -20,6 +23,14 @@ const CATEGORIA_OUTFIT_LABEL = {
   shoes: 'Calzado',
   outerwear: 'Abrigo'
 }
+
+// Posición y orden de las capas de ropa sobre el avatar.
+const CAPAS_AVATAR = [
+  { categoria: 'bottom',    top: '48%', left: '50%', width: '58%', height: '34%', zIndex: 2 },
+  { categoria: 'top',       top: '25%', left: '50%', width: '62%', height: '31%', zIndex: 3 },
+  { categoria: 'outerwear', top: '21%', left: '50%', width: '74%', height: '43%', zIndex: 4 },
+  { categoria: 'shoes',     top: '80%', left: '50%', width: '54%', height: '15%', zIndex: 5 },
+]
 
 // ── Componente PinCard estilo Pinterest ──
 const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit, onGuardar }) => {
@@ -157,16 +168,76 @@ const HomePage = () => {
   const [clima, setClima]               = useState(null)
   const [loadingClima, setLoadingClima] = useState(true)
   const [outfitIA, setOutfitIA]         = useState(null)
+  const [outfitLoading, setOutfitLoading] = useState(false)
+  const [outfitError, setOutfitError]   = useState(null)
+  const [rotandoCategoria, setRotandoCategoria] = useState(null)
 
-  const cargarOutfitDelDia = () => {
+  // ── Avatar personalizado ──
+  const [avatarConfig, setAvatarConfig] = useState(() => loadAvatar())
+  const [showAvatarEditor, setShowAvatarEditor] = useState(false)
+
+  const obtenerOutfit = async (excluirIds = []) => {
+    const { lat, lon } = await climaService.obtenerUbicacion()
+    return climaService.outfitInteligente(lat, lon, excluirIds)
+  }
+
+  const cargarOutfitDelDia = async (excluirIds = []) => {
     if (!localStorage.getItem('token')) {
       setOutfitIA(null)
-      return
+      return null
     }
-    climaService.obtenerUbicacion()
-      .then(({ lat, lon }) => climaService.outfitInteligente(lat, lon))
-      .then(data => setOutfitIA(data))
-      .catch(() => setOutfitIA(null))
+
+    setOutfitLoading(true)
+    setOutfitError(null)
+
+    try {
+      const data = await obtenerOutfit(excluirIds)
+      setOutfitIA(data)
+      return data
+    } catch (error) {
+      setOutfitError(error?.response?.data?.message || 'No se pudo generar el outfit.')
+      return null
+    } finally {
+      setOutfitLoading(false)
+    }
+  }
+
+  const rotarPrenda = async (categoria) => {
+    const actual = outfitIA?.outfit_del_dia?.[categoria]
+    if (!actual || rotandoCategoria) return
+
+    setRotandoCategoria(categoria)
+    setOutfitError(null)
+
+    try {
+      const nuevo = await obtenerOutfit([actual.id])
+      const nuevaPrenda = nuevo?.outfit_del_dia?.[categoria]
+
+      if (!nuevaPrenda) {
+        setOutfitError(`No hay otra prenda disponible para ${CATEGORIA_OUTFIT_LABEL[categoria] || categoria}.`)
+        return
+      }
+
+      setOutfitIA((prev) => ({
+        ...prev,
+        ...nuevo,
+        outfit_del_dia: {
+          ...prev.outfit_del_dia,
+          [categoria]: nuevaPrenda,
+        },
+      }))
+    } catch (error) {
+      setOutfitError(error?.response?.data?.message || 'No se pudo cambiar la prenda.')
+    } finally {
+      setRotandoCategoria(null)
+    }
+  }
+
+  const generarOtraCombinacion = () => {
+    const idsActuales = Object.values(outfitIA?.outfit_del_dia || {})
+      .map((prenda) => prenda?.id)
+      .filter(Boolean)
+    cargarOutfitDelDia(idsActuales)
   }
 
   // ── Estados de prendas ──
@@ -195,6 +266,20 @@ const HomePage = () => {
     const tab = new URLSearchParams(location.search).get('tab')
     setActiveTab(tab === 'mis-prendas' ? 'mis-prendas' : 'todos')
   }, [location.search])
+
+  // Mantiene el avatar sincronizado si se edita desde otra vista
+  useEffect(() => {
+    const actualizarAvatar = (event) => setAvatarConfig(event.detail || loadAvatar())
+    const recargarAvatar = () => setAvatarConfig(loadAvatar())
+
+    window.addEventListener(AVATAR_EVENT, actualizarAvatar)
+    window.addEventListener('storage', recargarAvatar)
+
+    return () => {
+      window.removeEventListener(AVATAR_EVENT, actualizarAvatar)
+      window.removeEventListener('storage', recargarAvatar)
+    }
+  }, [])
 
   // Efecto PRINCIPAL: Carga prendas públicas + las del usuario si hay token
   useEffect(() => {
@@ -696,29 +781,121 @@ const HomePage = () => {
                 </div>
               )}
 
-              {/* Banner outfit IA — solo en pestaña 'Mis Prendas' */}
+              {/* Tarjeta protagonista: avatar vestido por capas + detalle */}
               {activeTab === 'mis-prendas' && outfitIA && outfitIA.tiene_prendas && (
-                <div className="flex-1 bg-white rounded-2xl shadow-sm border border-[#f6ccfa] px-6 py-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase tracking-widest">Outfit del día ✨</p>
-                      <p className="text-sm font-medium text-gray-700 mt-1">{outfitIA.mensaje}</p>
-                    </div>
-                    <span className="text-xs bg-[#f6ccfa]/50 text-[#9f8aef] px-3 py-1 rounded-full">{outfitIA.consejo}</span>
-                  </div>
-                  <div className="flex gap-3 flex-wrap">
-                    {Object.entries(outfitIA.outfit_del_dia).map(([tipo, prenda]) => (
-                      <div key={tipo} className="flex flex-col items-center gap-1">
-                        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center overflow-hidden">
-                          {prenda.imagen_url
-                            ? <img src={prenda.imagen_url} alt={prenda.nombre} className="w-full h-full object-cover" />
-                            : <div className="w-8 h-8 bg-[#9f8aef]/20 rounded-lg" />
-                          }
-                        </div>
-                        <p className="text-xs text-gray-600 text-center max-w-16 truncate">{prenda.nombre}</p>
-                        <span className="text-[0.6rem] text-gray-400 capitalize">{CATEGORIA_OUTFIT_LABEL[tipo] || tipo}</span>
+                <div className="w-full bg-white rounded-3xl shadow-sm border border-[#f6ccfa] overflow-hidden">
+                  <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+
+                    {/* Columna izquierda: avatar vestido en vivo */}
+                    <div className="relative bg-gradient-to-b from-[#fafafa] via-white to-[#f3f0ff] p-6 min-h-[500px] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-[#f6ccfa]/60">
+                      <div className="absolute top-4 left-5">
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">Outfit del día</p>
+                        <p className="text-sm font-semibold text-[#7c66d6]">Vestido por capas</p>
                       </div>
-                    ))}
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAvatarEditor(true)}
+                        className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-[#9f8aef]/40 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-[#7c66d6] shadow-sm hover:bg-[#9f8aef]/10 transition-colors"
+                      >
+                        <Pencil className="w-3.5 h-3.5" /> Editar mi Avatar
+                      </button>
+
+                      <div className="relative w-full max-w-[290px] aspect-[3/4]">
+                        <AvatarModel config={avatarConfig} className="absolute inset-0 w-full h-full" />
+
+                        {CAPAS_AVATAR.map(({ categoria, ...posicion }) => {
+                          const prenda = outfitIA.outfit_del_dia?.[categoria]
+                          if (!prenda?.imagen_url) return null
+
+                          return (
+                            <div
+                              key={categoria}
+                              className="absolute pointer-events-none"
+                              style={{ ...posicion, transform: 'translateX(-50%)' }}
+                            >
+                              <img
+                                src={prenda.imagen_url}
+                                alt={prenda.nombre}
+                                className="w-full h-full object-contain"
+                                style={{ mixBlendMode: 'multiply' }}
+                              />
+                            </div>
+                          )
+                        })}
+
+                        {outfitLoading && (
+                          <div className="absolute inset-0 rounded-3xl bg-white/60 backdrop-blur-[1px] flex items-center justify-center">
+                            <RefreshCw className="w-7 h-7 text-[#9f8aef] animate-spin" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Columna derecha: clima, prendas y acciones */}
+                    <div className="p-6 flex flex-col gap-5">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f6ccfa]/50 px-3 py-1 text-xs font-bold text-[#7c66d6]">
+                          {outfitIA.clima?.temperatura}°C · {outfitIA.clima?.ciudad}
+                        </span>
+                        <p className="mt-2 text-sm font-medium text-gray-700">{outfitIA.mensaje}</p>
+                      </div>
+
+                      <div className="rounded-2xl bg-[#fafafa] border border-gray-100 p-4">
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-2">Consejo térmico</p>
+                        <p className="text-sm text-gray-600">{outfitIA.consejo}</p>
+                        <p className="mt-1 text-xs text-gray-400 capitalize">
+                          {outfitIA.clima?.descripcion} · {String(outfitIA.clima?.clasificacion || '').replace('_', ' ')}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-3">Prendas sugeridas</p>
+                        <div className="space-y-2.5">
+                          {Object.entries(outfitIA.outfit_del_dia).map(([tipo, prenda]) => (
+                            <div key={tipo} className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-2.5">
+                              <div className="w-14 h-14 rounded-xl overflow-hidden bg-gray-50 flex-shrink-0 flex items-center justify-center">
+                                {prenda.imagen_url
+                                  ? <img src={prenda.imagen_url} alt={prenda.nombre} className="w-full h-full object-cover" />
+                                  : <div className="w-7 h-7 bg-[#9f8aef]/20 rounded-lg" />
+                                }
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-bold text-gray-800 truncate">{prenda.nombre}</p>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                                  {CATEGORIA_OUTFIT_LABEL[tipo] || tipo}
+                                  {prenda.temporada ? ` · ${prenda.temporada}` : ''}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => rotarPrenda(tipo)}
+                                disabled={Boolean(rotandoCategoria) || outfitLoading}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#9f8aef]/40 px-3 py-2 text-[11px] font-bold text-[#7c66d6] hover:bg-[#9f8aef]/10 transition-colors disabled:opacity-50"
+                                title={`Cambiar ${CATEGORIA_OUTFIT_LABEL[tipo] || tipo}`}
+                              >
+                                <RefreshCw className={`w-3.5 h-3.5 ${rotandoCategoria === tipo ? 'animate-spin' : ''}`} />
+                                Cambiar
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {outfitError && (
+                        <p className="text-xs font-medium text-red-500">{outfitError}</p>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={generarOtraCombinacion}
+                        disabled={outfitLoading}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#9f8aef] px-5 py-3 text-sm font-bold text-white hover:bg-[#8a74e0] transition-colors disabled:opacity-60"
+                      >
+                        <RefreshCw className={`w-4 h-4 ${outfitLoading ? 'animate-spin' : ''}`} />
+                        {outfitLoading ? 'Generando combinación...' : 'Generar otra combinación'}
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
@@ -926,6 +1103,11 @@ const HomePage = () => {
           </button>
         </div>
       </div>
+
+      <AvatarEditor
+        open={showAvatarEditor}
+        onClose={() => setShowAvatarEditor(false)}
+      />
 
     </div>
   )

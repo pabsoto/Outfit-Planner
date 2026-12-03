@@ -238,7 +238,7 @@ const construirMensaje = (clima) => {
   }
 }
 
-const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon } = {}) => {
+const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon, excluirIds = [] } = {}) => {
   const climaBase = await obtenerClimaSeguro({ ciudad, lat, lon })
   const clasificacion = clasificarTemperatura(climaBase.temperatura)
   const config = CONFIG_POR_CLASIFICACION[clasificacion] || CONFIG_POR_CLASIFICACION.templado
@@ -272,7 +272,7 @@ const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon } = {}) => {
         user_id,
         categoria,
         temporadas: config.temporadas,
-        excluirIds: idsSeleccionados
+        excluirIds: [...excluirIds, ...idsSeleccionados]
       })
 
       if (prenda) {

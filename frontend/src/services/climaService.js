@@ -77,10 +77,15 @@ const climaService = {
     })
   },
 
-  async outfitInteligente(lat, lon) {
-  const res = await api.get(`/clima/outfit-inteligente?lat=${lat}&lon=${lon}`)
-  return res.data
-}
+  async outfitInteligente(lat, lon, excluirIds = []) {
+    const params = new URLSearchParams()
+    if (lat != null) params.set('lat', lat)
+    if (lon != null) params.set('lon', lon)
+    if (excluirIds.length > 0) params.set('excluir', excluirIds.join(','))
+
+    const res = await api.get(`/clima/outfit-inteligente?${params.toString()}`)
+    return res.data
+  }
 }
 
 export default climaService
