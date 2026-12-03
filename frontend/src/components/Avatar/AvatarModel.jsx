@@ -7,41 +7,30 @@ const AvatarModel = ({ config = {}, className = '' }) => {
   const femenina = config.silueta !== 'masculina'
 
   const torso = femenina
-    ? 'M100 140 C110 128 150 128 160 140 L158 190 C157 215 152 235 150 250 L110 250 C108 235 103 215 102 190 Z'
-    : 'M92 140 C102 126 158 126 168 140 L164 190 C163 218 158 238 156 252 L104 252 C102 238 97 218 96 190 Z'
+    ? 'M96 148 C103 139 117 135 130 135 C143 135 157 139 164 148 C167 171 165 194 161 214 C159 224 155 232 154 238 C161 247 164 260 162 278 C152 287 108 287 98 278 C96 260 99 247 106 238 C105 232 101 224 99 214 C95 194 93 171 96 148 Z'
+    : 'M91 148 C99 137 116 133 130 133 C144 133 161 137 169 148 C172 172 170 196 166 216 C164 228 160 236 158 242 C164 252 165 264 162 278 C150 286 110 286 98 278 C95 264 96 252 102 242 C100 236 96 228 94 216 C90 196 88 172 91 148 Z'
 
-  const cadera = femenina
-    ? 'M108 248 C118 242 142 242 152 248 L156 292 C150 302 110 302 104 292 Z'
-    : 'M106 250 L154 250 L156 286 C146 294 114 294 104 286 Z'
+  const piernaIzq = 'M104 270 C101 306 106 338 110 368 C113 398 111 428 112 452 C112 462 119 467 126 462 C131 455 129 426 132 396 C135 360 141 318 144 272 Z'
+  const piernaDer = 'M156 270 C159 306 154 338 150 368 C147 398 149 428 148 452 C148 462 141 467 134 462 C129 455 131 426 128 396 C125 360 119 318 116 272 Z'
 
-  const brazoIzq = femenina
-    ? 'M102 144 C92 178 86 210 82 242'
-    : 'M94 144 C86 180 80 214 76 246'
-  const brazoDer = femenina
-    ? 'M158 144 C168 178 174 210 178 242'
-    : 'M166 144 C174 180 180 214 184 246'
-
-  const piernaIzq = femenina ? 'M116 286 L112 452' : 'M116 286 L114 452'
-  const piernaDer = femenina ? 'M144 286 L148 452' : 'M144 286 L146 452'
-
-  const grosorBrazo = femenina ? 13 : 17
-  const grosorPierna = femenina ? 18 : 21
+  const brazoIzq = 'M99 154 C89 182 83 214 80 250 C79 266 79 282 81 296'
+  const brazoDer = 'M161 154 C171 182 177 214 180 250 C181 266 181 282 179 296'
 
   const renderCabelloTrasero = () => {
     switch (config.cabello) {
       case 'bob':
         return (
           <path
-            d="M97 58 C92 28 112 14 130 14 C148 14 168 28 163 58 L166 110 C156 124 104 124 94 110 Z"
+            d="M99 64 C95 34 112 18 130 18 C148 18 165 34 161 64 C165 86 163 106 158 122 C150 130 140 133 130 133 C120 133 110 130 102 122 C97 106 95 86 99 64 Z"
             fill={cabello}
           />
         )
       case 'recogido':
         return (
           <>
-            <circle cx="130" cy="25" r="20" fill={cabello} />
+            <circle cx="130" cy="24" r="19" fill={cabello} />
             <path
-              d="M100 58 C98 30 112 16 130 16 C148 16 162 30 160 58 C150 50 110 50 100 58 Z"
+              d="M101 68 C97 40 112 24 130 24 C148 24 163 40 159 68 C157 82 151 92 144 98 C140 87 136 82 130 82 C124 82 120 87 116 98 C109 92 103 82 101 68 Z"
               fill={cabello}
             />
           </>
@@ -49,7 +38,7 @@ const AvatarModel = ({ config = {}, className = '' }) => {
       case 'corto':
         return (
           <path
-            d="M98 58 C94 30 112 14 130 14 C148 14 166 30 162 58 L160 86 C148 72 112 72 100 86 Z"
+            d="M101 68 C98 40 112 24 130 24 C148 24 162 40 159 68 C159 80 156 89 151 95 C146 86 140 82 130 82 C120 82 114 86 109 95 C104 89 101 80 101 68 Z"
             fill={cabello}
           />
         )
@@ -58,81 +47,117 @@ const AvatarModel = ({ config = {}, className = '' }) => {
         return (
           <>
             <path
-              d="M97 58 C90 25 110 12 130 12 C150 12 170 25 163 58 L168 150 C162 178 150 196 142 204 L139 172 L121 172 L118 204 C110 196 98 178 92 150 Z"
+              d="M98 64 C91 32 111 15 130 15 C149 15 169 32 162 64 C171 100 172 142 166 180 C162 200 154 216 144 226 C142 208 138 192 130 184 C122 192 118 208 116 226 C106 216 98 200 94 180 C88 142 89 100 98 64 Z"
               fill={cabello}
             />
             <path
-              d="M99 52 C96 78 99 106 108 124 C104 96 104 70 108 52 Z"
-              fill={cabello}
-              opacity="0.85"
+              d="M96 70 C91 105 93 145 101 176 C97 145 98 105 102 70 Z"
+              fill="#000000"
+              opacity="0.08"
             />
             <path
-              d="M161 52 C164 78 161 106 152 124 C156 96 156 70 152 52 Z"
-              fill={cabello}
-              opacity="0.85"
+              d="M164 70 C169 105 167 145 159 176 C163 145 162 105 158 70 Z"
+              fill="#000000"
+              opacity="0.08"
             />
           </>
         )
     }
   }
 
+  const renderCabelloDelantero = () => {
+    if (config.cabello === 'recogido') {
+      return (
+        <>
+          <path
+            d="M103 78 C99 54 112 38 130 38 C148 38 161 54 157 78 C153 61 144 54 130 54 C116 54 107 61 103 78 Z"
+            fill={cabello}
+          />
+          <path d="M104 66 C99 84 100 102 106 118 C103 100 105 82 110 69 Z" fill={cabello} />
+          <path d="M156 66 C161 84 160 102 154 118 C157 100 155 82 150 69 Z" fill={cabello} />
+        </>
+      )
+    }
+
+    if (config.cabello === 'corto') {
+      return (
+        <>
+          <path
+            d="M104 72 C108 52 118 46 130 46 C142 46 152 52 156 72 C146 62 114 62 104 72 Z"
+            fill={cabello}
+          />
+          <path d="M105 66 C101 80 102 92 106 102 C104 88 106 76 110 68 Z" fill={cabello} />
+          <path d="M155 66 C159 80 158 92 154 102 C156 88 154 76 150 68 Z" fill={cabello} />
+        </>
+      )
+    }
+
+    return (
+      <>
+        <path
+          d="M103 78 C99 54 112 38 130 38 C148 38 161 54 157 78 C153 61 144 54 130 54 C116 54 107 61 103 78 Z"
+          fill={cabello}
+        />
+        <path d="M104 66 C99 84 100 102 106 118 C103 100 105 82 110 69 Z" fill={cabello} />
+        <path d="M156 66 C161 84 160 102 154 118 C157 100 155 82 150 69 Z" fill={cabello} />
+        <path
+          d="M104 62 C109 54 118 49 128 48 C117 52 110 58 106 65 Z"
+          fill="#000000"
+          opacity="0.08"
+        />
+      </>
+    )
+  }
+
   return (
     <svg
       viewBox="0 0 260 520"
       role="img"
-      aria-label="Avatar de moda personalizado"
+      aria-label="Maniquí de moda personalizado"
       className={className}
     >
-      <ellipse cx="130" cy="492" rx="64" ry="10" fill="#e5e7eb" />
+      <ellipse cx="130" cy="494" rx="58" ry="9" fill="#e5e7eb" opacity="0.8" />
 
-      {/* Piernas */}
-      <path d={piernaIzq} stroke={piel} strokeWidth={grosorPierna} strokeLinecap="round" fill="none" />
-      <path d={piernaDer} stroke={piel} strokeWidth={grosorPierna} strokeLinecap="round" fill="none" />
-      <ellipse cx="110" cy="462" rx="17" ry="9" fill={piel} />
-      <ellipse cx="150" cy="462" rx="17" ry="9" fill={piel} />
-
-      {/* Brazos */}
-      <path d={brazoIzq} stroke={piel} strokeWidth={grosorBrazo} strokeLinecap="round" fill="none" />
-      <path d={brazoDer} stroke={piel} strokeWidth={grosorBrazo} strokeLinecap="round" fill="none" />
-      <circle cx="82" cy="244" r={grosorBrazo / 2 + 1} fill={piel} />
-      <circle cx="178" cy="244" r={grosorBrazo / 2 + 1} fill={piel} />
-
-      {/* Torso y cadera */}
-      <path d={torso} fill={piel} />
-      <path d={cadera} fill={piel} />
-
-      {/* Detalles sutiles del cuerpo */}
-      <path d="M112 144 Q130 152 148 144" stroke="#00000018" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M130 210 L130 226" stroke="#00000012" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Cuello y cabeza */}
-      <rect x="119" y="102" width="22" height="26" rx="10" fill={piel} />
-      <circle cx="100" cy="82" r="6" fill={piel} />
-      <circle cx="160" cy="82" r="6" fill={piel} />
-      <ellipse cx="130" cy="78" rx="27" ry="32" fill={piel} />
-
-      {/* Cabello */}
       {renderCabelloTrasero()}
 
-      {/* Flequillo / mechones delanteros */}
-      {config.cabello !== 'recogido' && (
-        <path
-          d={config.cabello === 'bob'
-            ? 'M103 52 C110 36 124 30 130 30 C142 30 152 38 157 54 C146 46 114 46 103 52 Z'
-            : 'M102 54 C110 34 124 28 130 28 C142 28 154 38 158 56 C148 44 112 44 102 54 Z'}
-          fill={cabello}
-        />
-      )}
+      <path d={piernaIzq} fill={piel} />
+      <path d={piernaDer} fill={piel} />
+      <ellipse cx="112" cy="466" rx="16" ry="8" transform="rotate(-4 112 466)" fill={piel} />
+      <ellipse cx="148" cy="466" rx="16" ry="8" transform="rotate(4 148 466)" fill={piel} />
+      <path d="M102 468 Q112 471 122 468" stroke="#00000010" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M138 468 Q148 471 158 468" stroke="#00000010" strokeWidth="1.6" fill="none" strokeLinecap="round" />
 
-      {/* Rostro limpio y minimalista */}
-      <ellipse cx="119" cy="80" rx="2.3" ry="3.1" fill="#3f3a36" />
-      <ellipse cx="141" cy="80" rx="2.3" ry="3.1" fill="#3f3a36" />
-      <path d="M114 72 Q119 69 124 72" stroke="#5b4a3e" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M136 72 Q141 69 146 72" stroke="#5b4a3e" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M130 83 Q127 90 132 90" stroke="#00000022" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      <path d="M123 99 Q130 104 137 99" stroke="#b26a5c" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      <ellipse cx="110" cy="91" rx="5" ry="3" fill="#d98b7a" opacity="0.22" />
-      <ellipse cx="150" cy="91" rx="5" ry="3" fill="#d98b7a" opacity="0.22" />
+      <path d={brazoIzq} stroke={piel} strokeWidth="12.5" strokeLinecap="round" fill="none" />
+      <path d={brazoDer} stroke={piel} strokeWidth="12.5" strokeLinecap="round" fill="none" />
+      <ellipse cx="81" cy="301" rx="6.5" ry="8" fill={piel} />
+      <ellipse cx="179" cy="301" rx="6.5" ry="8" fill={piel} />
+      <path d="M87 176 C84 202 82 228 83 252" stroke="#00000008" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M173 176 C176 202 178 228 177 252" stroke="#00000008" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+
+      <path d={torso} fill={piel} />
+      <path d="M104 236 C116 244 144 244 156 236" stroke="#0000000d" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <path d="M126 256 C128 264 132 264 134 256" stroke="#0000000a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+
+      <path
+        d="M120 106 C120 120 118 132 113 140 C122 146 138 146 147 140 C142 132 140 120 140 106 Z"
+        fill={piel}
+      />
+      <path d="M116 138 C123 143 137 143 144 138" stroke="#00000010" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+
+      <ellipse cx="102" cy="84" rx="5.5" ry="7" fill={piel} />
+      <ellipse cx="158" cy="84" rx="5.5" ry="7" fill={piel} />
+      <path
+        d="M104 82 C104 60 114 45 130 45 C146 45 156 60 156 82 C156 101 146 113 130 113 C114 113 104 101 104 82 Z"
+        fill={piel}
+      />
+      <path
+        d="M104 82 C104 100 112 110 125 113 C115 107 109 97 108 82 Z"
+        fill="#000000"
+        opacity="0.045"
+      />
+      <ellipse cx="130" cy="106" rx="9" ry="3" fill="#000000" opacity="0.04" />
+
+      {renderCabelloDelantero()}
     </svg>
   )
 }

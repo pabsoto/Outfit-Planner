@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu, RefreshCw, Pencil } from 'lucide-react'
 import AvatarModel from '../components/Avatar/AvatarModel'
 import AvatarEditor from '../components/Avatar/AvatarEditor'
+import PrendaRecortada from '../components/PrendaRecortada'
 import { AVATAR_EVENT, loadAvatar } from '../utils/avatar'
 import logo6 from '../assets/logo6.png'
 import flowerNormal from '../assets/flower2.png'
@@ -26,10 +27,10 @@ const CATEGORIA_OUTFIT_LABEL = {
 
 // Posición y orden de las capas de ropa sobre el avatar.
 const CAPAS_AVATAR = [
-  { categoria: 'bottom',    top: '48%', left: '50%', width: '58%', height: '34%', zIndex: 2 },
-  { categoria: 'top',       top: '25%', left: '50%', width: '62%', height: '31%', zIndex: 3 },
-  { categoria: 'outerwear', top: '21%', left: '50%', width: '74%', height: '43%', zIndex: 4 },
-  { categoria: 'shoes',     top: '80%', left: '50%', width: '54%', height: '15%', zIndex: 5 },
+  { categoria: 'bottom',    top: '43%', left: '50%', width: '58%', height: '45%', zIndex: 2 },
+  { categoria: 'top',       top: '25%', left: '50%', width: '64%', height: '24%', zIndex: 3 },
+  { categoria: 'outerwear', top: '25%', left: '50%', width: '76%', height: '40%', zIndex: 4 },
+  { categoria: 'shoes',     top: '83%', left: '50%', width: '54%', height: '12%', zIndex: 5 },
 ]
 
 // ── Componente PinCard estilo Pinterest ──
@@ -814,11 +815,10 @@ const HomePage = () => {
                               className="absolute pointer-events-none"
                               style={{ ...posicion, transform: 'translateX(-50%)' }}
                             >
-                              <img
+                              <PrendaRecortada
                                 src={prenda.imagen_url}
                                 alt={prenda.nombre}
                                 className="w-full h-full object-contain"
-                                style={{ mixBlendMode: 'multiply' }}
                               />
                             </div>
                           )
@@ -856,7 +856,7 @@ const HomePage = () => {
                             <div key={tipo} className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-2.5">
                               <div className="w-14 h-14 rounded-xl overflow-hidden bg-gray-50 flex-shrink-0 flex items-center justify-center">
                                 {prenda.imagen_url
-                                  ? <img src={prenda.imagen_url} alt={prenda.nombre} className="w-full h-full object-cover" />
+                                  ? <PrendaRecortada src={prenda.imagen_url} alt={prenda.nombre} className="w-full h-full object-contain p-1" />
                                   : <div className="w-7 h-7 bg-[#9f8aef]/20 rounded-lg" />
                                 }
                               </div>

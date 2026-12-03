@@ -1,19 +1,19 @@
-const pool = require('./src/config/database')
+﻿const pool = require('./src/config/database')
 
 const EMAIL_OBJETIVO = 'esmeralda.medina.p@ucb.edu.bo'
 const MARCA_SEED = 'Seed Test'
 
 const prendas = [
-  // ── 4 partes superiores ──
+  // â”€â”€ 4 partes superiores â”€â”€
   {
-    nombre: 'Camiseta gráfica blanca',
+    nombre: 'Camiseta grÃ¡fica blanca',
     tipo: 'top',
     categoria: 'camiseta',
     color: 'blanco',
     temporada: 'verano',
-    material: 'algodón',
+    material: 'algodÃ³n',
     talla: 'S',
-    imagen_url: 'https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/camiseta-grafica-blanca.svg',
   },
   {
     nombre: 'Camiseta beige estampada',
@@ -21,9 +21,9 @@ const prendas = [
     categoria: 'camiseta',
     color: 'beige',
     temporada: 'primavera',
-    material: 'algodón',
+    material: 'algodÃ³n',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/camiseta-beige-estampada.svg',
   },
   {
     nombre: 'Sudadera roja oversize',
@@ -31,54 +31,54 @@ const prendas = [
     categoria: 'sudadera',
     color: 'rojo',
     temporada: 'invierno',
-    material: 'algodón',
+    material: 'algodÃ³n',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/sudadera-roja-oversize.svg',
   },
   {
     nombre: 'Blusa blanca con lazo',
     tipo: 'top',
     categoria: 'blusa',
     color: 'blanco',
-    temporada: 'otoño',
+    temporada: 'otoÃ±o',
     material: 'seda',
     talla: 'S',
-    imagen_url: 'https://images.unsplash.com/photo-1608234807905-4466023792f5?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/blusa-blanca-lazo.svg',
   },
 
-  // ── 3 partes inferiores ──
+  // â”€â”€ 3 partes inferiores â”€â”€
   {
     nombre: 'Jeans rectos',
     tipo: 'bottom',
     categoria: 'jeans',
     color: 'azul',
-    temporada: 'todo el año',
+    temporada: 'todo el aÃ±o',
     material: 'denim',
     talla: '28',
-    imagen_url: 'https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/jeans-rectos.svg',
   },
   {
     nombre: 'Falda midi negra',
     tipo: 'bottom',
     categoria: 'falda',
     color: 'negro',
-    temporada: 'otoño',
-    material: 'poliéster',
+    temporada: 'otoÃ±o',
+    material: 'poliÃ©ster',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/falda-midi-negra.svg',
   },
   {
-    nombre: 'Pantalón jogger rosado',
+    nombre: 'PantalÃ³n jogger rosado',
     tipo: 'bottom',
     categoria: 'pantalon',
     color: 'rosado',
     temporada: 'primavera',
-    material: 'algodón',
+    material: 'algodÃ³n',
     talla: 'S',
-    imagen_url: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/pantalon-jogger-rosado.svg',
   },
 
-  // ── 3 abrigos / chaquetas ──
+  // â”€â”€ 3 abrigos / chaquetas â”€â”€
   {
     nombre: 'Poncho tejido crema',
     tipo: 'outerwear',
@@ -87,7 +87,7 @@ const prendas = [
     temporada: 'invierno',
     material: 'lana',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/poncho-tejido-crema.svg',
   },
   {
     nombre: 'Abrigo largo azul',
@@ -97,29 +97,29 @@ const prendas = [
     temporada: 'invierno',
     material: 'lana',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/abrigo-largo-azul.svg',
   },
   {
-    nombre: 'Bomber marrón',
+    nombre: 'Bomber marrÃ³n',
     tipo: 'outerwear',
     categoria: 'chaqueta',
-    color: 'marrón',
-    temporada: 'otoño',
-    material: 'poliéster',
+    color: 'marrÃ³n',
+    temporada: 'otoÃ±o',
+    material: 'poliÃ©ster',
     talla: 'M',
-    imagen_url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/bomber-marron.svg',
   },
 
-  // ── 4 pares de calzado ──
+  // â”€â”€ 4 pares de calzado â”€â”€
   {
     nombre: 'Botines marrones',
     tipo: 'shoes',
     categoria: 'botines',
-    color: 'marrón',
+    color: 'marrÃ³n',
     temporada: 'invierno',
     material: 'cuero',
     talla: '38',
-    imagen_url: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/botines-marrones.svg',
   },
   {
     nombre: 'Tacones florales azules',
@@ -127,9 +127,9 @@ const prendas = [
     categoria: 'tacones',
     color: 'azul',
     temporada: 'primavera',
-    material: 'satín',
+    material: 'satÃ­n',
     talla: '37',
-    imagen_url: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/tacones-florales-azules.svg',
   },
   {
     nombre: 'Zapatillas chunky multicolor',
@@ -139,7 +139,7 @@ const prendas = [
     temporada: 'verano',
     material: 'malla',
     talla: '38',
-    imagen_url: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/zapatillas-chunky-multicolor.svg',
   },
   {
     nombre: 'Zapatillas pastel',
@@ -149,7 +149,7 @@ const prendas = [
     temporada: 'verano',
     material: 'cuero',
     talla: '39',
-    imagen_url: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+    imagen_url: '/uploads/seed/zapatillas-pastel.svg',
   },
 ]
 
@@ -228,7 +228,7 @@ const main = async () => {
     try {
       await client.query('ROLLBACK')
     } catch {
-      // Sin transacción activa
+      // Sin transacciÃ³n activa
     }
     console.error('Error al sembrar prendas:', error.message)
     process.exitCode = 1
