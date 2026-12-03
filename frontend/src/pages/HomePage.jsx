@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import Masonry from 'react-masonry-css'
 import { Search, X, Send, ShoppingBag, ExternalLink, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
 import logo6 from '../assets/logo6.png'
@@ -140,7 +140,10 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
 
 const HomePage = () => {
   const navigate = useNavigate()
-  const [activeTab, setActiveTab]       = useState('todos')
+  const location = useLocation()
+  const [activeTab, setActiveTab]       = useState(() =>
+    new URLSearchParams(location.search).get('tab') === 'mis-prendas' ? 'mis-prendas' : 'todos'
+  )
   const [isHovered, setIsHovered]       = useState(false)
   const [isChatOpen, setIsChatOpen]     = useState(false)
   const [isMenuOpen, setIsMenuOpen]     = useState(false)
@@ -187,6 +190,12 @@ const HomePage = () => {
       .catch(() => {})
       .finally(() => setLoadingClima(false))
   }, [])
+
+  // Permite entrar directo al Outfit del Día con /?tab=mis-prendas
+  useEffect(() => {
+    const tab = new URLSearchParams(location.search).get('tab')
+    setActiveTab(tab === 'mis-prendas' ? 'mis-prendas' : 'todos')
+  }, [location.search])
 
   // Efecto PRINCIPAL: Carga prendas públicas + las del usuario si hay token
   useEffect(() => {
@@ -319,6 +328,11 @@ const HomePage = () => {
     { id: 'todos',      label: 'Todos'      },
     { id: 'mis-prendas', label: 'Mis Prendas' },
   ]
+
+  const cambiarTab = (tabId) => {
+    setActiveTab(tabId)
+    navigate(tabId === 'mis-prendas' ? '/?tab=mis-prendas' : '/', { replace: true })
+  }
 
   const shopButtons = [
     { 
@@ -493,7 +507,7 @@ const HomePage = () => {
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => cambiarTab(tab.id)}
                   className={`px-4 py-2 font-medium transition-all duration-300 rounded-2xl ${
                     activeTab === tab.id
                       ? 'bg-[#9f8aef] text-white'
@@ -586,7 +600,7 @@ const HomePage = () => {
                     <button
                       key={tab.id}
                       onClick={() => {
-                        setActiveTab(tab.id)
+                        cambiarTab(tab.id)
                         setIsMenuOpen(false)
                       }}
                       className={`w-full text-left px-4 py-3 font-medium transition-all duration-300 rounded-xl ${
