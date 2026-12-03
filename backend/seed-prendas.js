@@ -4,152 +4,132 @@ const EMAIL_OBJETIVO = 'esmeralda.medina.p@ucb.edu.bo'
 const MARCA_SEED = 'Seed Test'
 
 const prendas = [
-  // â”€â”€ 4 partes superiores â”€â”€
+  // ── 3 partes superiores ──
   {
-    nombre: 'Camiseta grÃ¡fica blanca',
+    nombre: 'Camiseta blanca básica',
     tipo: 'top',
     categoria: 'camiseta',
     color: 'blanco',
+    temporada: 'todo el año',
+    material: 'algodón',
+    talla: 'M',
+    imagen_url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    nombre: 'Camiseta negra',
+    tipo: 'top',
+    categoria: 'camiseta',
+    color: 'negro',
     temporada: 'verano',
-    material: 'algodÃ³n',
+    material: 'algodón',
     talla: 'S',
-    imagen_url: '/uploads/seed/camiseta-grafica-blanca.svg',
+    imagen_url: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80',
   },
   {
-    nombre: 'Camiseta beige estampada',
+    nombre: 'Camisa celeste de lino',
     tipo: 'top',
-    categoria: 'camiseta',
-    color: 'beige',
+    categoria: 'camisa',
+    color: 'celeste',
     temporada: 'primavera',
-    material: 'algodÃ³n',
+    material: 'lino',
     talla: 'M',
-    imagen_url: '/uploads/seed/camiseta-beige-estampada.svg',
-  },
-  {
-    nombre: 'Sudadera roja oversize',
-    tipo: 'top',
-    categoria: 'sudadera',
-    color: 'rojo',
-    temporada: 'invierno',
-    material: 'algodÃ³n',
-    talla: 'M',
-    imagen_url: '/uploads/seed/sudadera-roja-oversize.svg',
-  },
-  {
-    nombre: 'Blusa blanca con lazo',
-    tipo: 'top',
-    categoria: 'blusa',
-    color: 'blanco',
-    temporada: 'otoÃ±o',
-    material: 'seda',
-    talla: 'S',
-    imagen_url: '/uploads/seed/blusa-blanca-lazo.svg',
+    imagen_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
   },
 
-  // â”€â”€ 3 partes inferiores â”€â”€
+  // ── 3 partes inferiores ──
   {
-    nombre: 'Jeans rectos',
+    nombre: 'Jeans azul clásico',
     tipo: 'bottom',
     categoria: 'jeans',
     color: 'azul',
-    temporada: 'todo el aÃ±o',
+    temporada: 'todo el año',
     material: 'denim',
-    talla: '28',
-    imagen_url: '/uploads/seed/jeans-rectos.svg',
+    talla: '32',
+    imagen_url: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',
   },
   {
-    nombre: 'Falda midi negra',
-    tipo: 'bottom',
-    categoria: 'falda',
-    color: 'negro',
-    temporada: 'otoÃ±o',
-    material: 'poliÃ©ster',
-    talla: 'M',
-    imagen_url: '/uploads/seed/falda-midi-negra.svg',
-  },
-  {
-    nombre: 'PantalÃ³n jogger rosado',
+    nombre: 'Pantalón negro de vestir',
     tipo: 'bottom',
     categoria: 'pantalon',
-    color: 'rosado',
-    temporada: 'primavera',
-    material: 'algodÃ³n',
+    color: 'negro',
+    temporada: 'otoño',
+    material: 'poliéster',
+    talla: 'M',
+    imagen_url: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    nombre: 'Shorts denim',
+    tipo: 'bottom',
+    categoria: 'short',
+    color: 'azul',
+    temporada: 'verano',
+    material: 'denim',
     talla: 'S',
-    imagen_url: '/uploads/seed/pantalon-jogger-rosado.svg',
+    imagen_url: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=600&q=80',
   },
 
-  // â”€â”€ 3 abrigos / chaquetas â”€â”€
+  // ── 3 abrigos / chaquetas ──
   {
-    nombre: 'Poncho tejido crema',
-    tipo: 'outerwear',
-    categoria: 'poncho',
-    color: 'crema',
-    temporada: 'invierno',
-    material: 'lana',
-    talla: 'M',
-    imagen_url: '/uploads/seed/poncho-tejido-crema.svg',
-  },
-  {
-    nombre: 'Abrigo largo azul',
-    tipo: 'outerwear',
-    categoria: 'abrigo',
-    color: 'azul',
-    temporada: 'invierno',
-    material: 'lana',
-    talla: 'M',
-    imagen_url: '/uploads/seed/abrigo-largo-azul.svg',
-  },
-  {
-    nombre: 'Bomber marrÃ³n',
+    nombre: 'Chaqueta de cuero marrón',
     tipo: 'outerwear',
     categoria: 'chaqueta',
-    color: 'marrÃ³n',
-    temporada: 'otoÃ±o',
-    material: 'poliÃ©ster',
-    talla: 'M',
-    imagen_url: '/uploads/seed/bomber-marron.svg',
-  },
-
-  // â”€â”€ 4 pares de calzado â”€â”€
-  {
-    nombre: 'Botines marrones',
-    tipo: 'shoes',
-    categoria: 'botines',
-    color: 'marrÃ³n',
-    temporada: 'invierno',
+    color: 'marrón',
+    temporada: 'otoño',
     material: 'cuero',
-    talla: '38',
-    imagen_url: '/uploads/seed/botines-marrones.svg',
+    talla: 'M',
+    imagen_url: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
   },
   {
-    nombre: 'Tacones florales azules',
-    tipo: 'shoes',
-    categoria: 'tacones',
+    nombre: 'Chaqueta denim',
+    tipo: 'outerwear',
+    categoria: 'chaqueta',
     color: 'azul',
     temporada: 'primavera',
-    material: 'satÃ­n',
-    talla: '37',
-    imagen_url: '/uploads/seed/tacones-florales-azules.svg',
+    material: 'denim',
+    talla: 'M',
+    imagen_url: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=80',
   },
   {
-    nombre: 'Zapatillas chunky multicolor',
+    nombre: 'Abrigo beige largo',
+    tipo: 'outerwear',
+    categoria: 'abrigo',
+    color: 'beige',
+    temporada: 'invierno',
+    material: 'lana',
+    talla: 'L',
+    imagen_url: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80',
+  },
+
+  // ── 3 pares de zapatos ──
+  {
+    nombre: 'Zapatillas rojas deportivas',
     tipo: 'shoes',
     categoria: 'zapatillas',
-    color: 'multicolor',
-    temporada: 'verano',
+    color: 'rojo',
+    temporada: 'todo el año',
     material: 'malla',
-    talla: '38',
-    imagen_url: '/uploads/seed/zapatillas-chunky-multicolor.svg',
+    talla: '42',
+    imagen_url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
   },
   {
-    nombre: 'Zapatillas pastel',
+    nombre: 'Zapatillas blancas urbanas',
     tipo: 'shoes',
     categoria: 'zapatillas',
-    color: 'pastel',
+    color: 'blanco',
     temporada: 'verano',
     material: 'cuero',
-    talla: '39',
-    imagen_url: '/uploads/seed/zapatillas-pastel.svg',
+    talla: '41',
+    imagen_url: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    nombre: 'Botas marrones',
+    tipo: 'shoes',
+    categoria: 'botas',
+    color: 'marrón',
+    temporada: 'invierno',
+    material: 'cuero',
+    talla: '42',
+    imagen_url: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=600&q=80',
   },
 ]
 
@@ -179,8 +159,6 @@ const main = async () => {
 
     await client.query('BEGIN')
 
-    // Solo borra las prendas creadas por este script (marca "Seed Test").
-    // Las prendas subidas manualmente por la usuaria quedan intactas.
     const eliminadas = await client.query(
       'DELETE FROM prendas WHERE user_id = $1 AND marca = $2 RETURNING id',
       [usuario.id, MARCA_SEED]
@@ -222,13 +200,13 @@ const main = async () => {
     await client.query('COMMIT')
 
     console.log(`Prendas de seed eliminadas previamente: ${eliminadas.rowCount}`)
-    console.log(`Prendas femeninas insertadas: ${insertadas.rowCount}`)
+    console.log(`Prendas insertadas: ${insertadas.rowCount}`)
     console.table(insertadas.rows)
   } catch (error) {
     try {
       await client.query('ROLLBACK')
     } catch {
-      // Sin transacciÃ³n activa
+      // Sin transacción activa
     }
     console.error('Error al sembrar prendas:', error.message)
     process.exitCode = 1

@@ -20,6 +20,7 @@ export const COLORES_CABELLO = [
 ]
 
 export const TONOS_PIEL = [
+  { id: 'neutro', label: 'Neutro', hex: '#e8c7b0' },
   { id: 'clara', label: 'Clara', hex: '#f3d3bd' },
   { id: 'media', label: 'Media', hex: '#d9a273' },
   { id: 'trigueña', label: 'Trigueña', hex: '#b87b4f' },
@@ -30,7 +31,7 @@ export const AVATAR_POR_DEFECTO = {
   silueta: 'femenina',
   cabello: 'largo-ondulado',
   colorCabello: 'castaño',
-  tonoPiel: 'media',
+  tonoPiel: 'neutro',
 }
 
 const obtenerUsuarioId = () => {
@@ -84,4 +85,4 @@ export const getHairHex = (id) =>
   COLORES_CABELLO.find((c) => c.id === id)?.hex || COLORES_CABELLO[0].hex
 
 export const getSkinHex = (id) =>
-  TONOS_PIEL.find((t) => t.id === id)?.hex || TONOS_PIEL[1].hex
+  TONOS_PIEL.find((t) => t.id === id)?.hex || '#e8c7b0'
