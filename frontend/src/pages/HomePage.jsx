@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import Masonry from 'react-masonry-css'
 import { Search, X, Send, ShoppingBag, ExternalLink, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
 import logo6 from '../assets/logo6.png'
 import flowerNormal from '../assets/flower2.png'
@@ -54,13 +53,13 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
   const esMio = String(item.user_id) === String(miUserId)
 
   return (
-    <div className="mb-4 break-inside-avoid group/pin cursor-pointer" onClick={onNavigate}>
+    <div className="group/pin cursor-pointer flex flex-col h-full" onClick={onNavigate}>
 
       {/* ── Imagen ── */}
-      <div className="relative rounded-2xl overflow-hidden">
+      <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-gray-100">
         {item.imagen_url
-          ? <img src={item.imagen_url} alt={item.nombre} className="w-full object-cover transition-transform duration-500 group-hover/pin:scale-105" />
-          : <div className="w-full h-48 bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
+          ? <img src={item.imagen_url} alt={item.nombre} className="w-full h-full object-cover transition-transform duration-500 group-hover/pin:scale-105" />
+          : <div className="w-full h-full bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
         }
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 rounded-2xl" />
 
@@ -350,10 +349,6 @@ const HomePage = () => {
       shape: 'square'
     },
   ]
-
-  const breakpointColumnsObj = isChatOpen
-    ? { default: 3, 1200: 2, 900: 2, 600: 1, 400: 1 }
-    : { default: 5, 1200: 4, 900: 3, 600: 2, 400: 1 }
 
   // ── Estado de búsqueda ──
   const [busqueda, setBusqueda] = useState('')
@@ -778,9 +773,9 @@ const HomePage = () => {
                   </div>
                 )}
 
-                {/* Grid Masonry — estilo Pinterest puro */}
+                {/* Grid responsivo — tarjetas proporcionadas estilo Pinterest */}
                 {prendasMostradas.length > 0 && (
-                  <Masonry breakpointCols={breakpointColumnsObj} className="flex gap-4" columnClassName="flex-1">
+                  <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ${isChatOpen ? 'lg:grid-cols-3' : 'lg:grid-cols-5'} gap-6 items-start`}>
                     {prendasMostradas.map(item => (
                       <PinCard
                         key={item.id}
@@ -793,7 +788,7 @@ const HomePage = () => {
                         onGuardar={e => toggleGuardar(e, item.id)}
                       />
                     ))}
-                  </Masonry>
+                  </div>
                 )}
               </>
             )}
