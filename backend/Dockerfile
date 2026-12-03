@@ -7,6 +7,9 @@ RUN npm ci --omit=dev
 
 COPY . .
 
+RUN mkdir -p /app/logs /app/uploads \
+  && chown -R node:node /app/logs /app/uploads
+
 EXPOSE 3000
 
 USER node
