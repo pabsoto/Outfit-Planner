@@ -77,11 +77,12 @@ const climaService = {
     })
   },
 
-  async outfitInteligente(lat, lon, excluirIds = []) {
+  async outfitInteligente(lat, lon, excluirIds = [], incluirAbrigo) {
     const params = new URLSearchParams()
     if (lat != null) params.set('lat', lat)
     if (lon != null) params.set('lon', lon)
     if (excluirIds.length > 0) params.set('excluir', excluirIds.join(','))
+    if (typeof incluirAbrigo === 'boolean') params.set('incluirAbrigo', String(incluirAbrigo))
 
     const res = await api.get(`/clima/outfit-inteligente?${params.toString()}`)
     return res.data

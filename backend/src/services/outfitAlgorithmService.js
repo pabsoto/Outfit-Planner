@@ -238,7 +238,7 @@ const construirMensaje = (clima) => {
   }
 }
 
-const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon, excluirIds = [] } = {}) => {
+const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon, excluirIds = [], incluirAbrigo } = {}) => {
   const climaBase = await obtenerClimaSeguro({ ciudad, lat, lon })
   const clasificacion = clasificarTemperatura(climaBase.temperatura)
   const config = CONFIG_POR_CLASIFICACION[clasificacion] || CONFIG_POR_CLASIFICACION.templado
@@ -247,6 +247,15 @@ const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon, excluirIds = [] 
     ...climaBase,
     clasificacion,
     temporadas: config.temporadas
+  }
+
+  // El usuario puede forzar un look de 3 prendas (sin capa) o de 4 (con capa),
+  // independientemente de lo que sugiera la clasificación del clima.
+  let categorias = [...config.categorias]
+  if (incluirAbrigo === false) {
+    categorias = categorias.filter((categoria) => categoria !== 'outerwear')
+  } else if (incluirAbrigo === true && !categorias.includes('outerwear')) {
+    categorias.unshift('outerwear')
   }
 
   const mensaje = construirMensaje(clima)
@@ -260,13 +269,13 @@ const generarOutfitDelDia = async ({ user_id, ciudad, lat, lon, excluirIds = [] 
       mensaje,
       tiene_prendas: false,
       consejo: 'Inicia sesión y añade prendas a tu clóset para recibir un outfit personalizado.',
-      faltantes: config.categorias
+      faltantes: categorias
     }
   }
 
   const idsSeleccionados = []
 
-  for (const categoria of config.categorias) {
+  for (const categoria of categorias) {
     try {
       const prenda = await seleccionarPrendaPorCategoria({
         user_id,

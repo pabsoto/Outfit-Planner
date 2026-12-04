@@ -49,6 +49,13 @@ router.get('/coordenadas/outfit', aiLimiter, optionalAuth, climaController.outfi
  *         schema:
  *           type: string
  *         example: "-68.1500"
+ *       - in: query
+ *         name: incluirAbrigo
+ *         required: false
+ *         description: true = look completo (4 prendas con capa), false = look ligero (3 prendas)
+ *         schema:
+ *           type: boolean
+ *         example: true
  *     responses:
  *       200:
  *         description: Outfit personalizado con prendas reales

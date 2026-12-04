@@ -12,6 +12,12 @@ const parsearIds = (valor) => {
     .filter((id) => UUID_RE.test(id))
 }
 
+const parsearBooleano = (valor) => {
+  if (valor === 'true' || valor === '1') return true
+  if (valor === 'false' || valor === '0') return false
+  return undefined
+}
+
 const SUGERENCIAS_GENERICAS = {
   muy_frio: ['abrigo grueso', 'bufanda', 'gorro', 'guantes', 'botas', 'suéter de lana'],
   frio: ['chaqueta', 'suéter', 'jeans', 'zapatillas cerradas', 'bufanda ligera'],
@@ -100,18 +106,26 @@ const climaController = {
 
   async outfitInteligente(req, res) {
     try {
-      const { lat, lon, ciudad, excluir } = req.query
+      const { lat, lon, ciudad, excluir, incluirAbrigo } = req.query
       const user_id = req.usuario?.id || req.user?.id
       const excluirIds = parsearIds(excluir)
+      const incluirAbrigoBool = parsearBooleano(incluirAbrigo)
 
       if (!user_id) {
         logger.warn('Intento de outfit inteligente sin autenticación')
         return res.status(401).json({ message: 'Falta token de sesión.' })
       }
 
-      logger.info('Generando outfit inteligente', { user_id, lat, lon, ciudad, excluirIds })
+      logger.info('Generando outfit inteligente', { user_id, lat, lon, ciudad, excluirIds, incluirAbrigoBool })
 
-      const resultado = await generarOutfitDelDia({ user_id, ciudad, lat, lon, excluirIds })
+      const resultado = await generarOutfitDelDia({
+        user_id,
+        ciudad,
+        lat,
+        lon,
+        excluirIds,
+        incluirAbrigo: incluirAbrigoBool
+      })
 
       logger.info('Outfit inteligente generado exitosamente', {
         user_id,
