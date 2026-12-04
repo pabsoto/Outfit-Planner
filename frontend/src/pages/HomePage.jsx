@@ -1,10 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
-import AvatarEditor from '../components/Avatar/AvatarEditor'
 import OutfitDelDia from '../components/Outfit/OutfitDelDia'
 import { CATEGORIA_OUTFIT_LABEL } from '../utils/outfit'
-import { AVATAR_EVENT, loadAvatar } from '../utils/avatar'
 import logo6 from '../assets/logo6.png'
 import flowerNormal from '../assets/flower2.png'
 import flowerHover from '../assets/flower1.png'
@@ -161,10 +159,6 @@ const HomePage = () => {
   const [modoOutfit, setModoOutfit]         = useState('completo')
   const [abrigoActivo, setAbrigoActivo]     = useState(true)
 
-  // ── Avatar personalizado ──
-  const [avatarConfig, setAvatarConfig] = useState(() => loadAvatar())
-  const [showAvatarEditor, setShowAvatarEditor] = useState(false)
-
   const obtenerOutfit = async (excluirIds = [], incluirAbrigo = modoOutfit === 'completo' && abrigoActivo) => {
     const { lat, lon } = await climaService.obtenerUbicacion()
     return climaService.outfitInteligente(lat, lon, excluirIds, incluirAbrigo)
@@ -289,20 +283,6 @@ const HomePage = () => {
     const tab = new URLSearchParams(location.search).get('tab')
     setActiveTab(tab === 'mis-prendas' ? 'mis-prendas' : 'todos')
   }, [location.search])
-
-  // Mantiene el avatar sincronizado si se edita desde otra vista
-  useEffect(() => {
-    const actualizarAvatar = (event) => setAvatarConfig(event.detail || loadAvatar())
-    const recargarAvatar = () => setAvatarConfig(loadAvatar())
-
-    window.addEventListener(AVATAR_EVENT, actualizarAvatar)
-    window.addEventListener('storage', recargarAvatar)
-
-    return () => {
-      window.removeEventListener(AVATAR_EVENT, actualizarAvatar)
-      window.removeEventListener('storage', recargarAvatar)
-    }
-  }, [])
 
   // Efecto PRINCIPAL: Carga prendas públicas + las del usuario si hay token
   useEffect(() => {
@@ -804,7 +784,7 @@ const HomePage = () => {
                 </div>
               )}
 
-              {/* Tarjeta protagonista: collage flat-lay + carrusel de prendas */}
+              {/* Tarjeta protagonista: vestidor interactivo con maniquí central */}
               {activeTab === 'mis-prendas' && outfitIA && outfitIA.tiene_prendas && (
                 <OutfitDelDia
                   outfit={outfitIA}
@@ -814,14 +794,11 @@ const HomePage = () => {
                   rotandoCategoria={rotandoCategoria}
                   modo={modoOutfit}
                   abrigoActivo={abrigoActivo}
-                  avatarConfig={avatarConfig}
                   onModoChange={cambiarModoOutfit}
                   onAbrigoToggle={alternarAbrigo}
                   onGenerarOtra={generarOtraCombinacion}
                   onRotarPrenda={rotarPrenda}
                   onSeleccionarPrenda={seleccionarPrenda}
-                  onEditarAvatar={() => setShowAvatarEditor(true)}
-                  onAvatarChange={setAvatarConfig}
                 />
               )}
 
@@ -1028,11 +1005,6 @@ const HomePage = () => {
           </button>
         </div>
       </div>
-
-      <AvatarEditor
-        open={showAvatarEditor}
-        onClose={() => setShowAvatarEditor(false)}
-      />
 
     </div>
   )
