@@ -7,7 +7,7 @@ import { normalizeForDb, alignValueToOptions } from '../utils/normalizeForDb'
 import { Shirt } from 'lucide-react'
 
 
-const tipos = ['Superior', 'Inferior', 'Calzado', 'Accesorio', 'Otros']
+const tipos = ['Superior', 'Inferior', 'Calzado', 'Accesorio', 'Prendas exteriores', 'Otros']
 const categorias = ['Camisa', 'Polera', 'Pantalón', 'Shorts', 'Vestido','Chompa' ,'Abrigo', 'Falda', 'Blusa', 'Jeans', 'Chaquetas',  'Bolso',  'Bufanda',  'Guantes']
 const tallas = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const temporadas = ['Primavera', 'Verano', 'Otoño', 'Invierno']
@@ -29,9 +29,35 @@ const COLORES_SWATCHES = [
   { label: 'Marrón', hex: '#78350F' }
 ]
 
+const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
+
+const normalizarHex = (valor) => {
+  const raw = String(valor || '').trim()
+  if (!HEX_RE.test(raw)) return null
+  if (raw.length === 4) {
+    return `#${raw[1]}${raw[1]}${raw[2]}${raw[2]}${raw[3]}${raw[3]}`.toUpperCase()
+  }
+  return raw.toUpperCase()
+}
+
+const hexDesdeColor = (valor) => {
+  const hex = normalizarHex(valor)
+  if (hex) return hex
+  const normalizado = normalizeForDb(valor)
+  const conocido = COLORES_SWATCHES.find(
+    (color) => normalizeForDb(color.label) === normalizado
+  )
+  return conocido?.hex || '#774D78'
+}
+
+const nombreColorConocido = (hex) => {
+  const objetivo = normalizarHex(hex)
+  if (!objetivo) return null
+  return COLORES_SWATCHES.find((color) => normalizarHex(color.hex) === objetivo)?.label || null
+}
+
 const OPT_TIPOS = tipos.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_CATEGORIAS = categorias.map((c) => ({ value: normalizeForDb(c), label: c }))
-const OPT_COLORES = COLORES_SWATCHES.map((c) => ({ value: normalizeForDb(c.label), label: c.label }))
 const OPT_TALLAS = tallas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_TEMPORADAS = temporadas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_MATERIALES = materiales.map((m) => ({ value: normalizeForDb(m), label: m }))
@@ -89,44 +115,52 @@ function CustomSelect({ name, value, onChange, options, placeholder }) {
   )
 }
 
-function ColorSwatches({ value, onChange }) {
-  const seleccionado = COLORES_SWATCHES.find(
-    (color) => normalizeForDb(color.label) === normalizeForDb(value)
-  )
+function ColorPicker({ value, onChange }) {
+  const hex = hexDesdeColor(value)
+  const nombre = nombreColorConocido(hex)
+  const valorMostrado = value ? (normalizarHex(value) ? hex : nombre || String(value)) : 'Sin seleccionar'
+
+  const handleColor = (event) => {
+    onChange({ target: { name: 'color', value: event.target.value.toUpperCase() } })
+  }
 
   return (
     <div className="col-span-2">
       <div className="flex items-center justify-between mb-2 px-1">
         <span className="text-sm font-semibold text-gray-700">Color</span>
-        <span className="text-sm font-bold text-[#774D78]">
-          {seleccionado ? `Color: ${seleccionado.label}` : 'Color: Sin seleccionar'}
-        </span>
+        <span className="text-sm font-bold text-[#774D78]">{valorMostrado}</span>
       </div>
 
-      <div className="grid grid-cols-7 sm:grid-cols-9 gap-2.5 rounded-xl border-2 border-[#f6ccfa] bg-white p-3 shadow-[inset_0_0_24px_rgba(246,204,250,0.4)]">
-        {COLORES_SWATCHES.map((color) => {
-          const activo = seleccionado?.label === color.label
+      <div className="flex items-center gap-4 rounded-xl border-2 border-[#f6ccfa] bg-white p-4 shadow-[inset_0_0_24px_rgba(246,204,250,0.4)]">
+        <label
+          className="relative w-16 h-16 rounded-full cursor-pointer shrink-0 shadow-inner ring-2 ring-white"
+          style={{
+            background:
+              'conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)'
+          }}
+          title="Elegir color libre"
+        >
+          <input
+            type="color"
+            value={hex}
+            onChange={handleColor}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            aria-label="Selector de color libre"
+          />
+        </label>
 
-          return (
-            <button
-              key={color.label}
-              type="button"
-              onClick={() => onChange({ target: { name: 'color', value: normalizeForDb(color.label) } })}
-              title={color.label}
-              aria-label={`Color ${color.label}`}
-              aria-pressed={activo}
-              className={`relative w-8 h-8 rounded-full border-2 transition-all duration-200 ${
-                activo
-                  ? 'ring-2 ring-[#774D78] scale-110 border-white'
-                  : 'border-white hover:scale-105'
-              }`}
-              style={{
-                backgroundColor: color.hex,
-                boxShadow: color.label === 'Blanco' ? 'inset 0 0 0 1px #e5e7eb' : undefined
-              }}
-            />
-          )
-        })}
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className="w-10 h-10 rounded-full border-2 border-white shadow ring-1 ring-[#774D78]/20 shrink-0"
+            style={{ backgroundColor: hex }}
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-gray-500">Tono elegido</p>
+            <p className="text-sm font-bold text-[#774D78] font-mono">{hex}</p>
+            {nombre && <p className="text-[11px] text-gray-500">Coincide con {nombre}</p>}
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -186,7 +220,7 @@ const AddPrenda = () => {
           nombre: p.nombre || '',
           tipo: alignValueToOptions(p.tipo, OPT_TIPOS),
           categoria: alignValueToOptions(p.categoria, OPT_CATEGORIAS),
-          color: alignValueToOptions(p.color, OPT_COLORES),
+          color: p.color || '',
           talla: alignValueToOptions(p.talla, OPT_TALLAS),
           temporada: alignValueToOptions(p.temporada, OPT_TEMPORADAS),
           marca: p.marca || '',
@@ -569,7 +603,7 @@ const AddPrenda = () => {
                   </div>
                 </div>
 
-                <ColorSwatches value={formData.color} onChange={handleInputChange} />
+                <ColorPicker value={formData.color} onChange={handleInputChange} />
 
                 <CustomSelect
                   name="categoria"

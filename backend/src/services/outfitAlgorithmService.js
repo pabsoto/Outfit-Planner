@@ -57,7 +57,9 @@ const CATEGORIAS = {
     'sandalia', 'sandalias', 'bota', 'botas', 'tenis'
   ],
   outerwear: [
-    'outerwear', 'abrigo', 'chaqueta', 'chaquetas', 'exterior',
+    'outerwear', 'abrigo', 'abrigos', 'chaqueta', 'chaquetas', 'exterior',
+    'prendas exteriores', 'prenda exterior', 'prendas de exterior',
+    'gabardina', 'gabardinas', 'blazer', 'blazers',
     'coat', 'jacket', 'chamarra', 'parka', 'cortavientos'
   ]
 }

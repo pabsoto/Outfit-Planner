@@ -1,7 +1,7 @@
 ﻿const pool = require('./src/config/database')
 
 const EMAIL_OBJETIVO = 'esmeralda.medina.p@ucb.edu.bo'
-const MARCA_SEED = 'Seed Test'
+const MARCA_SEED_LEGACY = 'seed test'
 
 const prendas = [
   // ── 3 partes superiores ──
@@ -71,7 +71,7 @@ const prendas = [
   // ── 3 abrigos / chaquetas ──
   {
     nombre: 'Chaqueta de cuero marrón',
-    tipo: 'outerwear',
+    tipo: 'prendas exteriores',
     categoria: 'chaqueta',
     color: 'marrón',
     temporada: 'otoño',
@@ -81,7 +81,7 @@ const prendas = [
   },
   {
     nombre: 'Chaqueta denim',
-    tipo: 'outerwear',
+    tipo: 'prendas exteriores',
     categoria: 'chaqueta',
     color: 'azul',
     temporada: 'primavera',
@@ -91,7 +91,7 @@ const prendas = [
   },
   {
     nombre: 'Abrigo beige largo',
-    tipo: 'outerwear',
+    tipo: 'prendas exteriores',
     categoria: 'abrigo',
     color: 'beige',
     temporada: 'invierno',
@@ -159,9 +159,13 @@ const main = async () => {
 
     await client.query('BEGIN')
 
+    const imagenesSeed = prendas.map((prenda) => prenda.imagen_url)
     const eliminadas = await client.query(
-      'DELETE FROM prendas WHERE user_id = $1 AND marca = $2 RETURNING id',
-      [usuario.id, MARCA_SEED]
+      `DELETE FROM prendas
+       WHERE user_id = $1
+         AND (lower(coalesce(marca, '')) = $2 OR imagen_url = ANY($3::text[]))
+       RETURNING id`,
+      [usuario.id, MARCA_SEED_LEGACY, imagenesSeed]
     )
 
     const columnas = 11
@@ -180,7 +184,7 @@ const main = async () => {
         prenda.tipo,
         prenda.categoria,
         prenda.color,
-        MARCA_SEED,
+        null,
         prenda.temporada,
         prenda.material,
         prenda.talla,

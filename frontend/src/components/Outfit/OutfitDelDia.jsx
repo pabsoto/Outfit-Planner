@@ -15,7 +15,7 @@ const CATEGORIAS_PRENDA = {
   top: ['top', 'superior', 'camisa', 'camiseta', 'polera', 'blusa', 'sueter', 'chompa', 'sweater', 'shirt'],
   bottom: ['bottom', 'inferior', 'pantalon', 'pantalones', 'jeans', 'short', 'shorts', 'falda', 'jogger'],
   shoes: ['shoes', 'calzado', 'zapato', 'zapatos', 'zapatilla', 'zapatillas', 'sandalia', 'sandalias', 'bota', 'botas', 'tenis'],
-  outerwear: ['outerwear', 'abrigo', 'chaqueta', 'chaquetas', 'exterior', 'coat', 'jacket', 'chamarra', 'parka', 'cortavientos']
+  outerwear: ['outerwear', 'abrigo', 'abrigos', 'chaqueta', 'chaquetas', 'exterior', 'prendas exteriores', 'prenda exterior', 'prendas de exterior', 'gabardina', 'gabardinas', 'blazer', 'blazers', 'coat', 'jacket', 'chamarra', 'parka', 'cortavientos']
 }
 
 const POSICIONES = {
@@ -36,7 +36,9 @@ const normalizar = (valor) =>
 const coincideCategoria = (valor, alias) => {
   if (!valor) return false
   const tokens = valor.split(' ').filter(Boolean)
-  return alias.some((nombre) => valor === nombre || tokens.includes(nombre))
+  return alias.some(
+    (nombre) => valor === nombre || tokens.includes(nombre) || valor.includes(nombre)
+  )
 }
 
 const categoriaDePrenda = (prenda) => {
