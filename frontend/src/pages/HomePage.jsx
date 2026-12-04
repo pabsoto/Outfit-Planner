@@ -799,6 +799,7 @@ const HomePage = () => {
                   onGenerarOtra={generarOtraCombinacion}
                   onRotarPrenda={rotarPrenda}
                   onSeleccionarPrenda={seleccionarPrenda}
+                  onVerDetalle={(id) => navigate(`/editar-prenda/${id}`)}
                 />
               )}
 

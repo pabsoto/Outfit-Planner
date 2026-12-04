@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Check, RefreshCw, Sparkles } from 'lucide-react'
+import { Check, Pencil, RefreshCw, Sparkles } from 'lucide-react'
 import PrendaRecortada from '../PrendaRecortada'
 import ManiquiBoutique from './ManiquiBoutique'
 import { CATEGORIA_OUTFIT_LABEL } from '../../utils/outfit'
@@ -33,16 +33,22 @@ const normalizar = (valor) =>
     .replace(/[_-]+/g, ' ')
     .trim()
 
+const coincideCategoria = (valor, alias) => {
+  if (!valor) return false
+  const tokens = valor.split(' ').filter(Boolean)
+  return alias.some((nombre) => valor === nombre || tokens.includes(nombre))
+}
+
 const categoriaDePrenda = (prenda) => {
   const tipo = normalizar(prenda?.tipo)
   const categoria = normalizar(prenda?.categoria)
 
   // La categoría es más específica que el tipo (p. ej. tipo "Superior" + categoría "Abrigo").
   for (const [clave, alias] of Object.entries(CATEGORIAS_PRENDA)) {
-    if (categoria && alias.includes(categoria)) return clave
+    if (coincideCategoria(categoria, alias)) return clave
   }
   for (const [clave, alias] of Object.entries(CATEGORIAS_PRENDA)) {
-    if (tipo && alias.includes(tipo)) return clave
+    if (coincideCategoria(tipo, alias)) return clave
   }
   return null
 }
@@ -72,7 +78,15 @@ const Capa = ({ prenda, categoria, visible = true }) => {
   )
 }
 
-const PrendaShelf = ({ titulo, prendas, activas, onSeleccionar }) => (
+const PrendaShelf = ({
+  titulo,
+  prendas,
+  activas,
+  onSeleccionar,
+  onVerDetalle,
+  gridClass = 'grid-cols-2',
+  permitirSeleccion = true
+}) => (
   <section>
     <div className="flex items-center justify-between mb-1.5">
       <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: PALETA.ciruela }}>
@@ -89,50 +103,72 @@ const PrendaShelf = ({ titulo, prendas, activas, onSeleccionar }) => (
     {prendas.length === 0 ? (
       <p className="text-[10px] text-gray-400 py-2">Sin prendas en este estante.</p>
     ) : (
-      <div className="grid grid-cols-2 gap-2">
+      <div className={`grid gap-2 ${gridClass}`}>
         {prendas.map((prenda) => {
           const categoria = categoriaDePrenda(prenda)
-          const activa = activas[categoria]?.id === prenda.id
+          const activa = categoria ? activas[categoria]?.id === prenda.id : false
+          const puedeSeleccionar = permitirSeleccion && Boolean(categoria)
 
           return (
-            <button
+            <div
               key={prenda.id}
-              type="button"
-              onClick={() => onSeleccionar(categoria, prenda)}
-              className="group relative rounded-xl border p-1 text-left transition-all hover:shadow-sm"
+              className="group relative rounded-xl border p-1 transition-all hover:shadow-sm"
               style={{
                 borderColor: activa ? PALETA.ciruela : `${PALETA.ciruela}1f`,
                 backgroundColor: activa ? `${PALETA.lila}2e` : '#fffdf8'
               }}
             >
-              <div
-                className="relative h-16 w-full rounded-lg overflow-hidden flex items-center justify-center"
-                style={{ backgroundColor: `${PALETA.crema}99` }}
+              <button
+                type="button"
+                onClick={() => puedeSeleccionar && onSeleccionar(categoria, prenda)}
+                disabled={!puedeSeleccionar}
+                className={`w-full text-left ${puedeSeleccionar ? 'cursor-pointer' : 'cursor-default'}`}
+                title={puedeSeleccionar ? 'Probar esta prenda en el maniquí' : 'Prenda sin categoría asignada'}
               >
-                {prenda.imagen_url ? (
-                  <PrendaRecortada
-                    src={prenda.imagen_url}
-                    alt={prenda.nombre}
-                    className="w-full h-full object-contain p-0.5"
-                  />
-                ) : (
-                  <span className="text-lg">👕</span>
-                )}
+                <div
+                  className="relative h-16 w-full rounded-lg overflow-hidden flex items-center justify-center"
+                  style={{ backgroundColor: `${PALETA.crema}99` }}
+                >
+                  {prenda.imagen_url ? (
+                    <PrendaRecortada
+                      src={prenda.imagen_url}
+                      alt={prenda.nombre}
+                      className="w-full h-full object-contain p-0.5"
+                    />
+                  ) : (
+                    <span className="text-lg">👕</span>
+                  )}
 
-                {activa && (
-                  <span
-                    className="absolute top-1 right-1 w-4 h-4 rounded-full text-white flex items-center justify-center shadow"
-                    style={{ backgroundColor: PALETA.ciruela }}
-                  >
-                    <Check className="w-2.5 h-2.5" />
-                  </span>
-                )}
-              </div>
+                  {activa && (
+                    <span
+                      className="absolute top-1 right-1 w-4 h-4 rounded-full text-white flex items-center justify-center shadow"
+                      style={{ backgroundColor: PALETA.ciruela }}
+                    >
+                      <Check className="w-2.5 h-2.5" />
+                    </span>
+                  )}
+                </div>
 
-              <p className="mt-1 px-0.5 text-[10px] font-bold truncate" style={{ color: PALETA.ciruela }}>
-                {prenda.nombre}
-              </p>
-            </button>
+                <p className="mt-1 px-0.5 text-[10px] font-bold truncate" style={{ color: PALETA.ciruela }}>
+                  {prenda.nombre}
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onVerDetalle?.(prenda.id)}
+                className="absolute top-1.5 left-1.5 z-10 w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform hover:scale-110"
+                style={{
+                  backgroundColor: '#fffdf8',
+                  color: PALETA.ciruela,
+                  border: `1px solid ${PALETA.lila}66`
+                }}
+                title="Ver detalle / Editar prenda"
+                aria-label={`Ver detalle o editar ${prenda.nombre}`}
+              >
+                <Pencil className="w-2.5 h-2.5" />
+              </button>
+            </div>
           )
         })}
       </div>
@@ -152,18 +188,24 @@ const OutfitDelDia = ({
   onAbrigoToggle,
   onGenerarOtra,
   onRotarPrenda,
-  onSeleccionarPrenda
+  onSeleccionarPrenda,
+  onVerDetalle
 }) => {
   const outfitPrendas = outfit?.outfit_del_dia || {}
   const mostrarAbrigo = modo === 'completo' && abrigoActivo
   const cantidadPrendas = mostrarAbrigo ? 4 : 3
 
   const agrupadas = useMemo(() => {
-    const grupos = { top: [], bottom: [], outerwear: [], shoes: [] }
+    const grupos = { top: [], bottom: [], outerwear: [], shoes: [], sinCategoria: [] }
 
     prendas.forEach((prenda) => {
       const categoria = categoriaDePrenda(prenda)
-      if (categoria && grupos[categoria]) grupos[categoria].push(prenda)
+      if (categoria && grupos[categoria]) {
+        grupos[categoria].push(prenda)
+      } else {
+        // Ninguna prenda queda oculta: las que no encajan se muestran aparte.
+        grupos.sinCategoria.push(prenda)
+      }
     })
 
     return grupos
@@ -224,12 +266,14 @@ const OutfitDelDia = ({
               prendas={agrupadas.top}
               activas={outfitPrendas}
               onSeleccionar={seleccionar}
+              onVerDetalle={onVerDetalle}
             />
             <PrendaShelf
               titulo="Abrigo"
               prendas={agrupadas.outerwear}
               activas={outfitPrendas}
               onSeleccionar={seleccionar}
+              onVerDetalle={onVerDetalle}
             />
           </div>
         </aside>
@@ -408,16 +452,28 @@ const OutfitDelDia = ({
                     </div>
 
                     {prenda && (
-                      <button
-                        type="button"
-                        onClick={() => onRotarPrenda?.(categoria)}
-                        disabled={Boolean(rotandoCategoria) || loading}
-                        className="w-6 h-6 rounded-full flex items-center justify-center transition-colors disabled:opacity-50"
-                        style={{ backgroundColor: `${PALETA.crema}`, color: PALETA.ciruela }}
-                        title={`Cambiar ${CATEGORIA_OUTFIT_LABEL[categoria]}`}
-                      >
-                        <RefreshCw className={`w-3 h-3 ${rotandoCategoria === categoria ? 'animate-spin' : ''}`} />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => onRotarPrenda?.(categoria)}
+                          disabled={Boolean(rotandoCategoria) || loading}
+                          className="w-6 h-6 rounded-full flex items-center justify-center transition-colors disabled:opacity-50"
+                          style={{ backgroundColor: `${PALETA.crema}`, color: PALETA.ciruela }}
+                          title={`Cambiar ${CATEGORIA_OUTFIT_LABEL[categoria]}`}
+                        >
+                          <RefreshCw className={`w-3 h-3 ${rotandoCategoria === categoria ? 'animate-spin' : ''}`} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onVerDetalle?.(prenda.id)}
+                          className="w-6 h-6 rounded-full flex items-center justify-center transition-colors"
+                          style={{ backgroundColor: `${PALETA.crema}`, color: PALETA.ciruela }}
+                          title="Ver detalle / Editar prenda"
+                          aria-label={`Ver detalle o editar ${prenda.nombre}`}
+                        >
+                          <Pencil className="w-3 h-3" />
+                        </button>
+                      </div>
                     )}
                   </div>
                 )
@@ -449,16 +505,44 @@ const OutfitDelDia = ({
               prendas={agrupadas.bottom}
               activas={outfitPrendas}
               onSeleccionar={seleccionar}
+              onVerDetalle={onVerDetalle}
             />
             <PrendaShelf
               titulo="Calzado"
               prendas={agrupadas.shoes}
               activas={outfitPrendas}
               onSeleccionar={seleccionar}
+              onVerDetalle={onVerDetalle}
             />
           </div>
         </aside>
       </div>
+
+      {/* ── Prendas sin categoría reconocida ── */}
+      {agrupadas.sinCategoria.length > 0 && (
+        <div className="px-3 pb-4 lg:px-4">
+          <div
+            className="rounded-2xl border p-3"
+            style={{
+              borderColor: `${PALETA.lila}40`,
+              background: `linear-gradient(180deg, ${PALETA.crema}cc 0%, #fffdf8 100%)`
+            }}
+          >
+            <p className="mb-2 text-[10px] font-medium" style={{ color: `${PALETA.ciruela}aa` }}>
+              Estas prendas no tienen una categoría reconocida. Abre su detalle para asignarla.
+            </p>
+            <PrendaShelf
+              titulo="Sin categorizar"
+              prendas={agrupadas.sinCategoria}
+              activas={outfitPrendas}
+              onSeleccionar={seleccionar}
+              onVerDetalle={onVerDetalle}
+              gridClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+              permitirSeleccion={false}
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

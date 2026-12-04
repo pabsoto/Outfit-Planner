@@ -1,8 +1,8 @@
 import React from 'react'
 
-const MARFIL = '#f1e3c4'
-const MARFIL_SOMBRA = '#e3d0a9'
-const MARFIL_BORDE = '#d3bd93'
+const RELLENO = '#d8cbe0'
+const SOMBRA = '#c4b2d2'
+const CONTORNO = '#774D78'
 const SALVIA = '#b7d0cc'
 
 const ManiquiBoutique = ({ className = '' }) => {
@@ -28,72 +28,79 @@ const ManiquiBoutique = ({ className = '' }) => {
       aria-label="Maniquí de boutique sin rostro"
       className={className}
     >
-      {/* Base minimalista */}
-      <ellipse cx="130" cy="484" rx="62" ry="12" fill={SALVIA} opacity="0.35" />
-      <ellipse cx="130" cy="479" rx="46" ry="9" fill={SALVIA} opacity="0.55" />
-      <ellipse cx="130" cy="476" rx="28" ry="5" fill="#ffffff" opacity="0.35" />
+      {/* Sombra suave en la base */}
+      <ellipse cx="130" cy="487" rx="72" ry="14" fill={CONTORNO} opacity="0.12" />
+      <ellipse cx="130" cy="484" rx="62" ry="12" fill={SALVIA} opacity="0.4" />
+      <ellipse cx="130" cy="479" rx="46" ry="9" fill={SALVIA} opacity="0.6" />
+      <ellipse cx="130" cy="476" rx="28" ry="5" fill="#ffffff" opacity="0.4" />
 
-      {/* Piernas */}
-      <path d={piernaIzq} fill={MARFIL} />
-      <path d={piernaDer} fill={MARFIL} />
-      <ellipse cx="119" cy="466" rx="13" ry="6" transform="rotate(-3 119 466)" fill={MARFIL} />
-      <ellipse cx="141" cy="466" rx="13" ry="6" transform="rotate(3 141 466)" fill={MARFIL} />
+      {/* Cuerpo del maniquí con contorno definido */}
+      <g
+        stroke={CONTORNO}
+        strokeOpacity="0.45"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d={piernaIzq} fill={RELLENO} />
+        <path d={piernaDer} fill={RELLENO} />
+        <ellipse cx="119" cy="466" rx="13" ry="6" transform="rotate(-3 119 466)" fill={RELLENO} />
+        <ellipse cx="141" cy="466" rx="13" ry="6" transform="rotate(3 141 466)" fill={RELLENO} />
 
-      {/* Sombra suave de pierna derecha */}
+        <path d={brazoIzq} fill={RELLENO} />
+        <path d={brazoDer} fill={RELLENO} />
+        <ellipse cx="88" cy="294" rx="6" ry="9" fill={RELLENO} />
+        <ellipse cx="172" cy="294" rx="6" ry="9" fill={RELLENO} />
+
+        <path d={torso} fill={RELLENO} />
+
+        <path
+          d="M120 96 C120 108 119 118 116 127 C124 133 136 133 144 127 C141 118 140 108 140 96 Z"
+          fill={RELLENO}
+        />
+
+        <path
+          d="M106 74 C106 52 116 40 130 40 C144 40 154 52 154 74 C154 92 146 104 130 107 C114 104 106 92 106 74 Z"
+          fill={RELLENO}
+        />
+      </g>
+
+      {/* Sombras y brillos internos, sin contorno */}
       <path
         d="M148 280 C154 302 152 326 149 348 C147 368 146 388 146 406 C146 426 147 444 147 456 C147 463 141 467 135 463 C138 452 139 430 140 408 C141 384 143 352 145 322 C146 306 146 292 146 282 Z"
-        fill={MARFIL_SOMBRA}
-        opacity="0.5"
+        fill={SOMBRA}
+        opacity="0.6"
       />
-
-      {/* Brazos */}
-      <path d={brazoIzq} fill={MARFIL} />
-      <path d={brazoDer} fill={MARFIL} />
-      <ellipse cx="88" cy="294" rx="6" ry="9" fill={MARFIL} />
-      <ellipse cx="172" cy="294" rx="6" ry="9" fill={MARFIL} />
-
-      {/* Torso */}
-      <path d={torso} fill={MARFIL} />
       <path
         d="M112 130 C104 150 102 180 108 214 C111 232 108 252 112 282 L112 284 C107 282 103 277 102 270 C100 260 102 250 105 240 C108 232 110 224 108 215 C105 204 101 193 99 181 C97 169 94 157 96 147 C100 137 105 131 112 130 Z"
-        fill={MARFIL_SOMBRA}
+        fill={SOMBRA}
         opacity="0.55"
       />
+      <ellipse cx="130" cy="168" rx="18" ry="30" fill="#ffffff" opacity="0.22" />
+      <path
+        d="M106 74 C106 88 110 98 118 104 C111 97 108 86 109 72 Z"
+        fill={SOMBRA}
+        opacity="0.55"
+      />
+      <ellipse cx="124" cy="60" rx="9" ry="14" fill="#ffffff" opacity="0.28" />
+
+      {/* Costuras sutiles */}
       <path
         d="M130 148 C132 188 132 232 130 278"
-        stroke={MARFIL_BORDE}
-        strokeOpacity="0.45"
-        strokeWidth="1.4"
+        stroke={CONTORNO}
+        strokeOpacity="0.28"
+        strokeWidth="1.2"
         fill="none"
         strokeLinecap="round"
-      />
-      <ellipse cx="130" cy="168" rx="18" ry="30" fill="#ffffff" opacity="0.18" />
-
-      {/* Cuello */}
-      <path
-        d="M120 96 C120 108 119 118 116 127 C124 133 136 133 144 127 C141 118 140 108 140 96 Z"
-        fill={MARFIL}
       />
       <path
         d="M118 128 C125 132 135 132 142 128"
-        stroke={MARFIL_BORDE}
-        strokeOpacity="0.5"
-        strokeWidth="1.4"
+        stroke={CONTORNO}
+        strokeOpacity="0.32"
+        strokeWidth="1.2"
         fill="none"
         strokeLinecap="round"
       />
-
-      {/* Cabeza sin rasgos faciales */}
-      <path
-        d="M106 74 C106 52 116 40 130 40 C144 40 154 52 154 74 C154 92 146 104 130 107 C114 104 106 92 106 74 Z"
-        fill={MARFIL}
-      />
-      <path
-        d="M106 74 C106 88 110 98 118 104 C111 97 108 86 109 72 Z"
-        fill={MARFIL_SOMBRA}
-        opacity="0.55"
-      />
-      <ellipse cx="124" cy="60" rx="9" ry="14" fill="#ffffff" opacity="0.22" />
     </svg>
   )
 }

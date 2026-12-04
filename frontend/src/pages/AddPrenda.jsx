@@ -9,14 +9,29 @@ import { Shirt } from 'lucide-react'
 
 const tipos = ['Superior', 'Inferior', 'Calzado', 'Accesorio', 'Otros']
 const categorias = ['Camisa', 'Polera', 'Pantalón', 'Shorts', 'Vestido','Chompa' ,'Abrigo', 'Falda', 'Blusa', 'Jeans', 'Chaquetas',  'Bolso',  'Bufanda',  'Guantes']
-const colores = ['Negro', 'Celeste', 'Amarillo', 'Blanco', 'Gris', 'Azul', 'Rojo', 'Verde', 'Verde Claro', 'Beige', 'Marrón', 'Rosado',  'Morado']
 const tallas = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const temporadas = ['Primavera', 'Verano', 'Otoño', 'Invierno']
 const materiales = ['Algodón', 'Lana',  'Polar', 'Corderoy','Seda', 'Lino', 'Poliéster', 'Denim', 'Cuero']
 
+const COLORES_SWATCHES = [
+  { label: 'Negro', hex: '#111827' },
+  { label: 'Blanco', hex: '#FFFFFF' },
+  { label: 'Beige', hex: '#D2B48C' },
+  { label: 'Gris', hex: '#9CA3AF' },
+  { label: 'Azul', hex: '#1E3A8A' },
+  { label: 'Celeste', hex: '#7DD3FC' },
+  { label: 'Rojo', hex: '#EF4444' },
+  { label: 'Rosado', hex: '#F472B6' },
+  { label: 'Morado', hex: '#774D78' },
+  { label: 'Verde', hex: '#10B981' },
+  { label: 'Verde Claro', hex: '#A7F3D0' },
+  { label: 'Amarillo', hex: '#FACC15' },
+  { label: 'Marrón', hex: '#78350F' }
+]
+
 const OPT_TIPOS = tipos.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_CATEGORIAS = categorias.map((c) => ({ value: normalizeForDb(c), label: c }))
-const OPT_COLORES = colores.map((c) => ({ value: normalizeForDb(c), label: c }))
+const OPT_COLORES = COLORES_SWATCHES.map((c) => ({ value: normalizeForDb(c.label), label: c.label }))
 const OPT_TALLAS = tallas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_TEMPORADAS = temporadas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_MATERIALES = materiales.map((m) => ({ value: normalizeForDb(m), label: m }))
@@ -70,6 +85,49 @@ function CustomSelect({ name, value, onChange, options, placeholder }) {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+function ColorSwatches({ value, onChange }) {
+  const seleccionado = COLORES_SWATCHES.find(
+    (color) => normalizeForDb(color.label) === normalizeForDb(value)
+  )
+
+  return (
+    <div className="col-span-2">
+      <div className="flex items-center justify-between mb-2 px-1">
+        <span className="text-sm font-semibold text-gray-700">Color</span>
+        <span className="text-sm font-bold text-[#774D78]">
+          {seleccionado ? `Color: ${seleccionado.label}` : 'Color: Sin seleccionar'}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-7 sm:grid-cols-9 gap-2.5 rounded-xl border-2 border-[#f6ccfa] bg-white p-3 shadow-[inset_0_0_24px_rgba(246,204,250,0.4)]">
+        {COLORES_SWATCHES.map((color) => {
+          const activo = seleccionado?.label === color.label
+
+          return (
+            <button
+              key={color.label}
+              type="button"
+              onClick={() => onChange({ target: { name: 'color', value: normalizeForDb(color.label) } })}
+              title={color.label}
+              aria-label={`Color ${color.label}`}
+              aria-pressed={activo}
+              className={`relative w-8 h-8 rounded-full border-2 transition-all duration-200 ${
+                activo
+                  ? 'ring-2 ring-[#774D78] scale-110 border-white'
+                  : 'border-white hover:scale-105'
+              }`}
+              style={{
+                backgroundColor: color.hex,
+                boxShadow: color.label === 'Blanco' ? 'inset 0 0 0 1px #e5e7eb' : undefined
+              }}
+            />
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -511,20 +569,14 @@ const AddPrenda = () => {
                   </div>
                 </div>
 
+                <ColorSwatches value={formData.color} onChange={handleInputChange} />
+
                 <CustomSelect
                   name="categoria"
                   value={formData.categoria}
                   onChange={handleInputChange}
                   placeholder="Categoría"
                   options={OPT_CATEGORIAS}
-                />
-
-                <CustomSelect
-                  name="color"
-                  value={formData.color}
-                  onChange={handleInputChange}
-                  placeholder="Color principal"
-                  options={OPT_COLORES}
                 />
 
                 <CustomSelect
