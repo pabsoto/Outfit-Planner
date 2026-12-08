@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { urlCors } from '../utils/urlCors'
 
 const cache = new Map()
 const MAX_LADO = 900
@@ -123,7 +124,7 @@ const procesar = (src) =>
     }
 
     imagen.onerror = () => resolve(src)
-    imagen.src = src
+    imagen.src = urlCors(src)
   })
 
 const PrendaRecortada = ({ src, alt = '', className = '', style, ...props }) => {

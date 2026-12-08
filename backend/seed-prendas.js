@@ -138,12 +138,8 @@ const buscarUsuario = async (client) => {
     'SELECT id, email, nombre FROM users WHERE lower(email) = lower($1) LIMIT 1',
     [EMAIL_OBJETIVO]
   )
-  if (porEmail.rows[0]) return porEmail.rows[0]
-
-  const ultimo = await client.query(
-    'SELECT id, email, nombre FROM users ORDER BY created_at DESC LIMIT 1'
-  )
-  return ultimo.rows[0] || null
+  // Solo la cuenta indicada: nunca se asignan prendas a otro usuario
+  return porEmail.rows[0] || null
 }
 
 const main = async () => {
@@ -152,7 +148,7 @@ const main = async () => {
   try {
     const usuario = await buscarUsuario(client)
     if (!usuario) {
-      throw new Error('No hay usuarios registrados para asignar las prendas.')
+      throw new Error(`No existe la cuenta ${EMAIL_OBJETIVO}. Regístrala primero en la app.`)
     }
 
     console.log(`Usuario destino: ${usuario.email} (${usuario.nombre}) - ${usuario.id}`)

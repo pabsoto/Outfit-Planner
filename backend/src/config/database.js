@@ -10,8 +10,12 @@ const pool = new Pool({
   ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
 })
 
+// Prueba de conexión al arrancar: la conexión se devuelve al pool para no dejarla tomada
 pool.connect()
-  .then(() => console.log('Conectado a Supabase!'))
+  .then((client) => {
+    client.release()
+    console.log('Conectado a la base de datos')
+  })
   .catch(err => console.error('Error conectando a la DB:', err))
 
 module.exports = pool
