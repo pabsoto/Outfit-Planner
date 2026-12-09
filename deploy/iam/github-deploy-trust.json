@@ -11,7 +11,10 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:pabsoto/Outfit-Planner:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": [
+            "repo:pabsoto@159075838/Outfit-Planner@1454362105:ref:refs/heads/main",
+            "repo:pabsoto/Outfit-Planner:ref:refs/heads/main"
+          ]
         }
       }
     }
