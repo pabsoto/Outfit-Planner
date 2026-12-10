@@ -47,7 +47,7 @@ const FilaDeslizable = ({ children, resetKey }) => {
     scrollerRef.current?.scrollBy({ left: direccion * 180, behavior: 'smooth' })
   }
 
-  const flecha = 'shrink-0 w-7 h-7 rounded-full bg-[#9f8aef] text-white shadow-md flex items-center justify-center hover:brightness-110'
+  const flecha = 'shrink-0 w-7 h-7 rounded-full bg-[#14a39a] text-white shadow-md flex items-center justify-center hover:brightness-110'
   const velo = 'pointer-events-none absolute inset-y-0 w-14 backdrop-blur-[3px]'
 
   return (
@@ -134,7 +134,7 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
       <div className="relative rounded-2xl overflow-hidden">
         {item.imagen_url
           ? <img src={item.imagen_url} alt={item.nombre} className="w-full h-auto block object-cover transition-transform duration-500 group-hover/pin:scale-105" />
-          : <div className="w-full h-48 bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
+          : <div className="w-full h-48 bg-gradient-to-br from-[#bdeee6] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
         }
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 rounded-2xl" />
 
@@ -142,7 +142,7 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
         {esMio ? (
           <button
             onClick={onEdit}
-            className="absolute top-4 right-4 bg-[#9f8aef] text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/pin:opacity-100 transition-all duration-300 shadow-md hover:brightness-90">
+            className="absolute top-4 right-4 bg-[#14a39a] text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/pin:opacity-100 transition-all duration-300 shadow-md hover:brightness-90">
             Editar
           </button>
         ) : (
@@ -150,7 +150,7 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
             onClick={onGuardar}
             disabled={guardandoId === item.id}
             className={`absolute top-4 right-4 text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/pin:opacity-100 transition-all duration-300 shadow-md disabled:opacity-60 hover:brightness-90 ${
-              guardadosIds.has(String(item.id)) ? 'bg-[#9f8aef]' : 'bg-[#79d063]'
+              guardadosIds.has(String(item.id)) ? 'bg-[#14a39a]' : 'bg-[#79d063]'
             }`}>
             {guardandoId === item.id ? '...' : guardadosIds.has(String(item.id)) ? 'Guardado ✓' : 'Guardar'}
           </button>
@@ -677,8 +677,8 @@ const HomePage = () => {
                   onClick={() => cambiarTab(tab.id)}
                   className={`px-4 py-2 font-medium transition-all duration-300 rounded-2xl ${
                     activeTab === tab.id
-                      ? 'bg-[#9f8aef] text-white'
-                      : 'text-gray-900 hover:bg-[#f6ccfa]'
+                      ? 'bg-[#14a39a] text-white'
+                      : 'text-gray-900 hover:bg-[#bdeee6]'
                   }`}
                 >
                   {tab.label}
@@ -696,7 +696,7 @@ const HomePage = () => {
                 placeholder="Buscar outfits o prendas..."
                 value={busqueda}
                 onChange={e => setBusqueda(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-white rounded-full border-2 border-[#f6ccfa] focus:border-[#9f8aef] focus:ring-0 focus:outline-none transition-all duration-300 text-gray-900 placeholder-gray-600"
+                className="w-full pl-12 pr-4 py-3 bg-white rounded-full border-2 border-[#bdeee6] focus:border-[#14a39a] focus:ring-0 focus:outline-none transition-all duration-300 text-gray-900 placeholder-gray-600"
               />
             </div>
           </div>
@@ -710,7 +710,7 @@ const HomePage = () => {
                   href={shop.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-[#f6ccfa] rounded-full hover:bg-[#f6ccfa] transition-all duration-300 group"
+                  className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-[#bdeee6] rounded-full hover:bg-[#bdeee6] transition-all duration-300 group"
                 >
                   {shop.shape === 'circle' ? (
                     <div 
@@ -735,7 +735,7 @@ const HomePage = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden flex items-center justify-center w-10 h-10 text-gray-900 hover:bg-[#f6ccfa] rounded-lg transition-colors flex-shrink-0"
+              className="md:hidden flex items-center justify-center w-10 h-10 text-gray-900 hover:bg-[#bdeee6] rounded-lg transition-colors flex-shrink-0"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -753,12 +753,12 @@ const HomePage = () => {
             <div className="fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 md:hidden transform transition-transform duration-300 ease-in-out">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-lg font-semibold text-[#9f8aef]">Menú</h2>
+                  <h2 className="text-lg font-semibold text-[#14a39a]">Menú</h2>
                   <button
                     onClick={() => setIsMenuOpen(false)}
-                    className="p-2 hover:bg-[#f6ccfa] rounded-lg transition-colors"
+                    className="p-2 hover:bg-[#bdeee6] rounded-lg transition-colors"
                   >
-                    <X className="w-5 h-5 text-[#9f8aef]" />
+                    <X className="w-5 h-5 text-[#14a39a]" />
                   </button>
                 </div>
                 
@@ -772,8 +772,8 @@ const HomePage = () => {
                       }}
                       className={`w-full text-left px-4 py-3 font-medium transition-all duration-300 rounded-xl ${
                         activeTab === tab.id
-                          ? 'bg-[#9f8aef] text-white'
-                          : 'text-gray-900 hover:bg-[#f6ccfa]'
+                          ? 'bg-[#14a39a] text-white'
+                          : 'text-gray-900 hover:bg-[#bdeee6]'
                       }`}
                     >
                       {tab.label}
@@ -790,7 +790,7 @@ const HomePage = () => {
                         href={shop.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 px-4 py-3 bg-white border-2 border-[#f6ccfa] rounded-xl hover:bg-[#f6ccfa] transition-all duration-300"
+                        className="flex items-center gap-3 px-4 py-3 bg-white border-2 border-[#bdeee6] rounded-xl hover:bg-[#bdeee6] transition-all duration-300"
                       >
                         {shop.shape === 'circle' ? (
                           <div 
@@ -823,21 +823,21 @@ const HomePage = () => {
 
         {/* ── Galería ── */}
         <div className="flex-1 overflow-y-auto transition-all duration-500 ease-in-out">
-          <main className="px-8 pt-4 pb-8 bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed min-h-full">
+          <main className="px-8 pt-4 pb-8 bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed min-h-full">
 
             {/* Banners clima + outfit */}
             <div className="flex flex-col md:flex-row gap-4 mb-6">
 
               {/* Banner clima — solo en pestaña 'Todos' */}
               {activeTab === 'todos' && !loadingClima && clima && (
-                <div className="flex-1 min-w-0 overflow-hidden bg-white rounded-xl shadow-sm border border-[#f6ccfa] px-5 py-3 flex items-center gap-4">
+                <div className="flex-1 min-w-0 overflow-hidden bg-white rounded-xl shadow-sm border border-[#bdeee6] px-5 py-3 flex items-center gap-4">
                   {/* Bloque izquierdo: temp + ciudad */}
                   <div className="flex flex-col flex-shrink-0">
                     <span className="text-[0.6rem] text-gray-400 uppercase tracking-widest leading-tight">Clima en {clima.clima.ciudad}</span>
-                    <span className="text-lg font-bold text-[#9f8aef] leading-tight">{clima.clima.temperatura}°C</span>
+                    <span className="text-lg font-bold text-[#14a39a] leading-tight">{clima.clima.temperatura}°C</span>
                     <span className="text-[0.6rem] text-gray-500 capitalize leading-tight">{clima.clima.descripcion}</span>
                   </div>
-                  <div className="w-px h-6 bg-[#f6ccfa] flex-shrink-0" />
+                  <div className="w-px h-6 bg-[#bdeee6] flex-shrink-0" />
                   {/* Bloque derecho: una sola fila. Los filtros que no caben se recorren con flechas. */}
                   <div className="flex-1 min-w-0 flex flex-nowrap items-center gap-3">
                     <p className="text-sm font-semibold text-gray-700 flex-shrink-0 whitespace-nowrap">{clima.sugerencia.mensaje}</p>
@@ -854,15 +854,15 @@ const HomePage = () => {
                               )}
                               className={`flex-shrink-0 text-sm px-4 py-1.5 rounded-full border shadow-sm whitespace-nowrap font-medium transition-all duration-200 ${
                                 selectedTags.includes(etiqueta)
-                                  ? 'bg-[#9f8aef] text-white border-[#9f8aef]'
-                                  : 'bg-white text-gray-900 border-[#9f8aef] hover:bg-[#f6ccfa]/40'
+                                  ? 'bg-[#14a39a] text-white border-[#14a39a]'
+                                  : 'bg-white text-gray-900 border-[#14a39a] hover:bg-[#bdeee6]/40'
                               }`}
                             >
                               {etiqueta}
                             </button>
                           ))
                         : (clima.sugerencia.prendas || []).map((p) => (
-                            <span key={p} className="flex-shrink-0 bg-white text-gray-900 text-sm px-4 py-1.5 rounded-full border border-[#9f8aef] shadow-sm whitespace-nowrap font-medium">{p}</span>
+                            <span key={p} className="flex-shrink-0 bg-white text-gray-900 text-sm px-4 py-1.5 rounded-full border border-[#14a39a] shadow-sm whitespace-nowrap font-medium">{p}</span>
                           ))
                       }
                     </FilaDeslizable>
@@ -899,7 +899,7 @@ const HomePage = () => {
               <div className="text-center py-12">
                 <p className="text-gray-600 mb-4">Inicia sesión para ver las prendas de tu armario.</p>
                 <button onClick={() => navigate('/login')}
-                  className="px-6 py-3 rounded-2xl bg-[#9f8aef] text-white font-medium hover:opacity-90">
+                  className="px-6 py-3 rounded-2xl bg-[#14a39a] text-white font-medium hover:opacity-90">
                   Iniciar sesión
                 </button>
               </div>
@@ -933,7 +933,7 @@ const HomePage = () => {
                       Empieza a subir tus prendas favoritas para que la IA te arme un Outfit del Día 💜✨
                     </p>
                     <button onClick={() => navigate('/añadir-prenda')}
-                      className="mt-6 px-6 py-3 rounded-2xl bg-[#9f8aef] text-white font-medium hover:opacity-90 transition-opacity">
+                      className="mt-6 px-6 py-3 rounded-2xl bg-[#14a39a] text-white font-medium hover:opacity-90 transition-opacity">
                       Subir mi primera prenda
                     </button>
                   </div>
@@ -979,7 +979,7 @@ const HomePage = () => {
 
               {/* Header del chat — mismo alto que navbar */}
               <div
-                className="flex items-center justify-between px-5 bg-[#9f8aef] flex-shrink-0"
+                className="flex items-center justify-between px-5 bg-[#14a39a] flex-shrink-0"
                 style={{ height: NAVBAR_HEIGHT }}
               >
                 <div className="flex items-center gap-2">
@@ -1003,8 +1003,8 @@ const HomePage = () => {
                       <p className="text-gray-600 text-sm font-medium mb-1">¿En qué puedo ayudarte?</p>
                       {suggestions.map(({ id, text, icon: Icon }) => (
                         <button key={id} onClick={() => enviarMensaje(text)}
-                          className="flex items-center gap-3 p-3 bg-white border border-[#9f8aef] rounded-2xl hover:bg-gray-50 transition-colors text-left self-start w-full">
-                          <Icon className="w-4 h-4 text-[#9f8aef] flex-shrink-0" />
+                          className="flex items-center gap-3 p-3 bg-white border border-[#14a39a] rounded-2xl hover:bg-gray-50 transition-colors text-left self-start w-full">
+                          <Icon className="w-4 h-4 text-[#14a39a] flex-shrink-0" />
                           <span className="text-gray-800 text-sm">{text}</span>
                         </button>
                       ))}
@@ -1017,7 +1017,7 @@ const HomePage = () => {
                     <div className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm leading-relaxed whitespace-pre-line ${
                       m.role === 'user'
                         ? 'bg-[#c2e1f9] border border-black/10 text-gray-800 rounded-br-sm'
-                        : 'bg-white border border-[#9f8aef] text-gray-700 rounded-bl-sm'
+                        : 'bg-white border border-[#14a39a] text-gray-700 rounded-bl-sm'
                     }`}>
                       {m.content}
                     </div>
@@ -1026,9 +1026,9 @@ const HomePage = () => {
 
                   {loadingChat && (
                     <div className="flex justify-start">
-                      <div className="bg-white border border-[#9f8aef] px-3 py-2 rounded-2xl rounded-bl-sm flex gap-1">
+                      <div className="bg-white border border-[#14a39a] px-3 py-2 rounded-2xl rounded-bl-sm flex gap-1">
                         {[0, 150, 300].map(d => (
-                          <span key={d} className="w-2 h-2 bg-[#9f8aef] rounded-full animate-bounce"
+                          <span key={d} className="w-2 h-2 bg-[#14a39a] rounded-full animate-bounce"
                             style={{ animationDelay: `${d}ms` }} />
                         ))}
                       </div>
@@ -1047,12 +1047,12 @@ const HomePage = () => {
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={handleKey}
-                    className="flex-1 px-4 py-2.5 bg-white/90 border border-gray-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#9f8aef] focus:border-transparent"
+                    className="flex-1 px-4 py-2.5 bg-white/90 border border-gray-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#14a39a] focus:border-transparent"
                   />
                   <button
                     onClick={() => enviarMensaje()}
                     disabled={!input.trim() || loadingChat}
-                    className="w-10 h-10 bg-[#9f8aef] rounded-full flex items-center justify-center disabled:opacity-40 hover:bg-[#8a74e0] transition-colors flex-shrink-0">
+                    className="w-10 h-10 bg-[#14a39a] rounded-full flex items-center justify-center disabled:opacity-40 hover:bg-[#0e8a82] transition-colors flex-shrink-0">
                     <Send size={15} color="white" />
                   </button>
                 </div>
@@ -1070,9 +1070,9 @@ const HomePage = () => {
       }`}>
         <div className="relative group">
           <div className="absolute right-full mr-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-            <div className="relative bg-[#9f8aef] text-white px-4 py-2 rounded-2xl text-sm whitespace-nowrap shadow-lg">
+            <div className="relative bg-[#14a39a] text-white px-4 py-2 rounded-2xl text-sm whitespace-nowrap shadow-lg">
               ¡Hola! Soy tu IA Stylist
-              <div className="absolute left-full top-1/2 -translate-y-1/2 border-8 border-transparent border-l-[#9f8aef]" />
+              <div className="absolute left-full top-1/2 -translate-y-1/2 border-8 border-transparent border-l-[#14a39a]" />
             </div>
           </div>
           <button

@@ -41,7 +41,7 @@ const getContrastText = (hexColor) => {
   return luminancia > 150 ? '#111827' : '#ffffff';
 };
 
-const COLORES_PANEL = ['#ffffff', '#000000', '#f6ccfa', '#c2e1f9', '#fafbad', '#fde8e8', '#d4f1d4', '#3D2B1F'];
+const COLORES_PANEL = ['#ffffff', '#000000', '#bdeee6', '#c2e1f9', '#ffe8a3', '#fde8e8', '#d4f1d4', '#3D2B1F'];
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -864,7 +864,7 @@ if (!user && userId) return (
                   >
                     <Lightbulb 
                       className="w-5 h-5 flex-shrink-0 mt-0.5"
-                      style={{ color: getContrastText((isEditing ? formData : user).color_panel || '#ffffff') === '#ffffff' ? '#9f8aef' : '#ffffff' }}
+                      style={{ color: getContrastText((isEditing ? formData : user).color_panel || '#ffffff') === '#ffffff' ? '#14a39a' : '#ffffff' }}
                     />
                     <span>{user.bio || 'Configurando combinaciones perfectas desde su armario.'}</span>
                   </p>
@@ -890,7 +890,7 @@ if (!user && userId) return (
                             ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                             : followState === 'pendiente'
                             ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
-                            : 'bg-[#9f8aef] text-white hover:bg-[#9f8aef]/80'
+                            : 'bg-[#14a39a] text-white hover:bg-[#14a39a]/80'
                         }`}
                       >
                         {followingLoading ? '...' : 
@@ -904,7 +904,7 @@ if (!user && userId) return (
                   {isOwner && (
                     <button
                       onClick={() => setShowAvatarEditor(true)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#9f8aef]/40 bg-[#9f8aef]/10 px-4 py-2.5 text-sm font-bold text-[#7c66d6] hover:bg-[#9f8aef]/20 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#14a39a]/40 bg-[#14a39a]/10 px-4 py-2.5 text-sm font-bold text-[#0e8a82] hover:bg-[#14a39a]/20 transition-colors"
                     >
                       <Sparkles className="w-4 h-4" /> Editar mi Avatar
                     </button>
@@ -1344,8 +1344,8 @@ if (!user && userId) return (
       {u.foto_perfil ? (
         <img src={u.foto_perfil} alt={u.nombre} className="w-10 h-10 rounded-full object-cover hover:opacity-80 transition-opacity" />
       ) : (
-        <div className="w-10 h-10 rounded-full bg-[#f6ccfa] flex items-center justify-center hover:opacity-80 transition-opacity">
-          <span className="text-[#9f8aef] font-bold text-sm">{u.nombre?.charAt(0) || 'U'}</span>
+        <div className="w-10 h-10 rounded-full bg-[#bdeee6] flex items-center justify-center hover:opacity-80 transition-opacity">
+          <span className="text-[#14a39a] font-bold text-sm">{u.nombre?.charAt(0) || 'U'}</span>
         </div>
       )}
     </div>
@@ -1354,7 +1354,7 @@ if (!user && userId) return (
       className="flex-1 min-w-0 cursor-pointer"
       onClick={() => navigate(`/perfil/${u.id}`)}
     >
-      <p className="font-semibold text-gray-900 text-sm truncate hover:text-[#9f8aef] transition-colors">{u.nombre} {u.apellido}</p>
+      <p className="font-semibold text-gray-900 text-sm truncate hover:text-[#14a39a] transition-colors">{u.nombre} {u.apellido}</p>
       <p className="text-xs text-gray-400">{u.totalLikes} likes</p>
     </div>
     <button
@@ -1364,7 +1364,7 @@ if (!user && userId) return (
           ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           : u.follow_state === 'pendiente'
           ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
-          : 'bg-[#9f8aef] text-white hover:bg-[#9f8aef]/80'
+          : 'bg-[#14a39a] text-white hover:bg-[#14a39a]/80'
       }`}
     >
       {u.follow_state === 'aceptado' ? 'Siguiendo' :
@@ -1396,8 +1396,8 @@ if (!user && userId) return (
       {u.foto_perfil ? (
         <img src={u.foto_perfil} alt={u.nombre} className="w-10 h-10 rounded-full object-cover hover:opacity-80 transition-opacity" />
       ) : (
-        <div className="w-10 h-10 rounded-full bg-[#f6ccfa] flex items-center justify-center hover:opacity-80 transition-opacity">
-          <span className="text-[#9f8aef] font-bold text-sm">{u.nombre?.charAt(0) || 'U'}</span>
+        <div className="w-10 h-10 rounded-full bg-[#bdeee6] flex items-center justify-center hover:opacity-80 transition-opacity">
+          <span className="text-[#14a39a] font-bold text-sm">{u.nombre?.charAt(0) || 'U'}</span>
         </div>
       )}
     </div>
@@ -1406,7 +1406,7 @@ if (!user && userId) return (
       className="flex-1 min-w-0 cursor-pointer"
       onClick={() => navigate(`/perfil/${u.id}`)}
     >
-      <p className="font-semibold text-gray-900 text-sm truncate hover:text-[#9f8aef] transition-colors">{u.nombre} {u.apellido}</p>
+      <p className="font-semibold text-gray-900 text-sm truncate hover:text-[#14a39a] transition-colors">{u.nombre} {u.apellido}</p>
       <p className="text-xs text-gray-400">{u.totalLikes} likes</p>
     </div>
     <button
@@ -1416,7 +1416,7 @@ if (!user && userId) return (
           ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           : u.follow_state === 'pendiente'
           ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
-          : 'bg-[#9f8aef] text-white hover:bg-[#9f8aef]/80'
+          : 'bg-[#14a39a] text-white hover:bg-[#14a39a]/80'
       }`}
     >
       {u.follow_state === 'aceptado' ? 'Siguiendo' :
@@ -1461,8 +1461,8 @@ if (!user && userId) return (
             className="w-8 h-8 rounded-full object-cover hover:opacity-80 transition-opacity"
           />
         ) : (
-          <div className="w-8 h-8 rounded-full bg-[#f6ccfa] flex items-center justify-center hover:opacity-80 transition-opacity">
-            <span className="text-[#9f8aef] font-bold text-xs">
+          <div className="w-8 h-8 rounded-full bg-[#bdeee6] flex items-center justify-center hover:opacity-80 transition-opacity">
+            <span className="text-[#14a39a] font-bold text-xs">
               {notif.users?.nombre?.charAt(0) || 'U'}
             </span>
           </div>
@@ -1473,7 +1473,7 @@ if (!user && userId) return (
         <p className="text-sm text-gray-900">
           <span
             onClick={() => notif.users?.id && navigate(`/perfil/${notif.users.id}`)}
-            className="font-semibold cursor-pointer hover:text-[#9f8aef] transition-colors"
+            className="font-semibold cursor-pointer hover:text-[#14a39a] transition-colors"
           >
             {notif.users?.nombre} {notif.users?.apellido}
           </span>
@@ -1496,7 +1496,7 @@ if (!user && userId) return (
                 className="w-12 h-12 rounded-lg object-cover group-hover:opacity-80 transition-opacity"
               />
             )}
-            <span className="text-xs text-gray-500 truncate group-hover:text-[#9f8aef] transition-colors">
+            <span className="text-xs text-gray-500 truncate group-hover:text-[#14a39a] transition-colors">
               {notif.prendas.nombre}
             </span>
           </div>
@@ -1507,7 +1507,7 @@ if (!user && userId) return (
           <div className="flex gap-2 mt-2">
             <button
               onClick={() => handleAcceptRequest(notif.seguidor_id ?? notif.id)}
-              className="px-3 py-1.5 bg-[#9f8aef] text-white text-xs font-bold rounded-lg hover:bg-[#9f8aef]/80 transition-colors"
+              className="px-3 py-1.5 bg-[#14a39a] text-white text-xs font-bold rounded-lg hover:bg-[#14a39a]/80 transition-colors"
             >
               Aceptar
             </button>
@@ -1578,8 +1578,8 @@ if (!user && userId) return (
                       {follower.foto_perfil ? (
                         <img src={follower.foto_perfil} alt={follower.nombre} className="w-12 h-12 rounded-full object-cover" />
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-[#f6ccfa] flex items-center justify-center">
-                          <span className="text-[#9f8aef] font-bold">
+                        <div className="w-12 h-12 rounded-full bg-[#bdeee6] flex items-center justify-center">
+                          <span className="text-[#14a39a] font-bold">
                             {follower.nombre?.charAt(0) || 'U'}
                           </span>
                         </div>
@@ -1636,8 +1636,8 @@ if (!user && userId) return (
                       {following.foto_perfil ? (
                         <img src={following.foto_perfil} alt={following.nombre} className="w-12 h-12 rounded-full object-cover" />
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-[#f6ccfa] flex items-center justify-center">
-                          <span className="text-[#9f8aef] font-bold">
+                        <div className="w-12 h-12 rounded-full bg-[#bdeee6] flex items-center justify-center">
+                          <span className="text-[#14a39a] font-bold">
                             {following.nombre?.charAt(0) || 'U'}
                           </span>
                         </div>

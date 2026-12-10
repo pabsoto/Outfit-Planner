@@ -225,24 +225,24 @@ const WishDetail = () => {
   }
 
   if (loading) return (
-    <div className="min-h-screen bg-[linear-gradient(to_bottom,#f6ccfa_0%,#ffffff_40%,#ffffff_60%,#f6ccfa_100%)] bg-fixed flex items-center justify-center text-gray-600">
+    <div className="min-h-screen bg-[linear-gradient(to_bottom,#bdeee6_0%,#ffffff_40%,#ffffff_60%,#bdeee6_100%)] bg-fixed flex items-center justify-center text-gray-600">
       Cargando...
     </div>
   )
 
   if (error === 'login') return (
-    <div className="min-h-screen bg-[linear-gradient(to_bottom,#f6ccfa_0%,#ffffff_40%,#ffffff_60%,#f6ccfa_100%)] bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
+    <div className="min-h-screen bg-[linear-gradient(to_bottom,#bdeee6_0%,#ffffff_40%,#ffffff_60%,#bdeee6_100%)] bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
       <p>Inicia sesión para ver este artículo.</p>
-      <button type="button" onClick={() => navigate('/login')} className="px-6 py-3 rounded-full bg-[#9f8aef] text-white font-medium">
+      <button type="button" onClick={() => navigate('/login')} className="px-6 py-3 rounded-full bg-[#14a39a] text-white font-medium">
         Ir a iniciar sesión
       </button>
     </div>
   )
 
   if (error || !item) return (
-    <div className="min-h-screen bg-[linear-gradient(to_bottom,#f6ccfa_0%,#ffffff_40%,#ffffff_60%,#f6ccfa_100%)] bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
+    <div className="min-h-screen bg-[linear-gradient(to_bottom,#bdeee6_0%,#ffffff_40%,#ffffff_60%,#bdeee6_100%)] bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
       <p>No encontramos este artículo.</p>
-      <button type="button" onClick={() => navigate('/wishlist')} className="px-6 py-3 rounded-full bg-[#f6ccfa] text-gray-900 font-medium">
+      <button type="button" onClick={() => navigate('/wishlist')} className="px-6 py-3 rounded-full bg-[#bdeee6] text-gray-900 font-medium">
         Volver a la wishlist
       </button>
     </div>
@@ -262,7 +262,7 @@ const WishDetail = () => {
     : 'Adquirido'
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(to_bottom,#f6ccfa_0%,#ffffff_40%,#ffffff_60%,#f6ccfa_100%)] bg-fixed">
+    <div className="min-h-screen bg-[linear-gradient(to_bottom,#bdeee6_0%,#ffffff_40%,#ffffff_60%,#bdeee6_100%)] bg-fixed">
       {statusMessage.text && (
         <div className={`fixed bottom-6 right-6 z-50 px-6 py-3.5 rounded-2xl shadow-xl border text-sm font-bold flex items-center gap-2 bg-white transition-all ${
           statusMessage.type === 'success' ? 'border-[#79d063] text-gray-900' : 'border-red-300 text-red-600'
@@ -346,7 +346,7 @@ const WishDetail = () => {
 
               <div className="flex flex-wrap gap-3">
                 {badges.map((text, i) => (
-                  <span key={`${i}-${text}`} className="bg-white border border-[#f6ccfa] text-gray-700 px-5 py-2 rounded-full text-sm font-bold shadow-[inset_0_0_10px_rgba(246,204,250,0.3)]">
+                  <span key={`${i}-${text}`} className="bg-white border border-[#bdeee6] text-gray-700 px-5 py-2 rounded-full text-sm font-bold shadow-[inset_0_0_10px_rgba(189,238,230,0.3)]">
                     {text}
                   </span>
                 ))}

@@ -84,7 +84,7 @@ const TryOnPrenda = () => {
   }
 
   return (
-    <div className="h-screen bg-gradient-to-b from-[#fafbad] to-[#ffffff] overflow-hidden flex flex-col">
+    <div className="h-screen bg-gradient-to-b from-[#ffe8a3] to-[#ffffff] overflow-hidden flex flex-col">
 
       {/* Header */}
       <div className="flex flex-col gap-2 px-8 pt-6 pb-4 flex-shrink-0">
@@ -92,13 +92,13 @@ const TryOnPrenda = () => {
           <button
             type="button"
             onClick={() => navigate('/perfil?tab=pruebas')}
-            className="w-12 h-12 bg-[#f6ccfa] hover:bg-[#9f8aef] rounded-xl flex items-center justify-center transition-all duration-300 group shadow-sm"
+            className="w-12 h-12 bg-[#bdeee6] hover:bg-[#14a39a] rounded-xl flex items-center justify-center transition-all duration-300 group shadow-sm"
           >
-            <ArrowLeft className="w-6 h-6 text-[#9f8aef] group-hover:text-white" />
+            <ArrowLeft className="w-6 h-6 text-[#14a39a] group-hover:text-white" />
           </button>
           <h1 className="text-3xl font-semibold text-gray-800">Probar Prenda</h1>
         </div>
-        <div className="w-full h-px bg-[#f6ccfa]" />
+        <div className="w-full h-px bg-[#bdeee6]" />
       </div>
 
       {/* Error */}
@@ -124,7 +124,7 @@ const TryOnPrenda = () => {
             <p className="text-gray-500 text-sm text-center">
               Tu prueba virtual se ha generado correctamente. Redirigiendo...
             </p>
-            <div className="w-6 h-6 border-2 border-[#9f8aef] border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[#14a39a] border-t-transparent rounded-full animate-spin" />
           </div>
         </div>
       )}
@@ -151,8 +151,8 @@ const TryOnPrenda = () => {
                   flex-1 rounded-3xl border-2 border-dashed transition-all duration-300 cursor-pointer
                   relative overflow-hidden
                   ${personaPreview
-                    ? 'border-[#9f8aef] p-1'
-                    : 'border-[#f6ccfa] hover:border-[#9f8aef] bg-white p-6'
+                    ? 'border-[#14a39a] p-1'
+                    : 'border-[#bdeee6] hover:border-[#14a39a] bg-white p-6'
                   }
                 `}
               >
@@ -178,15 +178,15 @@ const TryOnPrenda = () => {
                         setPersonaPreview(null)
                         setPersonaFile(null)
                       }}
-                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#f6ccfa] text-[#9f8aef] rounded-full flex items-center justify-center shadow-lg"
+                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#bdeee6] text-[#14a39a] rounded-full flex items-center justify-center shadow-lg"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center gap-3">
-                    <div className="w-16 h-16 rounded-full bg-[#f6ccfa]/50 flex items-center justify-center">
-                      <User className="w-8 h-8 text-[#9f8aef]" />
+                    <div className="w-16 h-16 rounded-full bg-[#bdeee6]/50 flex items-center justify-center">
+                      <User className="w-8 h-8 text-[#14a39a]" />
                     </div>
                     <div>
                       <p className="text-gray-800 font-medium text-sm">Sube tu foto</p>
@@ -207,8 +207,8 @@ const TryOnPrenda = () => {
                 flex-1 rounded-3xl border-2 border-dashed transition-all duration-300
                 relative overflow-hidden
                 ${prendaSeleccionada
-                  ? 'border-[#9f8aef] p-1'
-                  : 'border-[#f6ccfa] bg-white p-6'
+                  ? 'border-[#14a39a] p-1'
+                  : 'border-[#bdeee6] bg-white p-6'
                 }
               `}>
                 {prendaSeleccionada ? (
@@ -221,18 +221,18 @@ const TryOnPrenda = () => {
                     <button
                       type="button"
                       onClick={() => setPrendaSeleccionada(null)}
-                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#f6ccfa] text-[#9f8aef] rounded-full flex items-center justify-center shadow-lg"
+                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#bdeee6] text-[#14a39a] rounded-full flex items-center justify-center shadow-lg"
                     >
                       <X className="w-4 h-4" />
                     </button>
                     {/* Badge tipo */}
-                    <div className="absolute bottom-2 left-2 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-[#9f8aef] border border-[#f6ccfa]">
+                    <div className="absolute bottom-2 left-2 bg-white/90 px-3 py-1 rounded-full text-xs font-bold text-[#14a39a] border border-[#bdeee6]">
                       {prendaSeleccionada.tipo}
                     </div>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center gap-3">
-                    <div className="w-16 h-16 rounded-full bg-[#f6ccfa]/50 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-[#bdeee6]/50 flex items-center justify-center">
                       <span className="text-2xl">👗</span>
                     </div>
                     <div>
@@ -250,7 +250,7 @@ const TryOnPrenda = () => {
             type="button"
             onClick={handleProbar}
             disabled={probando || !personaFile || !prendaSeleccionada}
-            className="w-full py-4 bg-[#9f8aef] text-white rounded-2xl font-semibold text-lg transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:bg-[#8a7ae0] disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+            className="w-full py-4 bg-[#14a39a] text-white rounded-2xl font-semibold text-lg transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:bg-[#0e8a82] disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
           >
             <Sparkles className="w-5 h-5" />
             {probando ? (
@@ -265,10 +265,10 @@ const TryOnPrenda = () => {
         </div>
 
         {/* Columna derecha — armario virtual (scroll interno) */}
-        <div className="w-72 flex flex-col overflow-hidden bg-white rounded-3xl border-2 border-[#f6ccfa] shadow-sm flex-shrink-0">
+        <div className="w-72 flex flex-col overflow-hidden bg-white rounded-3xl border-2 border-[#bdeee6] shadow-sm flex-shrink-0">
 
           {/* Header armario */}
-          <div className="px-4 pt-4 pb-3 flex-shrink-0 border-b border-[#f6ccfa]">
+          <div className="px-4 pt-4 pb-3 flex-shrink-0 border-b border-[#bdeee6]">
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">
               Armario Virtual
             </p>
@@ -281,7 +281,7 @@ const TryOnPrenda = () => {
           <div className="flex-1 overflow-y-auto px-3 py-3 flex flex-col gap-2">
             {loadingPrendas ? (
               <div className="flex items-center justify-center py-8">
-                <div className="w-6 h-6 border-2 border-[#9f8aef] border-t-transparent rounded-full animate-spin" />
+                <div className="w-6 h-6 border-2 border-[#14a39a] border-t-transparent rounded-full animate-spin" />
               </div>
             ) : prendas.length === 0 ? (
               <div className="text-center py-8">
@@ -302,8 +302,8 @@ const TryOnPrenda = () => {
                   className={`
                     flex items-center gap-3 p-2 rounded-2xl transition-all duration-200 text-left w-full
                     ${prendaSeleccionada?.id === p.id
-                      ? 'bg-[#f6ccfa] border-2 border-[#9f8aef]'
-                      : 'bg-gray-50 border-2 border-transparent hover:bg-[#f6ccfa]/40 hover:border-[#f6ccfa]'
+                      ? 'bg-[#bdeee6] border-2 border-[#14a39a]'
+                      : 'bg-gray-50 border-2 border-transparent hover:bg-[#bdeee6]/40 hover:border-[#bdeee6]'
                     }
                   `}
                 >
@@ -333,7 +333,7 @@ const TryOnPrenda = () => {
 
                   {/* Indicador seleccionado */}
                   {prendaSeleccionada?.id === p.id && (
-                    <div className="w-5 h-5 rounded-full bg-[#9f8aef] flex items-center justify-center flex-shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[#14a39a] flex items-center justify-center flex-shrink-0">
                       <span className="text-white text-xs">✓</span>
                     </div>
                   )}

@@ -112,23 +112,23 @@ const Sidebar = () => {
                 className={`
                   w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300
                   ${isActive 
-                    ? 'bg-[#9f8aef] shadow-lg' 
-                    : 'hover:bg-[#9f8aef]/30'
+                    ? 'bg-[#14a39a] shadow-lg' 
+                    : 'hover:bg-[#14a39a]/30'
                   }
                 `}
               >
                 <Icon 
                   className={`w-6 h-6 transition-colors duration-300 ${
-                    isActive ? 'text-[#ffffff]' : 'text-[#9f8aef]'
+                    isActive ? 'text-[#ffffff]' : 'text-[#14a39a]'
                   }`} 
                 />
               </button>
               
               {/* Tooltip */}
               <div className="absolute left-full ml-3 bottom-1/2 translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-[9999]">
-                <div className="bg-[#9f8aef] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
+                <div className="bg-[#14a39a] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
                   {item.label}
-                  <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#9f8aef]"></div>
+                  <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#14a39a]"></div>
                 </div>
               </div>
             </div>
@@ -142,16 +142,16 @@ const Sidebar = () => {
       <div className="relative group">
         <button
           onClick={() => navigate('/añadir-prenda')}
-          className="w-12 h-12 bg-[#9f8aef] hover:bg-[#9f8aef]/80 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
+          className="w-12 h-12 bg-[#14a39a] hover:bg-[#14a39a]/80 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Plus className="w-6 h-6 text-[#ffffff] group-hover:scale-110 transition-colors" />
         </button>
         
         {/* Tooltip */}
         <div className="absolute left-full ml-3 bottom-1/2 translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <div className="bg-[#9f8aef] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
+          <div className="bg-[#14a39a] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
             Añadir Prenda
-            <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#9f8aef]"></div>
+            <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#14a39a]"></div>
           </div>
         </div>
       </div>
@@ -163,7 +163,7 @@ const Sidebar = () => {
             navigate('/perfil')
           }}
           className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden ${
-            activeItem === 'profile' ? 'bg-[#9f8aef]' : 'bg-[#9f8aef]/80 hover:bg-[#9f8aef]'
+            activeItem === 'profile' ? 'bg-[#14a39a]' : 'bg-[#14a39a]/80 hover:bg-[#14a39a]'
           }`}
         >
           {currentUser?.foto_perfil ? (
@@ -179,9 +179,9 @@ const Sidebar = () => {
         
         {/* Tooltip */}
         <div className="absolute left-full ml-3 bottom-1/2 translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-          <div className="bg-[#9f8aef] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
+          <div className="bg-[#14a39a] text-[#ffffff] px-3 py-2 rounded-xl text-sm whitespace-nowrap shadow-lg">
             Mi Armario/Perfil
-            <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#9f8aef]"></div>
+            <div className="absolute right-full top-1/2 -translate-y-1/2 border-8 border-transparent border-r-[#14a39a]"></div>
           </div>
         </div>
       </div>

@@ -1,9 +1,9 @@
 import React from 'react'
 
-const RELLENO = '#f6ccfa'
+const RELLENO = '#bdeee6'
 const SOMBRA = '#c2e1f9'
-const CONTORNO = '#9f8aef'
-const SALVIA = '#fafbad'
+const CONTORNO = '#14a39a'
+const SALVIA = '#ffe8a3'
 
 const ManiquiBoutique = ({ className = '' }) => {
   const torso =

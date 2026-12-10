@@ -32,11 +32,11 @@ const AvatarEditor = ({ open, onClose }) => {
       className="fixed inset-0 z-[130] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#f6ccfa]">
+      <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#bdeee6]">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white z-10">
           <div>
             <p className="text-lg font-bold text-gray-900 flex items-center gap-2">
-              <UserRound className="w-5 h-5 text-[#9f8aef]" /> Editar mi Avatar
+              <UserRound className="w-5 h-5 text-[#14a39a]" /> Editar mi Avatar
             </p>
             <p className="text-xs text-gray-400">
               Personaliza tu maniquí para ver el Outfit del Día sobre tu cuerpo.
@@ -69,8 +69,8 @@ const AvatarEditor = ({ open, onClose }) => {
                     onClick={() => actualizar('silueta', opcion.id)}
                     className={`rounded-2xl border px-4 py-3 text-sm font-bold transition-all ${
                       config.silueta === opcion.id
-                        ? 'border-[#9f8aef] bg-[#9f8aef]/10 text-[#7c66d6]'
-                        : 'border-gray-200 text-gray-500 hover:border-[#9f8aef]/50'
+                        ? 'border-[#14a39a] bg-[#14a39a]/10 text-[#0e8a82]'
+                        : 'border-gray-200 text-gray-500 hover:border-[#14a39a]/50'
                     }`}
                   >
                     {opcion.label}
@@ -91,8 +91,8 @@ const AvatarEditor = ({ open, onClose }) => {
                     onClick={() => actualizar('cabello', opcion.id)}
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold text-left transition-all ${
                       config.cabello === opcion.id
-                        ? 'border-[#9f8aef] bg-[#9f8aef]/10 text-[#7c66d6]'
-                        : 'border-gray-200 text-gray-500 hover:border-[#9f8aef]/50'
+                        ? 'border-[#14a39a] bg-[#14a39a]/10 text-[#0e8a82]'
+                        : 'border-gray-200 text-gray-500 hover:border-[#14a39a]/50'
                     }`}
                   >
                     {opcion.label}
@@ -114,8 +114,8 @@ const AvatarEditor = ({ open, onClose }) => {
                     title={opcion.label}
                     className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                       config.colorCabello === opcion.id
-                        ? 'border-[#9f8aef] bg-[#9f8aef]/10 text-gray-800'
-                        : 'border-gray-200 text-gray-500 hover:border-[#9f8aef]/50'
+                        ? 'border-[#14a39a] bg-[#14a39a]/10 text-gray-800'
+                        : 'border-gray-200 text-gray-500 hover:border-[#14a39a]/50'
                     }`}
                   >
                     <span
@@ -141,8 +141,8 @@ const AvatarEditor = ({ open, onClose }) => {
                     title={opcion.label}
                     className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                       config.tonoPiel === opcion.id
-                        ? 'border-[#9f8aef] bg-[#9f8aef]/10 text-gray-800'
-                        : 'border-gray-200 text-gray-500 hover:border-[#9f8aef]/50'
+                        ? 'border-[#14a39a] bg-[#14a39a]/10 text-gray-800'
+                        : 'border-gray-200 text-gray-500 hover:border-[#14a39a]/50'
                     }`}
                   >
                     <span
@@ -166,7 +166,7 @@ const AvatarEditor = ({ open, onClose }) => {
               <button
                 type="button"
                 onClick={guardar}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9f8aef] text-white font-bold text-sm hover:bg-[#8a74e0] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#14a39a] text-white font-bold text-sm hover:bg-[#0e8a82] transition-colors shadow-sm"
               >
                 <Check className="w-4 h-4" /> Guardar avatar
               </button>

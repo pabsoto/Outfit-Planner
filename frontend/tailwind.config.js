@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         'blanco': '#ffffff',
-        'amarillo': '#fafbad',
-        'rosado': '#f6ccfa',
-        'morado': '#9f8aef',
+        'amarillo': '#ffe8a3',
+        'rosado': '#bdeee6',
+        'morado': '#14a39a',
         'celeste': '#c2e1f9',
         'verde': '#79d063',
       },

@@ -83,9 +83,9 @@ function CustomSelect({ name, value, onChange, options, placeholder }) {
         onClick={() => setIsOpen(!isOpen)}
         className={`w-full px-5 py-4 pr-10 rounded-xl border-2 focus:outline-none focus:ring-0 transition-all duration-300 text-gray-900 flex items-center justify-between ${
           selectedOption
-            ? 'bg-[#f6ccfa] border-2 border-[#ffffff] shadow-[inset_0_0_20px_rgba(255,255,255,0.9)]'
-            : 'bg-[#ffffff] border-2 border-[#f6ccfa] shadow-[inset_0_0_24px_rgba(246,204,250,0.6)]'
-        } focus:border-[#9f8aef]`}
+            ? 'bg-[#bdeee6] border-2 border-[#ffffff] shadow-[inset_0_0_20px_rgba(255,255,255,0.9)]'
+            : 'bg-[#ffffff] border-2 border-[#bdeee6] shadow-[inset_0_0_24px_rgba(189,238,230,0.6)]'
+        } focus:border-[#14a39a]`}
       >
         <span className={selectedOption ? 'text-gray-900' : 'text-gray-500'}>
           {selectedOption ? selectedOption.label : placeholder}
@@ -96,14 +96,14 @@ function CustomSelect({ name, value, onChange, options, placeholder }) {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
-          <div className="absolute top-full left-0 right-0 mt-1 bg-[#ffffff] rounded-xl border-2 border-[#f6ccfa] shadow-lg z-20 overflow-hidden">
+          <div className="absolute top-full left-0 right-0 mt-1 bg-[#ffffff] rounded-xl border-2 border-[#bdeee6] shadow-lg z-20 overflow-hidden">
             <div className="max-h-48 overflow-y-auto">
               {options.map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   onClick={() => handleSelect(option.value)}
-                  className="w-full px-5 py-3 text-left hover:bg-[#f6ccfa] transition-colors duration-200 text-gray-900 first:rounded-t-xl last:rounded-b-xl"
+                  className="w-full px-5 py-3 text-left hover:bg-[#bdeee6] transition-colors duration-200 text-gray-900 first:rounded-t-xl last:rounded-b-xl"
                 >
                   {option.label}
                 </button>
@@ -132,7 +132,7 @@ function ColorPicker({ value, onChange }) {
         <span className="text-sm font-bold text-[#774D78]">{valorMostrado}</span>
       </div>
 
-      <div className="flex items-center gap-4 rounded-xl border-2 border-[#f6ccfa] bg-white p-4 shadow-[inset_0_0_24px_rgba(246,204,250,0.4)]">
+      <div className="flex items-center gap-4 rounded-xl border-2 border-[#bdeee6] bg-white p-4 shadow-[inset_0_0_24px_rgba(189,238,230,0.4)]">
         <label
           className="relative w-16 h-16 rounded-full cursor-pointer shrink-0 shadow-inner ring-2 ring-white"
           style={{
@@ -437,14 +437,14 @@ const AddPrenda = () => {
 
   if (loadingPrenda) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#fafbad] to-[#ffffff] flex items-center justify-center text-gray-700">
+      <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] to-[#ffffff] flex items-center justify-center text-gray-700">
         Cargando prenda…
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafbad] to-[#ffffff] overflow-y-auto p-6 pb-12">
+    <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] to-[#ffffff] overflow-y-auto p-6 pb-12">
       {statusMessage.text && (
         <div className={`fixed bottom-6 right-6 z-50 px-6 py-3.5 rounded-2xl shadow-xl border text-sm font-bold flex items-center gap-2 bg-white transition-all ${
           statusMessage.type === 'success' ? 'border-[#79d063] text-gray-900' : 'border-red-300 text-red-600'
@@ -489,18 +489,18 @@ const AddPrenda = () => {
     <button
       type="button"
       onClick={() => (isEdit ? navigate(`/prenda/${editarId}`) : navigate('/'))}
-      className="w-12 h-12 bg-[#f6ccfa] hover:bg-[#9f8aef] hover:text-[#ffffff] rounded-xl flex items-center justify-center transition-all duration-300 group shadow-sm hover:shadow-md"
+      className="w-12 h-12 bg-[#bdeee6] hover:bg-[#14a39a] hover:text-[#ffffff] rounded-xl flex items-center justify-center transition-all duration-300 group shadow-sm hover:shadow-md"
     >
-      <ArrowLeft className="w-6 h-6 text-[#9f8aef] group-hover:text-[#ffffff]" />
+      <ArrowLeft className="w-6 h-6 text-[#14a39a] group-hover:text-[#ffffff]" />
     </button>
     <div className="flex items-center gap-2">
-  <Shirt size={16} className="text-[#9f8aef]" />
+  <Shirt size={16} className="text-[#14a39a]" />
   <h1 className="text-xl font-semibold text-gray-700 uppercase tracking-widest">
     {isEdit ? 'Editar Prenda' : 'Añadir Nueva Prenda'}
   </h1>
 </div>
   </div>
-  <div className="w-full h-px bg-[#f6ccfa]" />
+  <div className="w-full h-px bg-[#bdeee6]" />
 </div>
 
       <div className="max-w-6xl mx-auto px-12">
@@ -515,7 +515,7 @@ const AddPrenda = () => {
                 className={`
                 relative bg-[#ffffff] rounded-3xl border-2 border-dashed transition-all duration-300 aspect-square
                 ${bgRemovalLoading ? 'pointer-events-none cursor-wait' : 'cursor-pointer'}
-                ${isDragging ? 'border-[#9f8aef] bg-[#f6ccfa]/10' : 'border-[#f6ccfa] hover:border-[#9f8aef]'}
+                ${isDragging ? 'border-[#14a39a] bg-[#bdeee6]/10' : 'border-[#bdeee6] hover:border-[#14a39a]'}
                 ${imagePreview ? 'p-2' : 'p-8'}
               `}
               >
@@ -536,14 +536,14 @@ const AddPrenda = () => {
                     />
                     {bgRemovalLoading && (
                       <div className="absolute inset-0 rounded-2xl bg-white/80 flex flex-col items-center justify-center gap-3 z-10">
-                        <div className="w-10 h-10 border-[3px] border-[#9f8aef] border-t-transparent rounded-full animate-spin" />
+                        <div className="w-10 h-10 border-[3px] border-[#14a39a] border-t-transparent rounded-full animate-spin" />
                         <p className="text-sm font-medium text-gray-700">Quitando fondo…</p>
                       </div>
                     )}
                     <button
                       type="button"
                       onClick={handleClearImage}
-                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#f6ccfa] text-[#9f8aef] hover:bg-[#f6ccfa]/20 rounded-full flex items-center justify-center shadow-lg transition-all duration-200"
+                      className="absolute top-2 right-2 w-8 h-8 bg-white border-2 border-[#bdeee6] text-[#14a39a] hover:bg-[#bdeee6]/20 rounded-full flex items-center justify-center shadow-lg transition-all duration-200"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -551,7 +551,7 @@ const AddPrenda = () => {
                 ) : (
                   <div className="flex items-center justify-center h-full text-center">
                     <div className="flex flex-col items-center">
-                      <Upload className="w-16 h-16 text-[#f6ccfa] mb-4" />
+                      <Upload className="w-16 h-16 text-[#bdeee6] mb-4" />
                       <p className="text-gray-900 font-medium mb-2">Arrastra una imagen aquí</p>
                       <p className="text-gray-600 text-sm">o haz clic para seleccionar</p>
                     </div>
@@ -563,7 +563,7 @@ const AddPrenda = () => {
                 type="button"
                 disabled={!puedeQuitarFondo || bgRemovalLoading}
                 onClick={handleQuitarFondo}
-                className="w-full py-3 px-4 rounded-2xl font-medium transition-all duration-300 flex items-center justify-center gap-2 bg-[#9f8aef] text-[#ffffff] shadow-lg hover:bg-[#8a7ae0] disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3 px-4 rounded-2xl font-medium transition-all duration-300 flex items-center justify-center gap-2 bg-[#14a39a] text-[#ffffff] shadow-lg hover:bg-[#0e8a82] disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Sparkles className="w-5 h-5" />
                 {bgRemovalLoading ? 'Procesando…' : 'Quitar fondo'}
@@ -593,7 +593,7 @@ const AddPrenda = () => {
                       className={`w-full px-5 py-4 rounded-xl transition-all duration-300 placeholder-gray-500 text-lg font-medium ${
                         formData.nombre
                           ? 'bg-[#c2e1f9] border-2 border-[#ffffff] shadow-[inset_0_0_15px_rgba(255,255,255,0.9)] text-black'
-                          : 'bg-[#ffffff] border-2 border-[#f6ccfa] shadow-[inset_0_0_20px_rgba(246,204,250,0.7)] text-gray-900'
+                          : 'bg-[#ffffff] border-2 border-[#bdeee6] shadow-[inset_0_0_20px_rgba(189,238,230,0.7)] text-gray-900'
                       } focus:outline-none focus:ring-0 autofill:shadow-[inset_0_0_15px_rgba(255,255,255,0.9),inset_0_0_0_1000px_#c2e1f9]`}
                       placeholder="Nombre de la prenda"
                     />
@@ -652,7 +652,7 @@ const AddPrenda = () => {
                       className={`w-full px-5 py-4 rounded-xl transition-all duration-300 placeholder-gray-500 font-medium ${
                         formData.marca
                           ? 'bg-[#c2e1f9] border-2 border-[#ffffff] shadow-[inset_0_0_15px_rgba(255,255,255,0.9)] text-black'
-                          : 'bg-[#ffffff] border-2 border-[#f6ccfa] shadow-[inset_0_0_20px_rgba(246,204,250,0.7)] text-gray-900'
+                          : 'bg-[#ffffff] border-2 border-[#bdeee6] shadow-[inset_0_0_20px_rgba(189,238,230,0.7)] text-gray-900'
                       } focus:outline-none focus:ring-0 autofill:shadow-[inset_0_0_15px_rgba(255,255,255,0.9),inset_0_0_0_1000px_#c2e1f9]`}
                       placeholder="Marca (opcional)"
                     />
@@ -665,8 +665,8 @@ const AddPrenda = () => {
                   type="button"
                   onClick={() => setFormData((prev) => ({ ...prev, es_publico: !prev.es_publico }))}
                   className={`
-                  relative w-14 h-8 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#9f8aef]/30
-                  ${formData.es_publico ? 'bg-[#9f8aef]' : 'bg-gray-300'}
+                  relative w-14 h-8 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#14a39a]/30
+                  ${formData.es_publico ? 'bg-[#14a39a]' : 'bg-gray-300'}
                 `}
                 >
                   <div

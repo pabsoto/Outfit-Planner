@@ -192,24 +192,24 @@ const PrendaDetail = () => {
   const prendasDerecha   = prendasRelacionadas.slice(6)
 
   if (loading) return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed flex items-center justify-center text-gray-600">
+    <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed flex items-center justify-center text-gray-600">
       Cargando prenda...
     </div>
   )
 
   if (error === 'login') return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
       <p>Inicia sesion para ver esta prenda.</p>
-      <button type="button" onClick={() => navigate('/login')} className="px-6 py-3 rounded-full bg-[#9f8aef] text-white font-medium">
+      <button type="button" onClick={() => navigate('/login')} className="px-6 py-3 rounded-full bg-[#14a39a] text-white font-medium">
         Ir a iniciar sesion
       </button>
     </div>
   )
 
   if (error || !prenda) return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed flex flex-col items-center justify-center gap-4 text-gray-700 px-6">
       <p>{error === 'notfound' ? 'No encontramos esa prenda.' : 'No se pudo cargar la prenda.'}</p>
-      <button type="button" onClick={() => navigate('/')} className="px-6 py-3 rounded-full bg-[#f6ccfa] text-gray-900 font-medium">
+      <button type="button" onClick={() => navigate('/')} className="px-6 py-3 rounded-full bg-[#bdeee6] text-gray-900 font-medium">
         Volver al inicio
       </button>
     </div>
@@ -233,7 +233,7 @@ const PrendaDetail = () => {
   const autorUserId = prenda.user_id || prenda.autor_id || prenda.userId || null
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed">
       {statusMessage.text && (
         <div className={`fixed bottom-6 right-6 z-50 px-6 py-3.5 rounded-2xl shadow-xl border text-sm font-bold flex items-center gap-2 bg-white transition-all ${
           statusMessage.type === 'success' ? 'border-[#79d063] text-gray-900' : 'border-red-300 text-red-600'
@@ -305,7 +305,7 @@ const PrendaDetail = () => {
                   Guardar en Wishlist
                 </button>
               ) : esMia ? (
-                <button type="button" onClick={() => navigate(`/editar-prenda/${prenda.id}`)} className="bg-[#9f8aef] text-white rounded-full px-6 py-3 font-bold shadow-md hover:bg-[#9f8aef]/90 transition-all duration-300 text-lg">
+                <button type="button" onClick={() => navigate(`/editar-prenda/${prenda.id}`)} className="bg-[#14a39a] text-white rounded-full px-6 py-3 font-bold shadow-md hover:bg-[#14a39a]/90 transition-all duration-300 text-lg">
                   Editar
                 </button>
               ) : (
@@ -313,7 +313,7 @@ const PrendaDetail = () => {
                   type="button"
                   onClick={toggleGuardar}
                   disabled={guardando}
-                  className={`rounded-full px-6 py-3 font-bold shadow-md transition-all duration-300 text-lg disabled:opacity-60 ${guardado ? 'bg-[#9f8aef] text-white hover:bg-[#9f8aef]/90' : 'bg-[#79d063] text-white hover:bg-[#79d063]/90'}`}
+                  className={`rounded-full px-6 py-3 font-bold shadow-md transition-all duration-300 text-lg disabled:opacity-60 ${guardado ? 'bg-[#14a39a] text-white hover:bg-[#14a39a]/90' : 'bg-[#79d063] text-white hover:bg-[#79d063]/90'}`}
                 >
                   {guardando ? '...' : guardado ? 'Guardado' : 'Guardar'}
                 </button>
@@ -346,12 +346,12 @@ const PrendaDetail = () => {
                     <img
                       src={autorFoto}
                       alt={nombreAutor}
-                      className="w-10 h-10 rounded-full object-cover border-2 border-[#f6ccfa] hover:border-[#9f8aef] transition-colors"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-[#bdeee6] hover:border-[#14a39a] transition-colors"
                     />
                   </Link>
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-[#f6ccfa] flex items-center justify-center border-2 border-[#f6ccfa] flex-shrink-0">
-                    <span className="text-[#9f8aef] font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-[#bdeee6] flex items-center justify-center border-2 border-[#bdeee6] flex-shrink-0">
+                    <span className="text-[#14a39a] font-bold text-sm">
                       {nombreAutor.charAt(0).toUpperCase()}
                     </span>
                   </div>
@@ -360,7 +360,7 @@ const PrendaDetail = () => {
                   {autorUserId ? (
                     <Link
                       to={`/perfil/${autorUserId}`}
-                      className="font-semibold text-gray-700 hover:text-[#9f8aef] transition-colors underline-offset-2 hover:underline"
+                      className="font-semibold text-gray-700 hover:text-[#14a39a] transition-colors underline-offset-2 hover:underline"
                     >
                       {nombreAutor}
                     </Link>
@@ -382,7 +382,7 @@ const PrendaDetail = () => {
               )}
               <div className="flex flex-wrap gap-3">
                 {badges.map((text, i) => (
-                  <span key={`${i}-${text}`} className="bg-white border border-[#f6ccfa] text-gray-700 px-5 py-2 rounded-full text-sm font-bold shadow-[inset_0_0_10px_rgba(246,204,250,0.3)]">
+                  <span key={`${i}-${text}`} className="bg-white border border-[#bdeee6] text-gray-700 px-5 py-2 rounded-full text-sm font-bold shadow-[inset_0_0_10px_rgba(189,238,230,0.3)]">
                     {text}
                   </span>
                 ))}
@@ -446,14 +446,14 @@ const MiniPin = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
         <img src={item.imagen_url} alt={item.nombre || 'Prenda relacionada'} className="w-full object-cover rounded-[20px] transition-transform duration-500 group-hover/mini:scale-105" />
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/mini:opacity-100 transition-opacity duration-300 rounded-[20px]" />
         {esMio ? (
-          <button onClick={onEdit} className="absolute top-3 right-3 bg-[#9f8aef] text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/mini:opacity-100 transition-opacity duration-300 text-sm shadow-md">
+          <button onClick={onEdit} className="absolute top-3 right-3 bg-[#14a39a] text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/mini:opacity-100 transition-opacity duration-300 text-sm shadow-md">
             Editar
           </button>
         ) : (
           <button
             onClick={onGuardar}
             disabled={guardandoId === item.id}
-            className={`absolute top-3 right-3 text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/mini:opacity-100 transition-all duration-300 text-sm shadow-md disabled:opacity-60 ${guardadosIds.has(String(item.id)) ? 'bg-[#9f8aef]' : 'bg-[#79d063]'}`}
+            className={`absolute top-3 right-3 text-white font-bold px-4 py-2 rounded-full opacity-0 group-hover/mini:opacity-100 transition-all duration-300 text-sm shadow-md disabled:opacity-60 ${guardadosIds.has(String(item.id)) ? 'bg-[#14a39a]' : 'bg-[#79d063]'}`}
           >
             {guardandoId === item.id ? '...' : guardadosIds.has(String(item.id)) ? 'Guardado' : 'Guardar'}
           </button>

@@ -115,9 +115,9 @@ function DSSPanel({ stats }) {
   const TipoIconCore = tipoIcon(stats.topTipo)
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#f6ccfa] mb-6">
+    <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#bdeee6] mb-6">
       <div className="flex items-center gap-2 mb-5">
-        <Sparkles size={16} className="text-[#9f8aef]" />
+        <Sparkles size={16} className="text-[#14a39a]" />
         <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-widest">
           Análisis de tu guardarropa
         </h2>
@@ -216,7 +216,7 @@ export default function DashboardPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center">
-      <p className="text-[#9f8aef]">Cargando tu dashboard...</p>
+      <p className="text-[#14a39a]">Cargando tu dashboard...</p>
     </div>
   )
   if (!stats) return null
@@ -327,7 +327,7 @@ export default function DashboardPage() {
       labels: { style: { fontSize: '12px', fontFamily: 'inherit', colors: '#6b7280' } },
     },
     grid: {
-      borderColor: '#f3e8ff',
+      borderColor: '#e6f7f4',
       strokeDashArray: 4,
       xaxis: { lines: { show: true } },
       yaxis: { lines: { show: false } },
@@ -345,7 +345,7 @@ export default function DashboardPage() {
   }
 
   // ── Barras verticales: ocasiones (Sin Emojis) ─────────────────────────────
-  const ocColors = ['#9f8aef', '#79d063', '#f6a5c0', '#60b4f5', '#f0c060', '#5ecfb0']
+  const ocColors = ['#14a39a', '#79d063', '#f6a5c0', '#60b4f5', '#f0c060', '#5ecfb0']
   const ocCategories = stats.allOcasiones.map(([oc]) => ocasionLabel(oc))
   const ocData = stats.allOcasiones.map(([, c]) => c)
   const ocBarColors = stats.allOcasiones.map((_, i) => ocColors[i % ocColors.length])
@@ -381,7 +381,7 @@ export default function DashboardPage() {
         formatter: (val) => Number.isInteger(Number(val)) ? val : '',
       },
     },
-    grid: { borderColor: '#f3e8ff', strokeDashArray: 4 },
+    grid: { borderColor: '#e6f7f4', strokeDashArray: 4 },
     legend: { show: false },
     tooltip: {
       y: { formatter: (val) => `${val} outfit${val !== 1 ? 's' : ''}` },
@@ -392,7 +392,7 @@ export default function DashboardPage() {
   const OcasionIconTop = ocasionIcon(stats.topOcasion)
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed">
+    <div className="min-h-screen bg-gradient-to-b from-[#ffe8a3] from-5% via-white via-50% to-[#ffe8a3] to-95% bg-fixed">
       {/* ── Navbar — fixed, transparente ── */}
       <div className="fixed top-0 left-0 w-full z-50 py-4 bg-white/80 backdrop-blur-sm shadow-sm transition-all pl-0 md:pl-10">
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 flex items-center gap-4">
@@ -416,7 +416,7 @@ export default function DashboardPage() {
       <div className="max-w-[1260px] mx-auto px-4 pt-24 pb-10">
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <p className="text-[#9f8aef]">Cargando tu dashboard...</p>
+            <p className="text-[#14a39a]">Cargando tu dashboard...</p>
           </div>
         ) : !stats ? null : (
           <>
@@ -425,9 +425,9 @@ export default function DashboardPage() {
 
             {/* ── Gráficos fila 1: paleta de color + tipos ── */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#f6ccfa]">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#bdeee6]">
                 <div className="flex items-center gap-2 mb-1">
-                  <Palette size={15} className="text-[#9f8aef]" />
+                  <Palette size={15} className="text-[#14a39a]" />
                   <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-widest">Paleta de color</h2>
                 </div>
                 <p className="text-xs text-gray-400 mb-4">Distribución de colores sobre el total de prendas</p>
@@ -438,7 +438,7 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#f6ccfa]">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#bdeee6]">
                 <div className="flex items-center gap-2 mb-1">
                   <LayoutGrid size={15} className="text-[#79d063]" />
                   <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-widest">Core del guardarropa</h2>
@@ -453,7 +453,7 @@ export default function DashboardPage() {
             </div>
 
             {/* ── Gráfico fila 2: ocasiones ── */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#f6ccfa] mb-6">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#bdeee6] mb-6">
               <div className="flex items-center gap-2 mb-1">
                 <TrendingUp size={15} className="text-[#60b4f5]" />
                 <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-widest">Estilo de vida · Ocasiones</h2>

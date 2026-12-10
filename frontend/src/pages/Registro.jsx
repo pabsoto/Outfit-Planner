@@ -37,7 +37,7 @@ function Registro() {
       icon: 'success',
       title: '¡Creado con éxito!',
       text: 'Ya puedes iniciar sesión con tu nueva cuenta.',
-      confirmButtonColor: '#9f8aef'
+      confirmButtonColor: '#14a39a'
     })
       navigate('/login')
     } catch (err) {

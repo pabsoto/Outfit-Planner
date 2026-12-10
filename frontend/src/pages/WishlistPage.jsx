@@ -384,7 +384,7 @@ const WishlistPage = () => {
         </div>
       </header>
 
-      <main className="p-8 bg-[linear-gradient(to_bottom,#f6ccfa_0%,#ffffff_40%,#ffffff_60%,#f6ccfa_100%)] bg-fixed min-h-screen">
+      <main className="p-8 bg-[linear-gradient(to_bottom,#bdeee6_0%,#ffffff_40%,#ffffff_60%,#bdeee6_100%)] bg-fixed min-h-screen">
         {!localStorage.getItem('token') && (
           <div className="mb-6 rounded-2xl border border-rosado/40 bg-white px-6 py-4 text-center text-gray-700">
             Inicia sesión para ver tu wishlist y explorar productos desde el catálogo (Channel3 API).
@@ -465,7 +465,7 @@ const WishlistPage = () => {
                           </h3>
                         </div>
                         {item.precio != null && (
-                          <p className="text-[#9f8aef] text-sm font-semibold">${Number(item.precio).toFixed(2)}</p>
+                          <p className="text-[#14a39a] text-sm font-semibold">${Number(item.precio).toFixed(2)}</p>
                         )}
                       </div>
                     </div>
@@ -541,7 +541,7 @@ const WishlistPage = () => {
                       </div>
                       <div className="p-4">
                         <h3 className="font-bold text-gray-900 text-sm mb-1 line-clamp-2">{p.nombre}</h3>
-                        <p className="text-[#9f8aef] text-sm font-semibold">${Number(p.precio).toFixed(2)}</p>
+                        <p className="text-[#14a39a] text-sm font-semibold">${Number(p.precio).toFixed(2)}</p>
                       </div>
                     </div>
                   </div>
@@ -555,7 +555,7 @@ const WishlistPage = () => {
         {activeTab === 'añadir' && (
           <div className="max-w-2xl mx-auto bg-white rounded-3xl p-8 shadow-md border border-rosado/30 mt-8 mb-12">
             <div className="flex items-center gap-3 mb-8">
-              <div className="bg-[#f6ccfa] rounded-full p-3">
+              <div className="bg-[#bdeee6] rounded-full p-3">
                 <Plus className="w-6 h-6 text-morado" />
               </div>
               <h2 className="text-2xl font-bold text-gray-900">Añade tu objeto de deseo</h2>

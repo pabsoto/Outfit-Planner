@@ -43,24 +43,24 @@ const CAT_ICON = {
   Otros: <Package size={16} />,
 }
 
-const COLORES_FONDO = ['#ffffff','#000000','#f6ccfa','#c2e1f9','#fafbad','#fde8e8','#d4f1d4','#3D2B1F']
+const COLORES_FONDO = ['#ffffff','#000000','#bdeee6','#c2e1f9','#ffe8a3','#fde8e8','#d4f1d4','#3D2B1F']
 
 const PrendaPin = ({ prenda, onAgregar }) => (
   <div className="mb-2 break-inside-avoid">
     <button type="button" onClick={() => onAgregar(prenda)}
-      className="w-full group rounded-xl overflow-hidden border border-gray-100 hover:border-[#9f8aef]/40 bg-white transition-all hover:shadow-md text-left">
+      className="w-full group rounded-xl overflow-hidden border border-gray-100 hover:border-[#14a39a]/40 bg-white transition-all hover:shadow-md text-left">
       <div className="relative overflow-hidden">
         <img src={prenda.imagen_url} alt={prenda.nombre}
           className="w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute bottom-0 left-0 right-0 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span className="block w-full text-center bg-[#9f8aef] text-white text-[0.6rem] font-bold py-1 rounded-lg">
+          <span className="block w-full text-center bg-[#14a39a] text-white text-[0.6rem] font-bold py-1 rounded-lg">
             + Agregar
           </span>
         </div>
       </div>
       <div className="px-2 py-1.5">
-        <p className="text-[0.65rem] font-semibold text-gray-700 truncate group-hover:text-[#9f8aef] transition-colors">
+        <p className="text-[0.65rem] font-semibold text-gray-700 truncate group-hover:text-[#14a39a] transition-colors">
           {prenda.nombre}
         </p>
       </div>
@@ -202,7 +202,7 @@ export default function LienzoPage() {
     const obj = contextMenu?.obj
     if (!obj || !canvas) return
     if (obj.type !== 'image') {
-      Swal.fire({ icon: 'info', title: 'No aplicable', text: 'Solo se puede quitar el fondo a imágenes.', confirmButtonColor: '#9f8aef' })
+      Swal.fire({ icon: 'info', title: 'No aplicable', text: 'Solo se puede quitar el fondo a imágenes.', confirmButtonColor: '#14a39a' })
       setContextMenu(null); return
     }
     setContextMenu(null); setQuitandoFondo(true)
@@ -228,7 +228,7 @@ export default function LienzoPage() {
       canvas.setActiveObject(nueva); canvas.requestRenderAll()
       URL.revokeObjectURL(url)
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Error', text: err.message || 'No se pudo procesar.', confirmButtonColor: '#9f8aef' })
+      Swal.fire({ icon: 'error', title: 'Error', text: err.message || 'No se pudo procesar.', confirmButtonColor: '#14a39a' })
     } finally { setQuitandoFondo(false) }
   }
 
@@ -244,7 +244,7 @@ export default function LienzoPage() {
         navigate('/perfil?tab=outfits')
       } catch (err) {
         setConfirmAction({ show: false, type: '', action: null })
-        Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || err.message, confirmButtonColor: '#9f8aef' })
+        Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || err.message, confirmButtonColor: '#14a39a' })
       } finally {
         setEliminandoOutfit(false)
       }
@@ -259,7 +259,7 @@ export default function LienzoPage() {
       const jsonData = canvas.toJSON()
       const objetos = canvas.getObjects()
       if (objetos.length === 0) {
-        Swal.fire({ icon: 'error', title: 'Vacío', text: 'Agrega prendas antes de guardar.', confirmButtonColor: '#9f8aef' })
+        Swal.fire({ icon: 'error', title: 'Vacío', text: 'Agrega prendas antes de guardar.', confirmButtonColor: '#14a39a' })
         setGuardando(false); return
       }
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
@@ -282,7 +282,7 @@ export default function LienzoPage() {
       await outfitService.actualizar(id, formData)
       navigate('/perfil?tab=outfits')
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || err.message, confirmButtonColor: '#9f8aef' })
+      Swal.fire({ icon: 'error', title: 'Error', text: err.response?.data?.message || err.message, confirmButtonColor: '#14a39a' })
     } finally { setGuardando(false) }
   }
 
@@ -291,7 +291,7 @@ export default function LienzoPage() {
 
       {quitandoFondo && (
         <div className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-          <div className="w-12 h-12 border-4 border-[#9f8aef] border-t-transparent rounded-full animate-spin" />
+          <div className="w-12 h-12 border-4 border-[#14a39a] border-t-transparent rounded-full animate-spin" />
           <p className="text-white font-semibold text-sm">Quitando fondo...</p>
         </div>
       )}
@@ -326,11 +326,11 @@ export default function LienzoPage() {
 
       {/* ════ HEADER ════ */}
       {/* ════ HEADER ════ */}
-<div className="bg-white border-b border-[#f6ccfa] px-5 py-3 flex items-center gap-3 flex-shrink-0">
+<div className="bg-white border-b border-[#bdeee6] px-5 py-3 flex items-center gap-3 flex-shrink-0">
   <button
   type="button"
   onClick={() => origen === 'perfil' ? navigate('/perfil?tab=outfits') : navigate('/calendario')}
-  className="flex items-center gap-1 text-sm text-gray-500 hover:text-[#9f8aef] transition-colors"
+  className="flex items-center gap-1 text-sm text-gray-500 hover:text-[#14a39a] transition-colors"
 >
   <ChevronLeft size={16} />
   {origen === 'perfil' ? 'Volver al perfil' : 'Volver al calendario'}
@@ -342,7 +342,7 @@ export default function LienzoPage() {
     </h1>
     {/* Badge clon visible en el header */}
     {esClon && (
-      <span className="flex-shrink-0 text-[10px] font-bold text-[#9f8aef] bg-[#f6ccfa]/60 border border-[#9f8aef]/20 px-2 py-0.5 rounded-full">
+      <span className="flex-shrink-0 text-[10px] font-bold text-[#14a39a] bg-[#bdeee6]/60 border border-[#14a39a]/20 px-2 py-0.5 rounded-full">
         CLON · Solo editar metadatos
       </span>
     )}
@@ -359,7 +359,7 @@ export default function LienzoPage() {
   {/* Botón guardar — solo para originales */}
   {!esClon && (
     <button type="button" onClick={guardar} disabled={guardando}
-      className="flex items-center gap-1.5 bg-[#9f8aef] text-white px-4 py-1.5 rounded-full text-sm hover:bg-[#9f8aef]/80 transition-colors disabled:opacity-50">
+      className="flex items-center gap-1.5 bg-[#14a39a] text-white px-4 py-1.5 rounded-full text-sm hover:bg-[#14a39a]/80 transition-colors disabled:opacity-50">
       <Save size={13} /> {guardando ? 'Guardando...' : 'Guardar'}
     </button>
   )}
@@ -381,10 +381,10 @@ export default function LienzoPage() {
       <div className="flex flex-1 overflow-hidden">
 
         {/* ══ COL 1 — Panel inventario ══ */}
-        <div className="w-64 bg-gray-50 border-r border-[#f6ccfa] flex flex-col overflow-hidden flex-shrink-0 p-3 gap-3">
+        <div className="w-64 bg-gray-50 border-r border-[#bdeee6] flex flex-col overflow-hidden flex-shrink-0 p-3 gap-3">
 
           {/* Selector horizontal de tipo — panel con borde redondeado */}
-          <div className="bg-white rounded-2xl border border-[#f6ccfa] shadow-sm overflow-hidden flex-shrink-0">
+          <div className="bg-white rounded-2xl border border-[#bdeee6] shadow-sm overflow-hidden flex-shrink-0">
             <div className="flex">
               {TIPOS.map((tipo, i) => {
                 const activo = tipoActivo === tipo
@@ -392,8 +392,8 @@ export default function LienzoPage() {
                   <button key={tipo} type="button"
                     onClick={() => { setTipoActivo(tipo); setCatActiva(null) }}
                     className={`flex-1 flex items-center justify-center gap-2 py-3 text-xs font-bold transition-all duration-300 ease-in-out relative
-                      ${activo ? 'bg-[#9f8aef] text-white' : 'text-gray-400 hover:bg-[#f6ccfa]/40 hover:text-gray-700'}
-                      ${i < TIPOS.length - 1 ? 'border-r border-[#f6ccfa]' : ''}
+                      ${activo ? 'bg-[#14a39a] text-white' : 'text-gray-400 hover:bg-[#bdeee6]/40 hover:text-gray-700'}
+                      ${i < TIPOS.length - 1 ? 'border-r border-[#bdeee6]' : ''}
                     `}>
                     {!activo && <span className="text-gray-400 transition-opacity duration-300">{TIPO_ICON[tipo]}</span>}
                     {activo && <span className="capitalize tracking-wide leading-none">{tipo}</span>}
@@ -404,7 +404,7 @@ export default function LienzoPage() {
           </div>
 
           {/* Panel de categorías — diseño profesional con separadores */}
-          <div className="bg-white rounded-2xl border border-[#f6ccfa] shadow-sm flex-1 overflow-hidden flex flex-col">
+          <div className="bg-white rounded-2xl border border-[#bdeee6] shadow-sm flex-1 overflow-hidden flex flex-col">
             <p className="text-[0.6rem] text-gray-400 uppercase tracking-widest px-4 pt-3 pb-2 flex-shrink-0">
               Categorías
             </p>
@@ -415,7 +415,7 @@ export default function LienzoPage() {
                     onClick={() => setCatActiva(prev => prev === cat ? null : cat)}
                     className={`w-full text-left px-3 py-2.5 text-xs font-medium transition-all duration-200 ${
                       catActiva === cat
-                        ? 'text-[#9f8aef] font-semibold'
+                        ? 'text-[#14a39a] font-semibold'
                         : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                     }`}>
                     {cat}
@@ -428,8 +428,8 @@ export default function LienzoPage() {
             </div>
             <div className="px-4 pb-4 pt-3 border-t border-gray-100 bg-gradient-to-b from-gray-50 to-white">
               <div className="flex items-start gap-2">
-                <div className="w-5 h-5 rounded-full bg-[#f6ccfa] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <span className="text-[10px] font-bold text-[#9f8aef]">?</span>
+                <div className="w-5 h-5 rounded-full bg-[#bdeee6] flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-[10px] font-bold text-[#14a39a]">?</span>
                 </div>
                 <div className="flex-1">
                   <p className="text-[11px] font-semibold text-gray-700 mb-1">Cómo usar el lienzo</p>
@@ -448,27 +448,27 @@ export default function LienzoPage() {
 
           {/* Barra de fondo CENTRADA respecto al canvas */}
           <div className="flex-shrink-0 flex justify-center pt-3 pb-2 px-4">
-            <div className="bg-white border border-[#f6ccfa] rounded-2xl shadow-sm px-4 py-2 flex items-center gap-2.5 inline-flex">
+            <div className="bg-white border border-[#bdeee6] rounded-2xl shadow-sm px-4 py-2 flex items-center gap-2.5 inline-flex">
               <span className="text-[0.6rem] text-gray-400 uppercase tracking-widest whitespace-nowrap">Fondo</span>
-              <div className="w-px h-4 bg-[#f6ccfa]" />
+              <div className="w-px h-4 bg-[#bdeee6]" />
               <div className="flex items-center gap-2">
                 {COLORES_FONDO.map(color => (
                   <button key={color} type="button" onClick={() => cambiarFondo(color)}
                     className={`w-7 h-7 rounded-lg border-2 flex-shrink-0 transition-all duration-200 ${
                       fondoColor === color
-                        ? 'border-[#9f8aef] scale-125 shadow-md'
+                        ? 'border-[#14a39a] scale-125 shadow-md'
                         : 'border-transparent hover:border-gray-300 hover:scale-110'
                     }`}
                     style={{ background: color }} />
                 ))}
               </div>
-              <div className="w-px h-4 bg-[#f6ccfa]" />
+              <div className="w-px h-4 bg-[#bdeee6]" />
               {/* Paleta personalizada */}
               <div className="relative w-6 h-6 flex-shrink-0">
                 <input type="color" value={fondoColor} onChange={e => cambiarFondo(e.target.value)}
                   className="absolute inset-0 w-full h-full rounded-md cursor-pointer opacity-0"
                   title="Color personalizado" />
-                <div className="w-6 h-6 rounded-md border-2 border-dashed border-gray-300 hover:border-[#9f8aef] transition-colors flex items-center justify-center overflow-hidden"
+                <div className="w-6 h-6 rounded-md border-2 border-dashed border-gray-300 hover:border-[#14a39a] transition-colors flex items-center justify-center overflow-hidden"
                   style={{ background: `conic-gradient(red, yellow, lime, cyan, blue, magenta, red)` }} />
               </div>
             </div>
@@ -489,7 +489,7 @@ export default function LienzoPage() {
                   </button>
                   <div className="border-t border-gray-100" />
                   <button type="button" onClick={quitarFondoPrenda}
-                    className="w-full flex items-center gap-2.5 px-4 py-3 text-sm text-[#9f8aef] hover:bg-[#f6ccfa]/30 transition-colors font-medium">
+                    className="w-full flex items-center gap-2.5 px-4 py-3 text-sm text-[#14a39a] hover:bg-[#bdeee6]/30 transition-colors font-medium">
                     <Sparkles size={14} /> Quitar fondo
                   </button>
                   <div className="border-t border-gray-100" />
@@ -504,14 +504,14 @@ export default function LienzoPage() {
         </div>
 
         {/* ══ COL 3 — Galería más ancha ══ */}
-        <div className="w-96 bg-white border-l border-[#f6ccfa] flex flex-col overflow-hidden flex-shrink-0">
+        <div className="w-96 bg-white border-l border-[#bdeee6] flex flex-col overflow-hidden flex-shrink-0">
 
           {/* Header */}
-          <div className="px-4 pt-3 pb-2.5 border-b border-[#f6ccfa] flex-shrink-0">
+          <div className="px-4 pt-3 pb-2.5 border-b border-[#bdeee6] flex-shrink-0">
             {catActiva ? (
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold text-gray-700">{catActiva}</p>
-                <span className="text-[0.6rem] text-[#9f8aef] bg-[#f6ccfa]/50 px-2 py-0.5 rounded-full font-semibold">
+                <span className="text-[0.6rem] text-[#14a39a] bg-[#bdeee6]/50 px-2 py-0.5 rounded-full font-semibold">
                   {prendasFiltradas.length} prendas
                 </span>
               </div>

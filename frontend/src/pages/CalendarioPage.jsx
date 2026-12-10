@@ -67,7 +67,7 @@ export default function CalendarioPage() {
     )
     return tiene ? (
       <div className="flex justify-center mt-0.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#9f8aef] block" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#14a39a] block" />
       </div>
     ) : null
   }
@@ -251,7 +251,7 @@ export default function CalendarioPage() {
       {/* Hijo izquierdo — Calendario grande (70%) */}
       <div className="w-[70%] flex flex-col h-full p-6 overflow-hidden">
         <div className="flex items-center gap-2 mb-6">
-  <CalendarDays size={16} className="text-[#9f8aef]" />
+  <CalendarDays size={16} className="text-[#14a39a]" />
   <h1 className="text-xl font-semibold text-gray-700 uppercase tracking-widest">
     Mi Calendario
   </h1>
@@ -263,7 +263,7 @@ export default function CalendarioPage() {
           <div className="flex items-center justify-between mb-4 px-1">
             <button
               onClick={() => setFecha(prev => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
-              className="w-8 h-8 rounded-full hover:bg-[#f6ccfa] flex items-center justify-center transition-colors text-gray-600 font-bold"
+              className="w-8 h-8 rounded-full hover:bg-[#bdeee6] flex items-center justify-center transition-colors text-gray-600 font-bold"
             >
               ‹
             </button>
@@ -272,7 +272,7 @@ export default function CalendarioPage() {
             </span>
             <button
               onClick={() => setFecha(prev => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
-              className="w-8 h-8 rounded-full hover:bg-[#f6ccfa] flex items-center justify-center transition-colors text-gray-600 font-bold"
+              className="w-8 h-8 rounded-full hover:bg-[#bdeee6] flex items-center justify-center transition-colors text-gray-600 font-bold"
             >
               ›
             </button>
@@ -302,22 +302,22 @@ export default function CalendarioPage() {
                     onMouseLeave={() => setHoveredDia(null)}
                     className={`bg-white min-h-[100px] p-2 relative cursor-pointer transition-colors
                       ${dia ? '' : 'opacity-30'}
-                      ${seleccionado ? 'border-2 border-[#9f8aef] bg-[#f6ccfa]/30' : ''}
-                      ${dragOverDia === dia && dia ? 'bg-[#9f8aef]/20 ring-2 ring-[#9f8aef] ring-inset' : 'hover:bg-[#f6ccfa]/20'}
+                      ${seleccionado ? 'border-2 border-[#14a39a] bg-[#bdeee6]/30' : ''}
+                      ${dragOverDia === dia && dia ? 'bg-[#14a39a]/20 ring-2 ring-[#14a39a] ring-inset' : 'hover:bg-[#bdeee6]/20'}
                     `}
                   >
                     {dia && (
                       <>
                         {/* Badge +N si hay múltiples outfits */}
                         {outfitsDia.length > 1 && (
-                          <div className="absolute top-1 left-1 w-5 h-5 bg-[#9f8aef] text-white text-xs rounded-full flex items-center justify-center">
+                          <div className="absolute top-1 left-1 w-5 h-5 bg-[#14a39a] text-white text-xs rounded-full flex items-center justify-center">
                             +{outfitsDia.length - 1}
                           </div>
                         )}
                         
                         {/* Número del día */}
                         <div className={`absolute top-1 right-1 text-sm ${
-                          hoy ? 'text-[#9f8aef] font-bold' : 'text-gray-600'
+                          hoy ? 'text-[#14a39a] font-bold' : 'text-gray-600'
                         }`}>
                           {dia}
                         </div>
@@ -352,7 +352,7 @@ export default function CalendarioPage() {
                       <div className="space-y-2">
                         {outfitsDelDia(dia).map(outfit => (
                           <div key={outfit.id} className="flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#bdeee6] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden">
                               {outfit.imagen_url ? (
                                 <img src={outfit.imagen_url} alt={outfit.nombre} className="w-full h-full object-cover" />
                               ) : (
@@ -385,7 +385,7 @@ export default function CalendarioPage() {
           <button
             type="button"
             onClick={abrirCrear}
-            className="flex items-center gap-2 bg-[#9f8aef] text-white px-4 py-2 rounded-full text-sm hover:bg-[#9f8aef]/80 transition-colors"
+            className="flex items-center gap-2 bg-[#14a39a] text-white px-4 py-2 rounded-full text-sm hover:bg-[#14a39a]/80 transition-colors"
           >
             <Plus size={16} /> Añadir outfit
           </button>
@@ -405,14 +405,14 @@ export default function CalendarioPage() {
   <div key={o.id} className="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-4 group">
     
     {/* Imagen */}
-    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden relative">
+    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#bdeee6] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden relative">
       {o.imagen_url
         ? <img src={o.imagen_url} alt={o.nombre} className="w-full h-full object-cover" />
         : <Shirt size={24} className="text-gray-400" />
       }
       {/* Badge clon */}
       {o.es_clon && (
-        <div className="absolute -top-1 -right-1 bg-[#9f8aef] text-white text-[8px] font-bold px-1 py-0.5 rounded-full">
+        <div className="absolute -top-1 -right-1 bg-[#14a39a] text-white text-[8px] font-bold px-1 py-0.5 rounded-full">
           clon
         </div>
       )}
@@ -422,7 +422,7 @@ export default function CalendarioPage() {
       <div className="flex items-center gap-2">
         <p className="font-medium text-gray-800">{o.nombre}</p>
         {o.es_clon && (
-          <span className="text-[9px] font-bold text-[#9f8aef] bg-[#f6ccfa]/50 px-1.5 py-0.5 rounded-full">
+          <span className="text-[9px] font-bold text-[#14a39a] bg-[#bdeee6]/50 px-1.5 py-0.5 rounded-full">
             CLON
           </span>
         )}
@@ -439,7 +439,7 @@ export default function CalendarioPage() {
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); navigate(`/lienzo/${o.id}`) }}
-          className="w-8 h-8 bg-[#f6ccfa] rounded-full flex items-center justify-center hover:bg-[#9f8aef] hover:text-white transition-colors"
+          className="w-8 h-8 bg-[#bdeee6] rounded-full flex items-center justify-center hover:bg-[#14a39a] hover:text-white transition-colors"
           title="Editar en lienzo"
         >
           <Palette size={14} />
@@ -449,7 +449,7 @@ export default function CalendarioPage() {
       <button
         type="button"
         onClick={(e) => { e.stopPropagation(); abrirEditar(o) }}
-        className="w-8 h-8 bg-[#f6ccfa] rounded-full flex items-center justify-center hover:bg-[#9f8aef] hover:text-white transition-colors"
+        className="w-8 h-8 bg-[#bdeee6] rounded-full flex items-center justify-center hover:bg-[#14a39a] hover:text-white transition-colors"
         title={o.es_clon ? "Editar nombre/ocasión" : "Editar"}
       >
         <Pencil size={14} />
@@ -458,7 +458,7 @@ export default function CalendarioPage() {
       <button
         type="button"
         onClick={(e) => { e.stopPropagation(); eliminar(o.id) }}
-        className="w-8 h-8 bg-[#f6ccfa] rounded-full flex items-center justify-center hover:bg-red-400 hover:text-white transition-colors"
+        className="w-8 h-8 bg-[#bdeee6] rounded-full flex items-center justify-center hover:bg-red-400 hover:text-white transition-colors"
         title={o.es_clon ? "Quitar del día" : "Eliminar outfit"}
       >
         <Trash2 size={14} />
@@ -484,7 +484,7 @@ export default function CalendarioPage() {
                 }}
                 className="bg-white rounded-xl p-3 shadow-sm flex items-center gap-3 cursor-move hover:shadow-md transition-shadow"
               >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#bdeee6] to-[#c2e1f9] flex items-center justify-center flex-shrink-0 overflow-hidden">
                   {o.imagen_url
                     ? <img src={o.imagen_url} alt={o.nombre} className="w-full h-full object-cover" />
                     : <Shirt size={16} className="text-gray-400" />
@@ -505,7 +505,7 @@ export default function CalendarioPage() {
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50"
           onClick={e => e.target === e.currentTarget && setModalAbierto(false)}>
           <div className="bg-white rounded-2xl p-8 w-full max-w-md mx-4">
-            <h2 className="text-lg font-semibold text-[#9f8aef] mb-5">
+            <h2 className="text-lg font-semibold text-[#14a39a] mb-5">
               {outfitEditando ? 'Editar Outfit' : 'Nuevo Outfit'}
             </h2>
 
@@ -515,7 +515,7 @@ export default function CalendarioPage() {
                 value={form.nombre}
                 onChange={e => setForm(p => ({ ...p, nombre: e.target.value }))}
                 placeholder="Ej: Look casual lunes"
-                className="w-full border border-[#f6ccfa] rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#9f8aef] transition-colors"
+                className="w-full border border-[#bdeee6] rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#14a39a] transition-colors"
               />
             </div>
 
@@ -524,7 +524,7 @@ export default function CalendarioPage() {
               <select
                 value={form.ocasion}
                 onChange={e => setForm(p => ({ ...p, ocasion: e.target.value }))}
-                className="w-full border border-[#f6ccfa] rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#9f8aef] transition-colors"
+                className="w-full border border-[#bdeee6] rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#14a39a] transition-colors"
               >
                 <option value="">Sin ocasión</option>
                 {['casual', 'trabajo', 'fiesta', 'escuela', 'formal', 'deporte'].map(o => (
@@ -537,7 +537,7 @@ export default function CalendarioPage() {
               <label className="text-xs text-gray-400 uppercase tracking-widest">Público</label>
               <button
                 onClick={() => setForm(p => ({ ...p, es_publico: !p.es_publico }))}
-                className={`w-10 h-5 rounded-full transition-colors relative ${form.es_publico ? 'bg-[#9f8aef]' : 'bg-gray-200'}`}
+                className={`w-10 h-5 rounded-full transition-colors relative ${form.es_publico ? 'bg-[#14a39a]' : 'bg-gray-200'}`}
               >
                 <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${form.es_publico ? 'left-5' : 'left-0.5'}`} />
               </button>
@@ -545,11 +545,11 @@ export default function CalendarioPage() {
 
             <div className="flex gap-3 mt-5">
               <button onClick={() => setModalAbierto(false)}
-                className="flex-1 border border-[#f6ccfa] rounded-xl py-2.5 text-sm text-gray-500 hover:border-[#9f8aef] transition-colors">
+                className="flex-1 border border-[#bdeee6] rounded-xl py-2.5 text-sm text-gray-500 hover:border-[#14a39a] transition-colors">
                 Cancelar
               </button>
               <button onClick={guardar}
-                className="flex-1 bg-[#9f8aef] text-white rounded-xl py-2.5 text-sm hover:bg-[#9f8aef]/80 transition-colors">
+                className="flex-1 bg-[#14a39a] text-white rounded-xl py-2.5 text-sm hover:bg-[#14a39a]/80 transition-colors">
                 Guardar
               </button>
             </div>
@@ -615,12 +615,12 @@ export default function CalendarioPage() {
               <>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">¿Eliminar este outfit?</h3>
                 <p className="text-gray-600 text-sm mb-6">
-                  Este outfit está asignado a <span className="font-bold text-[#9f8aef]">{confirmAction.cloneCount} día(s)</span> más como clon. ¿Qué quieres hacer?
+                  Este outfit está asignado a <span className="font-bold text-[#14a39a]">{confirmAction.cloneCount} día(s)</span> más como clon. ¿Qué quieres hacer?
                 </p>
                 <div className="flex flex-col gap-2">
                   <button
                     onClick={() => confirmAction.action(false)}
-                    className="w-full px-4 py-2.5 bg-[#9f8aef] hover:bg-[#9f8aef]/80 text-white font-semibold rounded-2xl transition-all text-sm"
+                    className="w-full px-4 py-2.5 bg-[#14a39a] hover:bg-[#14a39a]/80 text-white font-semibold rounded-2xl transition-all text-sm"
                   >
                     Solo eliminar el original
                   </button>
