@@ -8,16 +8,57 @@ import { Shirt } from 'lucide-react'
 import { urlCors } from '../utils/urlCors'
 
 
-const tipos = ['Superior', 'Inferior', 'Calzado', 'Accesorio', 'Otros']
+const tipos = ['Superior', 'Inferior', 'Calzado', 'Accesorio', 'Prendas exteriores', 'Otros']
 const categorias = ['Camisa', 'Polera', 'Pantalón', 'Shorts', 'Vestido','Chompa' ,'Abrigo', 'Falda', 'Blusa', 'Jeans', 'Chaquetas',  'Bolso',  'Bufanda',  'Guantes']
-const colores = ['Negro', 'Celeste', 'Amarillo', 'Blanco', 'Gris', 'Azul', 'Rojo', 'Verde', 'Verde Claro', 'Beige', 'Marrón', 'Rosado',  'Morado']
 const tallas = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const temporadas = ['Primavera', 'Verano', 'Otoño', 'Invierno']
 const materiales = ['Algodón', 'Lana',  'Polar', 'Corderoy','Seda', 'Lino', 'Poliéster', 'Denim', 'Cuero']
 
+const COLORES_SWATCHES = [
+  { label: 'Negro', hex: '#111827' },
+  { label: 'Blanco', hex: '#FFFFFF' },
+  { label: 'Beige', hex: '#D2B48C' },
+  { label: 'Gris', hex: '#9CA3AF' },
+  { label: 'Azul', hex: '#1E3A8A' },
+  { label: 'Celeste', hex: '#7DD3FC' },
+  { label: 'Rojo', hex: '#EF4444' },
+  { label: 'Rosado', hex: '#F472B6' },
+  { label: 'Morado', hex: '#774D78' },
+  { label: 'Verde', hex: '#10B981' },
+  { label: 'Verde Claro', hex: '#A7F3D0' },
+  { label: 'Amarillo', hex: '#FACC15' },
+  { label: 'Marrón', hex: '#78350F' }
+]
+
+const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
+
+const normalizarHex = (valor) => {
+  const raw = String(valor || '').trim()
+  if (!HEX_RE.test(raw)) return null
+  if (raw.length === 4) {
+    return `#${raw[1]}${raw[1]}${raw[2]}${raw[2]}${raw[3]}${raw[3]}`.toUpperCase()
+  }
+  return raw.toUpperCase()
+}
+
+const hexDesdeColor = (valor) => {
+  const hex = normalizarHex(valor)
+  if (hex) return hex
+  const normalizado = normalizeForDb(valor)
+  const conocido = COLORES_SWATCHES.find(
+    (color) => normalizeForDb(color.label) === normalizado
+  )
+  return conocido?.hex || '#774D78'
+}
+
+const nombreColorConocido = (hex) => {
+  const objetivo = normalizarHex(hex)
+  if (!objetivo) return null
+  return COLORES_SWATCHES.find((color) => normalizarHex(color.hex) === objetivo)?.label || null
+}
+
 const OPT_TIPOS = tipos.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_CATEGORIAS = categorias.map((c) => ({ value: normalizeForDb(c), label: c }))
-const OPT_COLORES = colores.map((c) => ({ value: normalizeForDb(c), label: c }))
 const OPT_TALLAS = tallas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_TEMPORADAS = temporadas.map((t) => ({ value: normalizeForDb(t), label: t }))
 const OPT_MATERIALES = materiales.map((m) => ({ value: normalizeForDb(m), label: m }))
@@ -71,6 +112,57 @@ function CustomSelect({ name, value, onChange, options, placeholder }) {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+function ColorPicker({ value, onChange }) {
+  const hex = hexDesdeColor(value)
+  const nombre = nombreColorConocido(hex)
+  const valorMostrado = value ? (normalizarHex(value) ? hex : nombre || String(value)) : 'Sin seleccionar'
+
+  const handleColor = (event) => {
+    onChange({ target: { name: 'color', value: event.target.value.toUpperCase() } })
+  }
+
+  return (
+    <div className="col-span-2">
+      <div className="flex items-center justify-between mb-2 px-1">
+        <span className="text-sm font-semibold text-gray-700">Color</span>
+        <span className="text-sm font-bold text-[#774D78]">{valorMostrado}</span>
+      </div>
+
+      <div className="flex items-center gap-4 rounded-xl border-2 border-[#f6ccfa] bg-white p-4 shadow-[inset_0_0_24px_rgba(246,204,250,0.4)]">
+        <label
+          className="relative w-16 h-16 rounded-full cursor-pointer shrink-0 shadow-inner ring-2 ring-white"
+          style={{
+            background:
+              'conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)'
+          }}
+          title="Elegir color libre"
+        >
+          <input
+            type="color"
+            value={hex}
+            onChange={handleColor}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+            aria-label="Selector de color libre"
+          />
+        </label>
+
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className="w-10 h-10 rounded-full border-2 border-white shadow ring-1 ring-[#774D78]/20 shrink-0"
+            style={{ backgroundColor: hex }}
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-gray-500">Tono elegido</p>
+            <p className="text-sm font-bold text-[#774D78] font-mono">{hex}</p>
+            {nombre && <p className="text-[11px] text-gray-500">Coincide con {nombre}</p>}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -129,7 +221,7 @@ const AddPrenda = () => {
           nombre: p.nombre || '',
           tipo: alignValueToOptions(p.tipo, OPT_TIPOS),
           categoria: alignValueToOptions(p.categoria, OPT_CATEGORIAS),
-          color: alignValueToOptions(p.color, OPT_COLORES),
+          color: p.color || '',
           talla: alignValueToOptions(p.talla, OPT_TALLAS),
           temporada: alignValueToOptions(p.temporada, OPT_TEMPORADAS),
           marca: p.marca || '',
@@ -512,20 +604,14 @@ const AddPrenda = () => {
                   </div>
                 </div>
 
+                <ColorPicker value={formData.color} onChange={handleInputChange} />
+
                 <CustomSelect
                   name="categoria"
                   value={formData.categoria}
                   onChange={handleInputChange}
                   placeholder="Categoría"
                   options={OPT_CATEGORIAS}
-                />
-
-                <CustomSelect
-                  name="color"
-                  value={formData.color}
-                  onChange={handleInputChange}
-                  placeholder="Color principal"
-                  options={OPT_COLORES}
                 />
 
                 <CustomSelect

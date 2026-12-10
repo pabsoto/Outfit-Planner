@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router()
 const climaController = require('../controllers/climaController')
 const authMiddleware = require('../middleware/auth')
+const optionalAuth = require('../middleware/optionalAuth')
 const { aiLimiter } = require('../middleware/rateLimiter')
 
 /**
@@ -27,7 +28,7 @@ const { aiLimiter } = require('../middleware/rateLimiter')
  *       200:
  *         description: Sugerencia basada en temperatura
  */
-router.get('/coordenadas/outfit', aiLimiter, climaController.outfitPorCoordenadas)
+router.get('/coordenadas/outfit', aiLimiter, optionalAuth, climaController.outfitPorCoordenadas)
 
 /**
  * @swagger
@@ -48,6 +49,13 @@ router.get('/coordenadas/outfit', aiLimiter, climaController.outfitPorCoordenada
  *         schema:
  *           type: string
  *         example: "-68.1500"
+ *       - in: query
+ *         name: incluirAbrigo
+ *         required: false
+ *         description: true = look completo (4 prendas con capa), false = look ligero (3 prendas)
+ *         schema:
+ *           type: boolean
+ *         example: true
  *     responses:
  *       200:
  *         description: Outfit personalizado con prendas reales
@@ -73,7 +81,7 @@ router.get('/outfit-inteligente', aiLimiter, authMiddleware, climaController.out
  *       500:
  *         description: Ciudad no encontrada
  */
-router.get('/:ciudad/outfit', aiLimiter, climaController.outfitPorClima)
+router.get('/:ciudad/outfit', aiLimiter, optionalAuth, climaController.outfitPorClima)
 
 /**
  * @swagger

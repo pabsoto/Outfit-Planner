@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Home, Compass, Calendar, User, ShoppingBag, Plus, BarChart2 } from 'lucide-react'
+import { Home, Calendar, User, ShoppingBag, Plus, BarChart2, Sparkles } from 'lucide-react'
 import authService from '../../services/authService'
 
 const Sidebar = () => {
@@ -65,7 +65,10 @@ const Sidebar = () => {
   }, [])
 
   const activeItem = (() => {
-    if (location.pathname === '/') return 'home'
+    if (location.pathname === '/') {
+      const tab = new URLSearchParams(location.search).get('tab')
+      return tab === 'mis-prendas' ? 'outfit' : 'home'
+    }
     if (location.pathname === '/calendario') return 'calendar'
     if (location.pathname === '/dashboard') return 'dashboard'
     if (location.pathname === '/perfil') return 'profile'
@@ -78,6 +81,7 @@ const Sidebar = () => {
 
   const menuItems = [
     { id: 'home', icon: Home, label: 'Home' },
+    { id: 'outfit', icon: Sparkles, label: 'Outfit del día' },
     { id: 'wishlist', icon: ShoppingBag, label: 'Wishlist' },
     { id: 'calendar', icon: Calendar, label: 'Calendario' },
     { id: 'dashboard', icon: BarChart2, label: 'Dashboard' }
@@ -97,6 +101,7 @@ const Sidebar = () => {
                 onClick={() => {
                   const paths = {
                     home: '/',
+                    outfit: '/?tab=mis-prendas',
                     wishlist: '/wishlist?tab=seleccion',
                     explore: '/wishlist?tab=explorar',
                     calendar: '/calendario',

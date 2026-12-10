@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
-import Masonry from 'react-masonry-css'
-import { Search, X, Send, ShoppingBag, ExternalLink, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
+import OutfitDelDia from '../components/Outfit/OutfitDelDia'
+import { CATEGORIA_OUTFIT_LABEL } from '../utils/outfit'
 import logo6 from '../assets/logo6.png'
 import flowerNormal from '../assets/flower2.png'
 import flowerHover from '../assets/flower1.png'
@@ -11,7 +12,6 @@ import climaService from '../services/climaService'
 import prendaService from '../services/prendaService'
 import ReactMarkdown from 'react-markdown';
 import guardadoService from '../services/guardadoService'
-import { urlCors } from '../utils/urlCors'
 
 // ── Una sola constante para alinear navbar y header del chat ──
 const NAVBAR_HEIGHT = '72px'
@@ -32,7 +32,7 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
     setMenuOpen(false)
     if (!item.imagen_url) return
     try {
-      const res = await fetch(urlCors(item.imagen_url))
+      const res = await fetch(item.imagen_url)
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -48,13 +48,13 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
   const esMio = String(item.user_id) === String(miUserId)
 
   return (
-    <div className="mb-4 break-inside-avoid group/pin cursor-pointer" onClick={onNavigate}>
+    <div className="group/pin cursor-pointer flex flex-col h-full" onClick={onNavigate}>
 
       {/* ── Imagen ── */}
-      <div className="relative rounded-2xl overflow-hidden">
+      <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-gray-100">
         {item.imagen_url
-          ? <img src={item.imagen_url} alt={item.nombre} className="w-full object-cover transition-transform duration-500 group-hover/pin:scale-105" />
-          : <div className="w-full h-48 bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
+          ? <img src={item.imagen_url} alt={item.nombre} className="w-full h-full object-cover transition-transform duration-500 group-hover/pin:scale-105" />
+          : <div className="w-full h-full bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
         }
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 rounded-2xl" />
 
@@ -134,7 +134,10 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
 
 const HomePage = () => {
   const navigate = useNavigate()
-  const [activeTab, setActiveTab]       = useState('todos')
+  const location = useLocation()
+  const [activeTab, setActiveTab]       = useState(() =>
+    new URLSearchParams(location.search).get('tab') === 'mis-prendas' ? 'mis-prendas' : 'todos'
+  )
   const [isHovered, setIsHovered]       = useState(false)
   const [isChatOpen, setIsChatOpen]     = useState(false)
   const [isMenuOpen, setIsMenuOpen]     = useState(false)
@@ -148,6 +151,111 @@ const HomePage = () => {
   // ── Estados del clima (Archivo 1) ──
   const [clima, setClima]               = useState(null)
   const [loadingClima, setLoadingClima] = useState(true)
+  const [outfitIA, setOutfitIA]         = useState(null)
+  const [outfitLoading, setOutfitLoading] = useState(false)
+  const [outfitError, setOutfitError]   = useState(null)
+  const [rotandoCategoria, setRotandoCategoria] = useState(null)
+  // Estructura del outfit: 'ligero' (3 prendas) o 'completo' (4 prendas con capa)
+  const [modoOutfit, setModoOutfit]         = useState('completo')
+  const [abrigoActivo, setAbrigoActivo]     = useState(true)
+
+  const obtenerOutfit = async (excluirIds = [], incluirAbrigo = modoOutfit === 'completo' && abrigoActivo) => {
+    const { lat, lon } = await climaService.obtenerUbicacion()
+    return climaService.outfitInteligente(lat, lon, excluirIds, incluirAbrigo)
+  }
+
+  const cargarOutfitDelDia = async (excluirIds = [], incluirAbrigo = modoOutfit === 'completo' && abrigoActivo) => {
+    if (!localStorage.getItem('token')) {
+      setOutfitIA(null)
+      return null
+    }
+
+    setOutfitLoading(true)
+    setOutfitError(null)
+
+    try {
+      const data = await obtenerOutfit(excluirIds, incluirAbrigo)
+      setOutfitIA(data)
+      return data
+    } catch (error) {
+      setOutfitError(error?.response?.data?.message || 'No se pudo generar el outfit.')
+      return null
+    } finally {
+      setOutfitLoading(false)
+    }
+  }
+
+  const rotarPrenda = async (categoria) => {
+    const actual = outfitIA?.outfit_del_dia?.[categoria]
+    if (!actual || rotandoCategoria) return
+
+    setRotandoCategoria(categoria)
+    setOutfitError(null)
+
+    try {
+      const nuevo = await obtenerOutfit([actual.id])
+      const nuevaPrenda = nuevo?.outfit_del_dia?.[categoria]
+
+      if (!nuevaPrenda) {
+        setOutfitError(`No hay otra prenda disponible para ${CATEGORIA_OUTFIT_LABEL[categoria] || categoria}.`)
+        return
+      }
+
+      setOutfitIA((prev) => ({
+        ...prev,
+        ...nuevo,
+        outfit_del_dia: {
+          ...prev.outfit_del_dia,
+          [categoria]: nuevaPrenda,
+        },
+      }))
+    } catch (error) {
+      setOutfitError(error?.response?.data?.message || 'No se pudo cambiar la prenda.')
+    } finally {
+      setRotandoCategoria(null)
+    }
+  }
+
+  const generarOtraCombinacion = () => {
+    const idsActuales = Object.values(outfitIA?.outfit_del_dia || {})
+      .map((prenda) => prenda?.id)
+      .filter(Boolean)
+    cargarOutfitDelDia(idsActuales)
+  }
+
+  const cambiarModoOutfit = (nuevoModo) => {
+    if (nuevoModo === modoOutfit) return
+    setModoOutfit(nuevoModo)
+    setAbrigoActivo(nuevoModo === 'completo')
+    cargarOutfitDelDia([], nuevoModo === 'completo')
+  }
+
+  const alternarAbrigo = () => {
+    const nuevo = !(modoOutfit === 'completo' && abrigoActivo)
+    setAbrigoActivo(nuevo)
+    setModoOutfit(nuevo ? 'completo' : 'ligero')
+    cargarOutfitDelDia([], nuevo)
+  }
+
+  const seleccionarPrenda = (categoria, prenda) => {
+    if (!categoria || !prenda) return
+
+    setOutfitIA((prev) => {
+      if (!prev) return prev
+      return {
+        ...prev,
+        outfit_del_dia: {
+          ...prev.outfit_del_dia,
+          [categoria]: prenda,
+        },
+      }
+    })
+
+    if (categoria === 'outerwear') {
+      setModoOutfit('completo')
+      setAbrigoActivo(true)
+    }
+  }
 
   // ── Estados de prendas ──
   // prendasPublicas: feed global (todos los usuarios) — pestaña 'Todos'
@@ -169,6 +277,12 @@ const HomePage = () => {
       .catch(() => {})
       .finally(() => setLoadingClima(false))
   }, [])
+
+  // Permite entrar directo al Outfit del Día con /?tab=mis-prendas
+  useEffect(() => {
+    const tab = new URLSearchParams(location.search).get('tab')
+    setActiveTab(tab === 'mis-prendas' ? 'mis-prendas' : 'todos')
+  }, [location.search])
 
   // Efecto PRINCIPAL: Carga prendas públicas + las del usuario si hay token
   useEffect(() => {
@@ -199,10 +313,12 @@ const HomePage = () => {
           .then(data => { setMisPrendas(Array.isArray(data) ? data : []); setPrendasMensaje(null) })
           .catch(err => { setMisPrendas([]); setPrendasMensaje(err.response?.status === 401 ? 'login' : 'error') })
           .finally(() => setLoadingPrendas(false))
+        cargarOutfitDelDia()
       }
       if (event.detail.type === 'logout') {
         setPrendasMensaje('login')
         setMisPrendas([])
+        setOutfitIA(null)
       }
     }
 
@@ -226,25 +342,8 @@ const HomePage = () => {
     if (mensajesRef.current) mensajesRef.current.scrollTop = mensajesRef.current.scrollHeight
   }, [mensajes])
 
-  const [outfitIA, setOutfitIA] = useState(null)
-
   useEffect(() => {
-    // Requiere sesión: se pide al entrar si ya hay token, o justo después del login
-    const cargarOutfitIA = () => {
-      if (!localStorage.getItem('token')) return
-      climaService.obtenerUbicacion()
-        .then(({ lat, lon }) => climaService.outfitInteligente(lat, lon))
-        .then(data => setOutfitIA(data))
-        .catch(() => {})
-    }
-    const handleAuthChange = (event) => {
-      if (event.detail.type === 'login') cargarOutfitIA()
-      if (event.detail.type === 'logout') setOutfitIA(null)
-    }
-
-    cargarOutfitIA()
-    window.addEventListener('authChange', handleAuthChange)
-    return () => window.removeEventListener('authChange', handleAuthChange)
+    cargarOutfitDelDia()
   }, [])
 
   // ── Lógica del chat
@@ -317,6 +416,11 @@ const HomePage = () => {
     { id: 'mis-prendas', label: 'Mis Prendas' },
   ]
 
+  const cambiarTab = (tabId) => {
+    setActiveTab(tabId)
+    navigate(tabId === 'mis-prendas' ? '/?tab=mis-prendas' : '/', { replace: true })
+  }
+
   const shopButtons = [
     { 
       name: 'AliExpress', 
@@ -333,10 +437,6 @@ const HomePage = () => {
       shape: 'square'
     },
   ]
-
-  const breakpointColumnsObj = isChatOpen
-    ? { default: 3, 1200: 2, 900: 2, 600: 1, 400: 1 }
-    : { default: 5, 1200: 4, 900: 3, 600: 2, 400: 1 }
 
   // ── Estado de búsqueda ──
   const [busqueda, setBusqueda] = useState('')
@@ -490,7 +590,7 @@ const HomePage = () => {
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => cambiarTab(tab.id)}
                   className={`px-4 py-2 font-medium transition-all duration-300 rounded-2xl ${
                     activeTab === tab.id
                       ? 'bg-[#9f8aef] text-white'
@@ -583,7 +683,7 @@ const HomePage = () => {
                     <button
                       key={tab.id}
                       onClick={() => {
-                        setActiveTab(tab.id)
+                        cambiarTab(tab.id)
                         setIsMenuOpen(false)
                       }}
                       className={`w-full text-left px-4 py-3 font-medium transition-all duration-300 rounded-xl ${
@@ -684,31 +784,23 @@ const HomePage = () => {
                 </div>
               )}
 
-              {/* Banner outfit IA — solo en pestaña 'Mis Prendas' */}
+              {/* Tarjeta protagonista: vestidor interactivo con maniquí central */}
               {activeTab === 'mis-prendas' && outfitIA && outfitIA.tiene_prendas && (
-                <div className="flex-1 bg-white rounded-2xl shadow-sm border border-[#f6ccfa] px-6 py-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <div>
-                      <p className="text-xs text-gray-400 uppercase tracking-widest">Outfit del día ✨</p>
-                      <p className="text-sm font-medium text-gray-700 mt-1">{outfitIA.mensaje}</p>
-                    </div>
-                    <span className="text-xs bg-[#f6ccfa]/50 text-[#9f8aef] px-3 py-1 rounded-full">{outfitIA.consejo}</span>
-                  </div>
-                  <div className="flex gap-3 flex-wrap">
-                    {Object.entries(outfitIA.outfit_del_dia).map(([tipo, prenda]) => (
-                      <div key={tipo} className="flex flex-col items-center gap-1">
-                        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center overflow-hidden">
-                          {prenda.imagen_url
-                            ? <img src={prenda.imagen_url} alt={prenda.nombre} className="w-full h-full object-cover" />
-                            : <div className="w-8 h-8 bg-[#9f8aef]/20 rounded-lg" />
-                          }
-                        </div>
-                        <p className="text-xs text-gray-600 text-center max-w-16 truncate">{prenda.nombre}</p>
-                        <span className="text-[0.6rem] text-gray-400 capitalize">{tipo}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <OutfitDelDia
+                  outfit={outfitIA}
+                  prendas={misPrendas}
+                  loading={outfitLoading}
+                  error={outfitError}
+                  rotandoCategoria={rotandoCategoria}
+                  modo={modoOutfit}
+                  abrigoActivo={abrigoActivo}
+                  onModoChange={cambiarModoOutfit}
+                  onAbrigoToggle={alternarAbrigo}
+                  onGenerarOtra={generarOtraCombinacion}
+                  onRotarPrenda={rotarPrenda}
+                  onSeleccionarPrenda={seleccionarPrenda}
+                  onVerDetalle={(id) => navigate(`/editar-prenda/${id}`)}
+                />
               )}
 
             </div>
@@ -761,9 +853,9 @@ const HomePage = () => {
                   </div>
                 )}
 
-                {/* Grid Masonry — estilo Pinterest puro */}
+                {/* Grid responsivo — tarjetas proporcionadas estilo Pinterest */}
                 {prendasMostradas.length > 0 && (
-                  <Masonry breakpointCols={breakpointColumnsObj} className="flex gap-4" columnClassName="flex-1">
+                  <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ${isChatOpen ? 'lg:grid-cols-3' : 'lg:grid-cols-5'} gap-6 items-start`}>
                     {prendasMostradas.map(item => (
                       <PinCard
                         key={item.id}
@@ -776,7 +868,7 @@ const HomePage = () => {
                         onGuardar={e => toggleGuardar(e, item.id)}
                       />
                     ))}
-                  </Masonry>
+                  </div>
                 )}
               </>
             )}

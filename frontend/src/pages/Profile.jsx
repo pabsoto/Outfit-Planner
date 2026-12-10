@@ -4,8 +4,9 @@ import authService from '../services/authService';
 import api from '../services/api';
 import { 
   User, MapPin, Mail, Calendar, Lock, Globe, Camera, 
-  LogOut, Plus, Shirt, Grid, Search, Pencil, Check, X, Trash2, Lightbulb, Users, Heart
+  LogOut, Plus, Shirt, Grid, Search, Pencil, Check, X, Trash2, Lightbulb, Users, Heart, Sparkles
 } from 'lucide-react';
+import AvatarEditor from '../components/Avatar/AvatarEditor';
 import prendaService from '../services/prendaService';
 import outfitService from '../services/outfitService';
 import guardadoService from '../services/guardadoService';
@@ -59,6 +60,7 @@ const Profile = () => {
   const [guardadosLoading, setGuardadosLoading] = useState(false);
   const [tryonLoading, setTryonLoading] = useState(false);
   const [pruebaSeleccionada, setPruebaSeleccionada] = useState(null);
+  const [showAvatarEditor, setShowAvatarEditor] = useState(false);
   
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todas');
@@ -898,6 +900,15 @@ if (!user && userId) return (
                       </button>
                     )}
                   </div>
+
+                  {isOwner && (
+                    <button
+                      onClick={() => setShowAvatarEditor(true)}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#9f8aef]/40 bg-[#9f8aef]/10 px-4 py-2.5 text-sm font-bold text-[#7c66d6] hover:bg-[#9f8aef]/20 transition-colors"
+                    >
+                      <Sparkles className="w-4 h-4" /> Editar mi Avatar
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -1644,6 +1655,11 @@ if (!user && userId) return (
           </div>
         </div>
       )}
+
+      <AvatarEditor
+        open={showAvatarEditor}
+        onClose={() => setShowAvatarEditor(false)}
+      />
     </div>
     </div>
   );
