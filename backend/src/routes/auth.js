@@ -96,7 +96,10 @@ router.put(
   '/perfil',
   authMiddleware,
   (req, res, next) => {
-    upload.single('foto_perfil')(req, res, (err) => {
+    upload.fields([
+      { name: 'foto_perfil', maxCount: 1 },
+      { name: 'fondo', maxCount: 1 }
+    ])(req, res, (err) => {
       if (err) {
         return res.status(400).json({ message: err.message })
       }

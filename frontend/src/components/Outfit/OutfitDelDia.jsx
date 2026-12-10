@@ -5,10 +5,10 @@ import ManiquiBoutique from './ManiquiBoutique'
 import { CATEGORIA_OUTFIT_LABEL } from '../../utils/outfit'
 
 const PALETA = {
-  ciruela: '#774D78',
-  lila: '#af8eb1',
-  salvia: '#b7d0cc',
-  crema: '#f1e3c4'
+  ciruela: '#9f8aef',
+  lila: '#c2e1f9',
+  salvia: '#79d063',
+  crema: '#fafbad'
 }
 
 const CATEGORIAS_PRENDA = {
@@ -71,7 +71,7 @@ const Capa = ({ prenda, categoria, visible = true }) => {
           className="w-full h-full rounded-2xl border border-dashed flex items-center justify-center"
           style={{ borderColor: `${PALETA.lila}77`, backgroundColor: `${PALETA.crema}66` }}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: `${PALETA.ciruela}88` }}>
+          <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
             {CATEGORIA_OUTFIT_LABEL[categoria]}
           </span>
         </div>
@@ -91,19 +91,18 @@ const PrendaShelf = ({
 }) => (
   <section>
     <div className="flex items-center justify-between mb-1.5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: PALETA.ciruela }}>
+      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
         {titulo}
       </p>
-      <span className="text-[10px] font-semibold" style={{ color: PALETA.lila }}>
+      <span className="text-xs font-semibold text-gray-500">
         {prendas.length}
       </span>
     </div>
 
-    {/* Barra de perchero minimalista */}
-    <div className="h-1 rounded-full mb-2.5" style={{ backgroundColor: `${PALETA.lila}40` }} />
+    <div className="h-0.5 rounded-full mb-2 bg-[#f6ccfa]" />
 
     {prendas.length === 0 ? (
-      <p className="text-[10px] text-gray-400 py-2">Sin prendas en este estante.</p>
+      <p className="text-sm text-gray-500 py-2">Sin prendas en este estante.</p>
     ) : (
       <div className={`grid gap-2 ${gridClass}`}>
         {prendas.map((prenda) => {
@@ -116,8 +115,8 @@ const PrendaShelf = ({
               key={prenda.id}
               className="group relative rounded-xl border p-1 transition-all hover:shadow-sm"
               style={{
-                borderColor: activa ? PALETA.ciruela : `${PALETA.ciruela}1f`,
-                backgroundColor: activa ? `${PALETA.lila}2e` : '#fffdf8'
+                borderColor: activa ? '#9f8aef' : '#f6ccfa',
+                backgroundColor: activa ? '#f6ccfa' : '#ffffff'
               }}
             >
               <button
@@ -128,8 +127,8 @@ const PrendaShelf = ({
                 title={puedeSeleccionar ? 'Probar esta prenda en el maniquí' : 'Prenda sin categoría asignada'}
               >
                 <div
-                  className="relative h-16 w-full rounded-lg overflow-hidden flex items-center justify-center"
-                  style={{ backgroundColor: `${PALETA.crema}99` }}
+                  className="relative h-14 w-full rounded-lg overflow-hidden flex items-center justify-center"
+                  style={{ backgroundColor: '#f8f7ff' }}
                 >
                   {prenda.imagen_url ? (
                     <PrendaRecortada
@@ -151,7 +150,7 @@ const PrendaShelf = ({
                   )}
                 </div>
 
-                <p className="mt-1 px-0.5 text-[10px] font-bold truncate" style={{ color: PALETA.ciruela }}>
+                <p className="mt-1 px-0.5 text-xs font-semibold text-gray-900 truncate">
                   {prenda.nombre}
                 </p>
               </button>
@@ -161,7 +160,7 @@ const PrendaShelf = ({
                 onClick={() => onVerDetalle?.(prenda.id)}
                 className="absolute top-1.5 left-1.5 z-10 w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform hover:scale-110"
                 style={{
-                  backgroundColor: '#fffdf8',
+                  backgroundColor: '#ffffff',
                   color: PALETA.ciruela,
                   border: `1px solid ${PALETA.lila}66`
                 }}
@@ -224,45 +223,35 @@ const OutfitDelDia = ({
   }
 
   return (
-    <div
-      className="w-full rounded-3xl border shadow-sm overflow-hidden"
-      style={{ borderColor: `${PALETA.lila}66`, backgroundColor: '#fffdf8' }}
-    >
-      {/* ── Encabezado del vestidor ── */}
-      <div className="px-5 pt-5 pb-4 border-b" style={{ borderColor: `${PALETA.lila}44` }}>
+    <div className="w-full rounded-xl border border-[#f6ccfa] bg-white shadow-sm overflow-hidden">
+      <div className="px-4 py-3 border-b border-[#f6ccfa]">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: PALETA.lila }}>
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#9f8aef]">
               Outfit del día
             </p>
-            <h2 className="text-lg font-bold" style={{ color: PALETA.ciruela }}>
+            <h2 className="text-lg font-bold text-gray-900">
               Vestidor interactivo
             </h2>
           </div>
-          <span className="text-[11px] font-semibold" style={{ color: `${PALETA.ciruela}aa` }}>
+          <span className="text-sm text-gray-600">
             Elige en los estantes · pruébate en el centro
           </span>
         </div>
       </div>
 
       {/* ── Layout de 3 columnas ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)_minmax(0,0.85fr)] gap-3 p-3 lg:p-4">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.15fr)_minmax(0,0.8fr)] gap-2 p-2.5">
         {/* ── Columna izquierda: superiores y abrigos ── */}
-        <aside
-          className="order-2 lg:order-1 rounded-2xl border p-3"
-          style={{
-            borderColor: `${PALETA.lila}40`,
-            background: `linear-gradient(180deg, ${PALETA.crema}cc 0%, #fffdf8 100%)`
-          }}
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: PALETA.lila }} />
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: PALETA.ciruela }}>
+        <aside className="order-2 lg:order-1 p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#9f8aef]" />
+            <p className="text-sm font-semibold text-gray-900">
               Perchero · arriba
             </p>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-3">
             <PrendaShelf
               titulo="Superior"
               prendas={agrupadas.top}
@@ -281,29 +270,25 @@ const OutfitDelDia = ({
         </aside>
 
         {/* ── Columna central: probador con maniquí ── */}
-        <section
-          className="order-1 lg:order-2 rounded-2xl border overflow-hidden"
-          style={{ borderColor: `${PALETA.lila}55`, backgroundColor: '#fffdf8' }}
-        >
-          <div className="p-3.5 border-b" style={{ borderColor: `${PALETA.lila}33` }}>
+        <section className="order-1 lg:order-2 overflow-hidden border-y lg:border-y-0 lg:border-x border-[#f6ccfa]">
+          <div className="p-3 border-b border-[#f6ccfa]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
-                style={{ backgroundColor: `${PALETA.salvia}66`, color: PALETA.ciruela }}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold text-gray-800 bg-[#f6ccfa]"
               >
                 <Sparkles className="w-3 h-3" />
                 {outfit.clima?.temperatura}°C · {outfit.clima?.ciudad}
               </span>
 
-              <div className="flex items-center gap-1 rounded-full p-0.5" style={{ backgroundColor: PALETA.crema }}>
+              <div className="flex items-center gap-1 rounded-full p-0.5 bg-[#f6ccfa]">
                 <button
                   type="button"
                   onClick={() => onModoChange?.('ligero')}
-                  className="rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors"
+                  className="rounded-full px-3 py-1 text-xs font-semibold transition-colors"
                   style={
                     modo === 'ligero'
-                      ? { backgroundColor: '#fffdf8', color: PALETA.ciruela, boxShadow: '0 1px 2px rgba(119,77,120,0.18)' }
-                      : { color: `${PALETA.ciruela}99` }
+                      ? { backgroundColor: '#ffffff', color: '#9f8aef', boxShadow: '0 1px 2px rgba(159,138,239,0.28)' }
+                      : { color: '#4b5563' }
                   }
                 >
                   3 prendas
@@ -311,11 +296,11 @@ const OutfitDelDia = ({
                 <button
                   type="button"
                   onClick={() => onModoChange?.('completo')}
-                  className="rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors"
+                  className="rounded-full px-3 py-1 text-xs font-semibold transition-colors"
                   style={
                     modo === 'completo'
-                      ? { backgroundColor: '#fffdf8', color: PALETA.ciruela, boxShadow: '0 1px 2px rgba(119,77,120,0.18)' }
-                      : { color: `${PALETA.ciruela}99` }
+                      ? { backgroundColor: '#ffffff', color: '#9f8aef', boxShadow: '0 1px 2px rgba(159,138,239,0.28)' }
+                      : { color: '#4b5563' }
                   }
                 >
                   4 prendas
@@ -323,10 +308,10 @@ const OutfitDelDia = ({
               </div>
             </div>
 
-            <p className="mt-2 text-[11px] font-semibold" style={{ color: PALETA.ciruela }}>
+            <p className="mt-2 text-sm font-semibold text-gray-900">
               {outfit.mensaje}
             </p>
-            <p className="mt-0.5 text-[10px] leading-snug" style={{ color: `${PALETA.ciruela}aa` }}>
+            <p className="mt-0.5 text-sm leading-snug text-gray-600">
               {outfit.consejo}
             </p>
 
@@ -334,7 +319,7 @@ const OutfitDelDia = ({
               <button
                 type="button"
                 onClick={onAbrigoToggle}
-                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors"
                 style={{
                   borderColor: mostrarAbrigo ? PALETA.ciruela : `${PALETA.lila}66`,
                   backgroundColor: mostrarAbrigo ? `${PALETA.lila}30` : 'transparent',
@@ -358,7 +343,7 @@ const OutfitDelDia = ({
                 type="button"
                 onClick={onGenerarOtra}
                 disabled={loading}
-                className="inline-flex flex-1 min-w-[150px] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex flex-1 min-w-[150px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
                 style={{ backgroundColor: PALETA.ciruela }}
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -369,10 +354,8 @@ const OutfitDelDia = ({
 
           {/* Probador */}
           <div
-            className="relative flex items-center justify-center px-4 py-6 min-h-[430px]"
-            style={{
-              background: `radial-gradient(circle at 50% 22%, #fffdf8 0%, ${PALETA.crema} 55%, ${PALETA.lila}33 100%)`
-            }}
+            className="relative flex items-center justify-center px-3 py-3 min-h-[300px]"
+            style={{ backgroundColor: '#ffffff' }}
           >
             <div
               className="absolute top-5 left-1/2 -translate-x-1/2 w-[74%] h-[86%] rounded-t-[999px] border"
@@ -384,13 +367,13 @@ const OutfitDelDia = ({
             />
 
             <span
-              className="absolute top-3 left-3 rounded-full px-2 py-0.5 text-[10px] font-bold"
-              style={{ backgroundColor: '#fffdf8cc', color: PALETA.ciruela }}
+              className="absolute top-3 left-3 rounded-full px-2.5 py-1 text-xs font-semibold"
+              style={{ backgroundColor: '#ffffffcc', color: PALETA.ciruela }}
             >
               {cantidadPrendas} prendas
             </span>
 
-            <div className="relative w-full max-w-[220px] aspect-[13/25]">
+            <div className="relative w-full max-w-[168px] aspect-[13/25]">
               <ManiquiBoutique className="absolute inset-0 w-full h-full" />
 
               <Capa categoria="top" prenda={outfitPrendas.top} />
@@ -407,12 +390,12 @@ const OutfitDelDia = ({
           </div>
 
           {/* Resumen del look actual */}
-          <div className="p-3.5 border-t" style={{ borderColor: `${PALETA.lila}33` }}>
+          <div className="p-3 border-t border-[#f6ccfa]">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: PALETA.lila }}>
+              <p className="text-sm font-semibold text-gray-900">
                 Look actual
               </p>
-              <span className="text-[10px] font-bold" style={{ color: PALETA.ciruela }}>
+              <span className="text-sm text-gray-600">
                 {cantidadPrendas} prendas
               </span>
             </div>
@@ -425,11 +408,11 @@ const OutfitDelDia = ({
                   <div
                     key={categoria}
                     className="flex items-center gap-2 rounded-xl border px-2 py-1.5"
-                    style={{ borderColor: `${PALETA.ciruela}18`, backgroundColor: '#fffdf8' }}
+                    style={{ borderColor: `${PALETA.ciruela}18`, backgroundColor: '#ffffff' }}
                   >
                     <div
                       className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center"
-                      style={{ backgroundColor: PALETA.crema }}
+                      style={{ backgroundColor: '#f6ccfa' }}
                     >
                       {prenda?.imagen_url ? (
                         <PrendaRecortada
@@ -438,17 +421,17 @@ const OutfitDelDia = ({
                           className="w-full h-full object-contain p-0.5"
                         />
                       ) : (
-                        <span className="text-[9px] font-bold" style={{ color: PALETA.lila }}>
+                        <span className="text-xs font-semibold text-gray-400">
                           —
                         </span>
                       )}
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[8.5px] font-bold uppercase tracking-wider" style={{ color: PALETA.lila }}>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                         {CATEGORIA_OUTFIT_LABEL[categoria]}
                       </p>
-                      <p className="text-[11px] font-bold truncate" style={{ color: PALETA.ciruela }}>
+                      <p className="text-sm font-semibold truncate text-gray-900">
                         {prenda?.nombre || 'Sin prenda'}
                       </p>
                     </div>
@@ -460,7 +443,7 @@ const OutfitDelDia = ({
                           onClick={() => onRotarPrenda?.(categoria)}
                           disabled={Boolean(rotandoCategoria) || loading}
                           className="w-6 h-6 rounded-full flex items-center justify-center transition-colors disabled:opacity-50"
-                          style={{ backgroundColor: `${PALETA.crema}`, color: PALETA.ciruela }}
+                          style={{ backgroundColor: '#f6ccfa', color: '#9f8aef' }}
                           title={`Cambiar ${CATEGORIA_OUTFIT_LABEL[categoria]}`}
                         >
                           <RefreshCw className={`w-3 h-3 ${rotandoCategoria === categoria ? 'animate-spin' : ''}`} />
@@ -469,7 +452,7 @@ const OutfitDelDia = ({
                           type="button"
                           onClick={() => onVerDetalle?.(prenda.id)}
                           className="w-6 h-6 rounded-full flex items-center justify-center transition-colors"
-                          style={{ backgroundColor: `${PALETA.crema}`, color: PALETA.ciruela }}
+                          style={{ backgroundColor: '#f6ccfa', color: '#9f8aef' }}
                           title="Ver detalle / Editar prenda"
                           aria-label={`Ver detalle o editar ${prenda.nombre}`}
                         >
@@ -482,26 +465,20 @@ const OutfitDelDia = ({
               })}
             </div>
 
-            {error && <p className="mt-2 text-[11px] font-medium text-red-500">{error}</p>}
+            {error && <p className="mt-2 text-sm font-medium text-red-500">{error}</p>}
           </div>
         </section>
 
         {/* ── Columna derecha: inferiores y calzado ── */}
-        <aside
-          className="order-3 rounded-2xl border p-3"
-          style={{
-            borderColor: `${PALETA.lila}40`,
-            background: `linear-gradient(180deg, ${PALETA.crema}cc 0%, #fffdf8 100%)`
-          }}
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: PALETA.salvia }} />
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: PALETA.ciruela }}>
+        <aside className="order-3 p-3">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#79d063]" />
+            <p className="text-sm font-semibold text-gray-900">
               Repisa · abajo
             </p>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-3">
             <PrendaShelf
               titulo="Inferior"
               prendas={agrupadas.bottom}
@@ -523,14 +500,8 @@ const OutfitDelDia = ({
       {/* ── Prendas sin categoría reconocida ── */}
       {agrupadas.sinCategoria.length > 0 && (
         <div className="px-3 pb-4 lg:px-4">
-          <div
-            className="rounded-2xl border p-3"
-            style={{
-              borderColor: `${PALETA.lila}40`,
-              background: `linear-gradient(180deg, ${PALETA.crema}cc 0%, #fffdf8 100%)`
-            }}
-          >
-            <p className="mb-2 text-[10px] font-medium" style={{ color: `${PALETA.ciruela}aa` }}>
+          <div className="rounded-xl border border-[#f6ccfa] bg-white p-3">
+            <p className="mb-2 text-sm text-gray-600">
               Estas prendas no tienen una categoría reconocida. Abre su detalle para asignarla.
             </p>
             <PrendaShelf

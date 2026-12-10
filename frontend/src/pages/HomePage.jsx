@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react'
+import React, { useState, useRef, useEffect, useLayoutEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu } from 'lucide-react'
+import Masonry from 'react-masonry-css'
+import { Search, X, Send, Heart, Palette, Sparkles, LayoutGrid, Menu, ChevronLeft, ChevronRight } from 'lucide-react'
 import OutfitDelDia from '../components/Outfit/OutfitDelDia'
 import { CATEGORIA_OUTFIT_LABEL } from '../utils/outfit'
 import logo6 from '../assets/logo6.png'
@@ -15,6 +16,85 @@ import guardadoService from '../services/guardadoService'
 
 // ── Una sola constante para alinear navbar y header del chat ──
 const NAVBAR_HEIGHT = '72px'
+
+// Filtros en una sola fila: lo que no cabe se recorre con las flechas.
+const FilaDeslizable = ({ children, resetKey }) => {
+  const scrollerRef = useRef(null)
+  const [canLeft, setCanLeft] = useState(false)
+  const [canRight, setCanRight] = useState(false)
+
+  const update = () => {
+    const el = scrollerRef.current
+    if (!el) return
+    setCanLeft(el.scrollLeft > 2)
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+  }
+
+  useLayoutEffect(() => {
+    update()
+    const el = scrollerRef.current
+    if (!el) return undefined
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    el.addEventListener('scroll', update, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', update)
+    }
+  }, [resetKey])
+
+  const desplazar = (direccion) => {
+    scrollerRef.current?.scrollBy({ left: direccion * 180, behavior: 'smooth' })
+  }
+
+  const flecha = 'shrink-0 w-7 h-7 rounded-full bg-[#9f8aef] text-white shadow-md flex items-center justify-center hover:brightness-110'
+  const velo = 'pointer-events-none absolute inset-y-0 w-14 backdrop-blur-[3px]'
+
+  return (
+    <div className="flex-1 min-w-0 flex items-center gap-1.5 overflow-hidden">
+      {canLeft && (
+        <button type="button" onClick={() => desplazar(-1)} aria-label="Ver filtros anteriores" className={flecha}>
+          <ChevronLeft size={16} />
+        </button>
+      )}
+      <div className="relative flex-1 min-w-0">
+        <div
+          ref={scrollerRef}
+          className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {children}
+        </div>
+        {canLeft && (
+          <div
+            aria-hidden
+            className={`${velo} left-0`}
+            style={{
+              background: 'linear-gradient(to right, #fff 15%, rgba(255,255,255,0.65) 45%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, #000 20%, transparent)',
+              maskImage: 'linear-gradient(to right, #000 20%, transparent)',
+            }}
+          />
+        )}
+        {canRight && (
+          <div
+            aria-hidden
+            className={`${velo} right-0`}
+            style={{
+              background: 'linear-gradient(to left, #fff 15%, rgba(255,255,255,0.65) 45%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to left, #000 20%, transparent)',
+              maskImage: 'linear-gradient(to left, #000 20%, transparent)',
+            }}
+          />
+        )}
+      </div>
+      {canRight && (
+        <button type="button" onClick={() => desplazar(1)} aria-label="Ver más filtros" className={flecha}>
+          <ChevronRight size={16} />
+        </button>
+      )}
+    </div>
+  )
+}
 
 // ── Componente PinCard estilo Pinterest ──
 const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit, onGuardar }) => {
@@ -48,13 +128,13 @@ const PinCard = ({ item, miUserId, guardadosIds, guardandoId, onNavigate, onEdit
   const esMio = String(item.user_id) === String(miUserId)
 
   return (
-    <div className="group/pin cursor-pointer flex flex-col h-full" onClick={onNavigate}>
+    <div className="mb-4 break-inside-avoid group/pin cursor-pointer" onClick={onNavigate}>
 
       {/* ── Imagen ── */}
-      <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-gray-100">
+      <div className="relative rounded-2xl overflow-hidden">
         {item.imagen_url
-          ? <img src={item.imagen_url} alt={item.nombre} className="w-full h-full object-cover transition-transform duration-500 group-hover/pin:scale-105" />
-          : <div className="w-full h-full bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
+          ? <img src={item.imagen_url} alt={item.nombre} className="w-full h-auto block object-cover transition-transform duration-500 group-hover/pin:scale-105" />
+          : <div className="w-full h-48 bg-gradient-to-br from-[#f6ccfa] to-[#c2e1f9] flex items-center justify-center text-4xl rounded-2xl">👕</div>
         }
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/pin:opacity-100 transition-opacity duration-300 rounded-2xl" />
 
@@ -564,6 +644,10 @@ const HomePage = () => {
     return lista
   }, [prendasPorTab, busqueda, selectedTags])
 
+  const breakpointColumnsObj = isChatOpen
+    ? { default: 3, 1200: 2, 900: 2, 600: 1, 400: 1 }
+    : { default: 5, 1200: 4, 900: 3, 600: 2, 400: 1 }
+
   return (
     <div className="flex flex-col w-full h-screen overflow-hidden">
 
@@ -739,14 +823,14 @@ const HomePage = () => {
 
         {/* ── Galería ── */}
         <div className="flex-1 overflow-y-auto transition-all duration-500 ease-in-out">
-          <main className="p-8 bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed min-h-full">
+          <main className="px-8 pt-4 pb-8 bg-gradient-to-b from-[#fafbad] from-5% via-white via-50% to-[#fafbad] to-95% bg-fixed min-h-full">
 
             {/* Banners clima + outfit */}
             <div className="flex flex-col md:flex-row gap-4 mb-6">
 
               {/* Banner clima — solo en pestaña 'Todos' */}
               {activeTab === 'todos' && !loadingClima && clima && (
-                <div className="flex-1 bg-white rounded-xl shadow-sm border border-[#f6ccfa] px-5 py-3 flex items-center gap-4">
+                <div className="flex-1 min-w-0 overflow-hidden bg-white rounded-xl shadow-sm border border-[#f6ccfa] px-5 py-3 flex items-center gap-4">
                   {/* Bloque izquierdo: temp + ciudad */}
                   <div className="flex flex-col flex-shrink-0">
                     <span className="text-[0.6rem] text-gray-400 uppercase tracking-widest leading-tight">Clima en {clima.clima.ciudad}</span>
@@ -754,32 +838,34 @@ const HomePage = () => {
                     <span className="text-[0.6rem] text-gray-500 capitalize leading-tight">{clima.clima.descripcion}</span>
                   </div>
                   <div className="w-px h-6 bg-[#f6ccfa] flex-shrink-0" />
-                  {/* Bloque derecho: mensaje + etiquetas dinámicas clickeables */}
-                  <div className="flex-1 min-w-0 flex items-center gap-3 flex-wrap">
-                    <p className="text-sm font-semibold text-gray-700 flex-shrink-0">{clima.sugerencia.mensaje}</p>
-                    {etiquetasDinamicas.length > 0
-                      ? etiquetasDinamicas.map((etiqueta, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={() => setSelectedTags(prev =>
-                              prev.includes(etiqueta)
-                                ? prev.filter(t => t !== etiqueta)
-                                : [...prev, etiqueta]
-                            )}
-                            className={`text-sm px-4 py-1.5 rounded-full border shadow-sm whitespace-nowrap font-medium transition-all duration-200 ${
-                              selectedTags.includes(etiqueta)
-                                ? 'bg-[#9f8aef] text-white border-[#9f8aef]'
-                                : 'bg-white text-gray-900 border-[#9f8aef] hover:bg-[#f6ccfa]/40'
-                            }`}
-                          >
-                            {etiqueta}
-                          </button>
-                        ))
-                      : clima.sugerencia.prendas.map((p, i) => (
-                          <span key={i} className="bg-white text-gray-900 text-sm px-4 py-1.5 rounded-full border border-[#9f8aef] shadow-sm whitespace-nowrap font-medium">{p}</span>
-                        ))
-                    }
+                  {/* Bloque derecho: una sola fila. Los filtros que no caben se recorren con flechas. */}
+                  <div className="flex-1 min-w-0 flex flex-nowrap items-center gap-3">
+                    <p className="text-sm font-semibold text-gray-700 flex-shrink-0 whitespace-nowrap">{clima.sugerencia.mensaje}</p>
+                    <FilaDeslizable resetKey={etiquetasDinamicas.join('|') || (clima.sugerencia.prendas || []).join('|')}>
+                      {etiquetasDinamicas.length > 0
+                        ? etiquetasDinamicas.map((etiqueta) => (
+                            <button
+                              key={etiqueta}
+                              type="button"
+                              onClick={() => setSelectedTags(prev =>
+                                prev.includes(etiqueta)
+                                  ? prev.filter(t => t !== etiqueta)
+                                  : [...prev, etiqueta]
+                              )}
+                              className={`flex-shrink-0 text-sm px-4 py-1.5 rounded-full border shadow-sm whitespace-nowrap font-medium transition-all duration-200 ${
+                                selectedTags.includes(etiqueta)
+                                  ? 'bg-[#9f8aef] text-white border-[#9f8aef]'
+                                  : 'bg-white text-gray-900 border-[#9f8aef] hover:bg-[#f6ccfa]/40'
+                              }`}
+                            >
+                              {etiqueta}
+                            </button>
+                          ))
+                        : (clima.sugerencia.prendas || []).map((p) => (
+                            <span key={p} className="flex-shrink-0 bg-white text-gray-900 text-sm px-4 py-1.5 rounded-full border border-[#9f8aef] shadow-sm whitespace-nowrap font-medium">{p}</span>
+                          ))
+                      }
+                    </FilaDeslizable>
                   </div>
                 </div>
               )}
@@ -853,9 +939,9 @@ const HomePage = () => {
                   </div>
                 )}
 
-                {/* Grid responsivo — tarjetas proporcionadas estilo Pinterest */}
+                {/* Columnas independientes: cada foto conserva su altura, como Pinterest */}
                 {prendasMostradas.length > 0 && (
-                  <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ${isChatOpen ? 'lg:grid-cols-3' : 'lg:grid-cols-5'} gap-6 items-start`}>
+                  <Masonry breakpointCols={breakpointColumnsObj} className="flex gap-4" columnClassName="min-w-0">
                     {prendasMostradas.map(item => (
                       <PinCard
                         key={item.id}
@@ -868,7 +954,7 @@ const HomePage = () => {
                         onGuardar={e => toggleGuardar(e, item.id)}
                       />
                     ))}
-                  </div>
+                  </Masonry>
                 )}
               </>
             )}
