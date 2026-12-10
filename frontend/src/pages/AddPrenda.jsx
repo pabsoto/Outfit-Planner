@@ -254,8 +254,7 @@ const AddPrenda = () => {
   }
 
   const puedeQuitarFondo =
-    !imagenActualEsPng() &&
-    (!!imageFile || (!!imagePreview && typeof imagePreview === 'string' && imagePreview.startsWith('http')))
+    !!imageFile || (!!imagePreview && typeof imagePreview === 'string' && imagePreview.startsWith('http'))
 
   const handleDragOver = (e) => {
     e.preventDefault()
@@ -376,7 +375,6 @@ const AddPrenda = () => {
 
     let fileToProcess = imageFile
     if (!fileToProcess && imagePreview && typeof imagePreview === 'string' && imagePreview.startsWith('http')) {
-      if (/\.png(\?|#|$)/i.test(imagePreview)) return
       setBgRemovalLoading(true)
       try {
         const resp = await fetch(urlCors(imagePreview), { mode: 'cors' })
@@ -571,9 +569,7 @@ const AddPrenda = () => {
                 {bgRemovalLoading ? 'Procesando…' : 'Quitar fondo'}
               </button>
               <p className="text-xs text-gray-600 text-center px-2">
-                {imagenActualEsPng()
-                  ? 'Esta imagen ya es PNG (suele indicar fondo transparente). No hace falta quitar fondo de nuevo.'
-                  : 'Opcional: quita el fondo con IA y revisa el resultado antes de guardar. Si no usas este botón, la foto se guarda tal como está.'}
+                Opcional: quita el fondo con IA y revisa el resultado antes de guardar. Un archivo PNG no garantiza fondo transparente: si ves un damero o un fondo blanco, usa este botón.
               </p>
             </div>
           </div>

@@ -490,21 +490,21 @@ const Profile = () => {
       setStatusMessage({ type: 'error', text: 'Solo se permiten archivos de imagen.' });
       return;
     }
-    if (type === 'fondo') {
-      setStatusMessage({
-        type: 'error',
-        text: 'La imagen de fondo todavía no se puede subir: el servidor solo recibe el archivo en foto_perfil.'
-      });
-      return;
-    }
     if (type === 'avatar') setUploadingPhoto(true);
+    if (type === 'fondo') setUploadingBackground(true);
     try {
       const payload = new FormData();
-      ['nombre', 'apellido', 'ciudad', 'bio', 'color_panel', 'fondo'].forEach((key) => {
+      ['nombre', 'apellido', 'ciudad', 'bio', 'color_panel'].forEach((key) => {
         if (formData[key] != null) payload.append(key, formData[key]);
       });
       if (formData.es_privado != null) payload.append('es_privado', formData.es_privado);
-      payload.append('foto_perfil', file);
+      if (type === 'avatar') {
+        payload.append('foto_perfil', file);
+        if (formData.fondo) payload.append('fondo', formData.fondo);
+      } else {
+        payload.append('fondo', file);
+        if (formData.foto_perfil) payload.append('foto_perfil', formData.foto_perfil);
+      }
       const result = await authService.updateUser(payload);
       const backendUser = result?.user || result?.usuario || result;
       setUser(backendUser);

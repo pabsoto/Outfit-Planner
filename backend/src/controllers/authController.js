@@ -79,8 +79,9 @@ const authController = {
 
   async actualizarPerfil(req, res) {
     try {
-      const { nombre, apellido, ciudad, bio, es_privado, passwordActual, nuevaPassword, fondo, color_panel } = req.body
-      let foto_perfil = req.body.foto_perfil;
+      const { nombre, apellido, ciudad, bio, es_privado, passwordActual, nuevaPassword, color_panel } = req.body
+      let foto_perfil = req.body.foto_perfil
+      let fondo = req.body.fondo
 
       const userId = req.usuario?.id || req.user?.id;
       if (!userId) {
@@ -130,20 +131,24 @@ const authController = {
         logger.info('Contraseña actualizada', { usuarioId: userId })
       }
 
-      if (req.file) {
+      const fotoFile = req.files?.foto_perfil?.[0] || req.file
+      const fondoFile = req.files?.fondo?.[0]
+
+      if (!foto_perfil) foto_perfil = usuarioActual.foto_perfil
+      if (fondo === undefined) fondo = usuarioActual.fondo
+
+      if (fotoFile) {
         if (usuarioActual.foto_perfil) {
           await deleteFromStorage(usuarioActual.foto_perfil, 'iconprofile');
         }
 
-        logger.info('Subiendo foto de perfil', { usuarioId: userId, filename: req.file.originalname })
-        const filename = `perfil_${userId}_${Date.now()}`;
-        
+        logger.info('Subiendo foto de perfil', { usuarioId: userId, filename: fotoFile.originalname })
         foto_perfil = await uploadToStorage(
-          req.file.buffer,
-          filename,
+          fotoFile.buffer,
+          `perfil_${userId}_${Date.now()}`,
           'iconprofile',
           userId,
-          req.file.mimetype  
+          fotoFile.mimetype
         );
 
         if (!foto_perfil) {
@@ -152,6 +157,26 @@ const authController = {
         }
 
         logger.info('Foto de perfil subida exitosamente', { usuarioId: userId })
+      }
+
+      if (fondoFile) {
+        if (usuarioActual.fondo) {
+          await deleteFromStorage(usuarioActual.fondo, 'iconprofile');
+        }
+
+        logger.info('Subiendo encabezado de perfil', { usuarioId: userId, filename: fondoFile.originalname })
+        fondo = await uploadToStorage(
+          fondoFile.buffer,
+          `fondo_${userId}_${Date.now()}`,
+          'iconprofile',
+          userId,
+          fondoFile.mimetype
+        );
+
+        if (!fondo) {
+          logger.error('Error al subir encabezado de perfil', { usuarioId: userId })
+          return res.status(500).json({ message: 'Error al subir el encabezado' });
+        }
       }
 
       const usuarioActualizado = await User.update(userId, {
